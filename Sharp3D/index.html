@@ -16,11 +16,10 @@
         <a class="brand" href="#top">Sharp3D</a>
         <nav class="nav-links" aria-label="Primary">
           <a href="#overview">Overview</a>
-          <a href="#tldr">TL;DR</a>
           <a href="#method">Method</a>
           <a href="#compare">Compare</a>
           <a href="#results">Results</a>
-          <a href="#training">Training</a>
+          <a href="#inference">Inference</a>
           <a href="#bibtex">Citation</a>
         </nav>
       </div>
@@ -29,10 +28,10 @@
     <main id="top">
       <section class="hero">
         <div class="container hero-inner">
-          <p class="hero-badge">Multi-view · Feed-forward 3D Gaussian</p>
+          <p class="hero-badge">Feed-forward 3D reconstruction</p>
           <h1>Sharp3D: High-Fidelity 3D Gaussian Scenes Generation from Multiple Images</h1>
           <p class="hero-sub">
-            Reconstruct a 3D Gaussian scene from one or more images. Try the da3-cross inference release with the included bird example.
+            We reconstruct a 3D Gaussian scene from a sparse set of images without per-scene optimization.
           </p>
           <p class="authors">
             <span>Fuqiang Zhao</span>
@@ -44,8 +43,8 @@
           <!-- <p class="venue"><sup>1</sup>Institution A &nbsp;·&nbsp; <sup>2</sup>Institution B (conference / journal TBD)</p> -->
           <div class="btn-row">
             <a class="btn btn-primary" href="https://github.com/zhaofuq/sharp3d">Code on GitHub</a>
-            <a class="btn btn-ghost" href="https://huggingface.co/zhaofq/Sharp3D">Model weights</a>
-            <a class="btn btn-ghost" href="#overview">Overview</a>
+            <a class="btn btn-ghost" href="https://huggingface.co/zhaofq/Sharp3D">Model weights (139 MiB)</a>
+            <a class="btn btn-ghost" href="#results">Interactive results</a>
           </div>
         </div>
       </section>
@@ -54,16 +53,20 @@
         <div class="container">
           <h2 class="section-title">Overview</h2>
           <p class="section-lead">
-            
-            Feed-forward 3D reconstruction methods such as VGGT and Depth Anything V3 (DA3) have achieved strong performance in predicting cameras, depth, and point clouds from sparse views. 
-            However, most existing methods treat Gaussian Splatting as a byproduct of geometric prediction, without dedicated design for the Gaussian representation itself. 
-            As a result, the reconstructed Gaussians are often over-smoothed and contain redundant primitives, limiting rendering sharpness and visual fidelity.
-            
-            On the other hand, SHARP produces highly detailed and sharp Gaussian representations from a single image, but does not enforce multi-view consistency.
-            
-            We present <strong>Sharp3D</strong>, a feed-forward framework that combines the multi-view geometric priors of DA3 with the high-fidelity Gaussian generation capability of SHARP.
-            Sharp3D aligns per-view Gaussian predictions and introduces opacity-based ownership estimation to suppress duplicate Gaussians, retaining only the minimal set needed to explain the scene. During training, we keep the DA3 depth and camera modules and the SHARP backbone largely frozen, and optimize only the Gaussian head, adapter, and fusion modules.
-            Sharp3D produces multi-view consistent 3D Gaussian representations with substantially improved sharpness and realism, while preserving accurate scene geometry.
+            We present <strong>Sharp3D</strong>, a feed-forward approach for reconstructing 3D Gaussian scenes
+            from multiple images. A single image often suffices to recover fine details of the visible surfaces.
+            However, when we combine the Gaussians reconstructed independently from different views,
+            small errors in depth can give rise to multiple copies of the same surface. These discrepancies
+            become apparent as double contours when we move the camera.
+          </p>
+          <p class="section-lead">
+            Our key observation is that we can identify such discrepancies by rendering the combined Gaussians
+            back into the input views. To this end, we first estimate camera parameters and depth maps using
+            <a href="https://github.com/ByteDance-Seed/Depth-Anything-3">Depth Anything 3 (DA3)</a> and reconstruct
+            Gaussians for each view using <a href="https://github.com/apple/ml-sharp">SHARP</a>.
+            We then compare the rendered colors and depths with the input images and the estimated depths,
+            respectively. These differences allow us to adjust the positions and opacities of the Gaussians
+            while retaining the appearance predicted by SHARP.
           </p>
           <div class="card-surface">
             <figure class="teaser-figure">
@@ -77,76 +80,79 @@
         </div>
       </section>
 
-      <section id="tldr" class="fade-in" aria-label="TL;DR">
-        <div class="container">
-          <h2 class="section-title">TL;DR</h2>
-          <p class="section-lead" style="margin-bottom: 1rem">
-            <strong>Sharp3D</strong> is a feed-forward framework for sparse views: it keeps strong multi-view geometry in
-            the spirit of DA3 (cameras, depth, structure), then predicts Gaussians in a SHARP-like regime—sharp and
-            detailed, but aligned across views—without the over-smoothed or redundant splats common when Gaussians are
-            only a side output of geometry-first models.
-          </p>
-          <ul class="pill-list">
-            <li>One forward pass · no per-scene optimization</li>
-            <li>DA3-style geometry priors + SHARP-style splat head</li>
-            <li>Three-stage training: geometry filter → ownership → joint finetune</li>
-          </ul>
-        </div>
-      </section>
-
       <section id="method" class="fade-in">
         <div class="container">
           <h2 class="section-title">Method</h2>
-          <p class="section-lead">
-            <strong>Sharp3D</strong> runs in one feed-forward pass: sparse views first yield DA3-style geometric priors
-            (cameras, depth, and scene structure); these cues then condition a SHARP-style Gaussian head that predicts
-            3D splats—sharp and detailed, but aligned across views—with geometry preserved end-to-end.
-          </p>
           <div class="card-surface">
             <figure class="pipeline-figure">
-              <img
-                src="assets/pipeline.png"
-                alt="Sharp3D method pipeline: geometric and Gaussian branches"
-                loading="lazy"
-              />
+              <a href="assets/pipeline-v2.svg" target="_blank" rel="noopener" aria-label="Open the full-resolution Sharp3D pipeline">
+                <img src="assets/pipeline-v2.svg" width="1600" height="632"
+                  alt="DA3 provides depth and cameras for per-view SHARP reconstruction. A Gaussian head uses cross-view rendering errors to correct centers and attenuate opacity." />
+              </a>
+              <figcaption><a class="open-pipeline" href="assets/pipeline-v2.svg" target="_blank" rel="noopener">Open full figure ↗</a> <strong>Overview of our multi-view reconstruction.</strong> We render the initial scene
+                from each input camera and use the resulting color and depth discrepancies to refine the per-view Gaussians.</figcaption>
             </figure>
           </div>
+          <p class="section-lead">
+            <strong>Per-view reconstruction.</strong> Given a set of overlapping images, we jointly estimate their
+            camera intrinsics, poses and depth maps. For each image, we use its depth map to guide SHARP
+            and unproject the predicted Gaussians into the local camera coordinate system.
+            We transform the Gaussians into a common world coordinate system using the estimated camera poses.
+          </p>
+          <p class="section-lead">
+            <strong>Cross-view rendering.</strong> Consider a pixel in one of the input views.
+            Gaussians from several views may project onto this pixel. We render the merged scene and
+            compute the absolute color difference with the input image and the signed depth difference
+            with respect to the DA3 estimate. Together with the rendered RGB, rendered depth and estimated depth,
+            these differences form a nine-channel map for each view.
+          </p>
+          <p class="section-lead">
+            <strong>Gaussian correction.</strong> We extract local features from these maps and apply attention
+            within and across views to their patch features. Our Gaussian head combines these features with
+            the input images and DA3 features. We use the predicted image-plane offsets and depth residuals
+            to displace the Gaussian centers in 3D. A confidence-dependent weight attenuates the opacity of
+            each Gaussian. We retain the colors, scales and local orientations predicted by SHARP.
+          </p>
+          <p class="section-lead">
+            <strong>Training.</strong> We keep the depth and camera estimators and the SHARP predictor fixed.
+            We first constrain the magnitude of the position corrections. We then increase the weight of
+            opacity supervision and penalize Gaussians that occlude surfaces observed in other views.
+            In the joint completion stage, we incorporate a perceptual loss and regularize the opacity of overlapping Gaussians.
+            We release the Gaussian head from this stage.
+          </p>
         </div>
       </section>
 
       <section id="compare" class="fade-in" aria-label="Comparison">
         <div class="container">
-          <h2 class="section-title">Compare: Ours vs StraightForward</h2>
+          <h2 class="section-title">Comparison with direct merging</h2>
           <p class="section-lead">
-            <strong>Ours</strong> is our full <strong>Sharp3D</strong> method. <strong>StraightForward</strong> is a naive
-            baseline built by taking the cameras and geometry as <strong>DA3</strong> calibrates and predicts, then
-            combining them with <strong>SHARP</strong>&rsquo;s Gaussian-splatting output in a direct pipeline—DA3
-            geometry and SHARP splats stitched together without Sharp3D&rsquo;s geometry filtering, ownership preserving,
-            or joint finetuning stages. Drag the divider to compare. 
+            We compare Sharp3D (left) with directly merging the per-view SHARP Gaussians using DA3 geometry
+            (right). Drag the divider to examine the alignment of fine structures and object boundaries
+            from the same viewpoint.
           </p>
           <div class="carousel card-surface compare-carousel" data-carousel>
             <div class="carousel-viewport compare-carousel-viewport">
               <div class="carousel-track" data-carousel-track>
                 <div class="carousel-slide compare-carousel-slide" data-carousel-slide>
                   <h3 class="compare-slide-title">Bird</h3>
-                  <p class="compare-slide-caption">Bird — same viewpoint and framing as the slider baseline.</p>
                   <div class="compare-slider">
                     <div class="compare-labels" aria-hidden="true">
-                      <span class="compare-label compare-label--ours">Ours</span>
-                      <span class="compare-label compare-label--baseline">StraightForward</span>
+                      <span class="compare-label compare-label--ours">Sharp3D</span>
+                      <span class="compare-label compare-label--baseline">Direct merge</span>
                     </div>
                     <div class="compare-viewport" data-compare-viewport style="--compare-x: 50%">
                       <img
                         class="compare-img compare-img--baseline"
                         src="assets/Comparison/Bird/straightforward.png"
-                        alt="StraightForward baseline, Bird scene"
+                        alt="Direct merge baseline, Bird scene"
                         draggable="false"
                         loading="lazy"
                       />
                       <img
                         class="compare-img compare-img--ours"
                         src="assets/Comparison/Bird/ours.png"
-                        alt="Sharp3D ours, Bird scene"
+                        alt="Sharp3D, Bird scene"
                         draggable="false"
                         loading="lazy"
                       />
@@ -159,24 +165,23 @@
                 </div>
                 <div class="carousel-slide compare-carousel-slide" data-carousel-slide>
                   <h3 class="compare-slide-title">Cat</h3>
-                  <p class="compare-slide-caption">Cat — aligned renders for the same comparison protocol.</p>
                   <div class="compare-slider">
                     <div class="compare-labels" aria-hidden="true">
-                      <span class="compare-label compare-label--ours">Ours</span>
-                      <span class="compare-label compare-label--baseline">StraightForward</span>
+                      <span class="compare-label compare-label--ours">Sharp3D</span>
+                      <span class="compare-label compare-label--baseline">Direct merge</span>
                     </div>
                     <div class="compare-viewport" data-compare-viewport style="--compare-x: 50%">
                       <img
                         class="compare-img compare-img--baseline"
                         src="assets/Comparison/Cat/straightforward.png"
-                        alt="StraightForward baseline, Cat scene"
+                        alt="Direct merge baseline, Cat scene"
                         draggable="false"
                         loading="lazy"
                       />
                       <img
                         class="compare-img compare-img--ours"
                         src="assets/Comparison/Cat/ours.png"
-                        alt="Sharp3D ours, Cat scene"
+                        alt="Sharp3D, Cat scene"
                         draggable="false"
                         loading="lazy"
                       />
@@ -189,24 +194,23 @@
                 </div>
                 <div class="carousel-slide compare-carousel-slide" data-carousel-slide>
                   <h3 class="compare-slide-title">Garden</h3>
-                  <p class="compare-slide-caption">Garden — same naming and layout as Bird and Cat.</p>
                   <div class="compare-slider">
                     <div class="compare-labels" aria-hidden="true">
-                      <span class="compare-label compare-label--ours">Ours</span>
-                      <span class="compare-label compare-label--baseline">StraightForward</span>
+                      <span class="compare-label compare-label--ours">Sharp3D</span>
+                      <span class="compare-label compare-label--baseline">Direct merge</span>
                     </div>
                     <div class="compare-viewport" data-compare-viewport style="--compare-x: 50%">
                       <img
                         class="compare-img compare-img--baseline"
                         src="assets/Comparison/Garden/straightforward.png"
-                        alt="StraightForward baseline, Garden scene"
+                        alt="Direct merge baseline, Garden scene"
                         draggable="false"
                         loading="lazy"
                       />
                       <img
                         class="compare-img compare-img--ours"
                         src="assets/Comparison/Garden/ours.png"
-                        alt="Sharp3D ours, Garden scene"
+                        alt="Sharp3D, Garden scene"
                         draggable="false"
                         loading="lazy"
                       />
@@ -219,24 +223,23 @@
                 </div>
                 <div class="carousel-slide compare-carousel-slide" data-carousel-slide>
                   <h3 class="compare-slide-title">Street</h3>
-                  <p class="compare-slide-caption">Street.</p>
                   <div class="compare-slider">
                     <div class="compare-labels" aria-hidden="true">
-                      <span class="compare-label compare-label--ours">Ours</span>
-                      <span class="compare-label compare-label--baseline">StraightForward</span>
+                      <span class="compare-label compare-label--ours">Sharp3D</span>
+                      <span class="compare-label compare-label--baseline">Direct merge</span>
                     </div>
                     <div class="compare-viewport" data-compare-viewport style="--compare-x: 50%">
                       <img
                         class="compare-img compare-img--baseline"
                         src="assets/Comparison/Street/straightforward.png"
-                        alt="StraightForward baseline, Street scene"
+                        alt="Direct merge baseline, Street scene"
                         draggable="false"
                         loading="lazy"
                       />
                       <img
                         class="compare-img compare-img--ours"
                         src="assets/Comparison/Street/ours.png"
-                        alt="Sharp3D ours, Street scene"
+                        alt="Sharp3D, Street scene"
                         draggable="false"
                         loading="lazy"
                       />
@@ -262,20 +265,13 @@
         <div class="container">
           <h2 class="section-title">Qualitative Results</h2>
           <p class="section-lead">
-            Sparse input views (left) and the reconstructed 3D Gaussian scene (right). Drag to orbit,
-            scroll to zoom. Switch scenes with the arrows; click Load 3D Gaussian to load each model.
+            Select a thumbnail to inspect an input image. Load the corresponding scene, then drag to rotate
+            the view or scroll to zoom.
           </p>
           <p class="results-render-note">
-            Interactive previews use the
-            <a href="https://sparkjs.dev/" target="_blank" rel="noopener noreferrer">SparkJS</a>
-            renderer with SPZ-compressed splats for faster loading. Transcoding to SPZ may cause
-            <strong>minor</strong> differences in appearance compared to the original reconstruction.
-            For matching renders, download the source
-            <code>.ply</code>
-            files from our
-            <a href="https://huggingface.co/datasets/zhaofq/Sharp3D/tree/main" target="_blank" rel="noopener noreferrer">Hugging Face dataset</a>
-            and view them in
-            <a href="https://superspl.at/editor" target="_blank" rel="noopener noreferrer">SuperSplat</a>.
+            We use <a href="https://sparkjs.dev/">Spark</a> to display compressed SPZ files in the browser.
+            The <a href="https://huggingface.co/datasets/zhaofq/Sharp3D/tree/main">original PLY files</a>
+            are available for viewing in <a href="https://superspl.at/editor">SuperSplat</a>.
           </p>
           <div class="carousel card-surface results-carousel" data-carousel data-carousel-autoplay="false">
             <div class="carousel-viewport results-carousel-viewport">
@@ -283,7 +279,7 @@
                 <div class="carousel-slide results-carousel-slide" data-carousel-slide>
                   <h3 class="results-slide-title">Bird</h3>
                   <p class="results-slide-caption">
-                    Three sparse views → feed-forward 3D Gaussian reconstruction.
+                    Reconstructed from three input views.
                   </p>
                   <div class="results-showcase">
                     <aside class="results-thumbs results-thumbs--count-3" aria-label="Input views, Bird">
@@ -348,7 +344,7 @@
                 <div class="carousel-slide results-carousel-slide" data-carousel-slide>
                   <h3 class="results-slide-title">Cat</h3>
                   <p class="results-slide-caption">
-                    Four sparse views → feed-forward 3D Gaussian reconstruction.
+                    Reconstructed from four input views.
                   </p>
                   <div class="results-showcase">
                     <aside class="results-thumbs results-thumbs--count-4" aria-label="Input views, Cat">
@@ -423,7 +419,7 @@
                 <div class="carousel-slide results-carousel-slide" data-carousel-slide>
                   <h3 class="results-slide-title">Street</h3>
                   <p class="results-slide-caption">
-                    Three sparse views → feed-forward 3D Gaussian reconstruction.
+                    Reconstructed from three input views.
                   </p>
                   <div class="results-showcase">
                     <aside class="results-thumbs results-thumbs--count-3" aria-label="Input views, Street">
@@ -488,7 +484,7 @@
                 <div class="carousel-slide results-carousel-slide" data-carousel-slide>
                   <h3 class="results-slide-title">FlowerStreet</h3>
                   <p class="results-slide-caption">
-                    Twenty-six dense views - feed-forward 3D Gaussian reconstruction. Model may be larger than others; load may take longer.
+                    Reconstructed from 26 views. Six input images are shown.
                   </p>
                   <div class="results-showcase">
                     <aside class="results-thumbs results-thumbs--count-6" aria-label="Input views, FlowerStreet">
@@ -588,35 +584,33 @@
         </div>
       </section>
 
-      <section id="training" class="fade-in" aria-label="Three-stage training">
+      <section id="inference" class="fade-in">
         <div class="container">
-          <h2 class="section-title">Three-stage Training</h2>
+          <h2 class="section-title">Inference</h2>
           <p class="section-lead">
-            <strong>Sharp3D</strong> is trained in three sequential stages: geometry is cleaned first, cross-view
-            ownership of Gaussians is stabilized, then the full stack is refined jointly. Link checkpoints or configs per
-            stage here when you release them.
+            The <a href="https://github.com/zhaofuq/sharp3d#installation">inference code</a> includes the three
+            input images of the Bird scene. We distribute the
+            <a href="https://huggingface.co/zhaofq/Sharp3D">Gaussian head</a> separately (139 MiB).
+            Running <code>python prepare.py</code> downloads the DA3 and SHARP weights from their original sources,
+            verifies the three files and assembles the full checkpoint (approximately 9 GiB).
           </p>
           <div class="spec-grid">
             <div class="spec-card">
-              <h3>Stage 1 · Geometry Filtering Training</h3>
-              <p>
-                Trains or adapts the multi-view geometric pathway so cameras, depth, and structure are filtered into
-                reliable signals for the Gaussian branch—reducing noise that would otherwise smear or duplicate splats.
-              </p>
+              <h3>Multiple images</h3>
+              <p>Use overlapping views of a static scene at the same resolution. Sharp3D estimates the cameras
+                and depth, corrects the per-view Gaussians and exports a single PLY file.
+                By default, we discard Gaussians with opacity below 0.05.</p>
             </div>
             <div class="spec-card">
-              <h3>Stage 2 · Ownership Preserving Training</h3>
-              <p>
-                Encourages each Gaussian to maintain consistent responsibility across views—so appearance and geometry
-                stay aligned with sparse inputs before full joint optimization.
-              </p>
+              <h3>Single image</h3>
+              <p>With one RGB image, we run SHARP directly. There are no additional views from which to
+                estimate cross-view discrepancies.</p>
             </div>
             <div class="spec-card">
-              <h3>Stage 3 · Joint Finetuning</h3>
-              <p>
-                End-to-end finetuning of geometry and splat parameters together for sharp, multi-view consistent renders
-                while preserving the scene layout learned in earlier stages.
-              </p>
+              <h3>Known geometry</h3>
+              <p>Supply depth and intrinsics for each image, together with camera poses for multiple views.
+                This option bypasses DA3. We transform the SHARP Gaussians using the supplied cameras and
+                merge them without learned cross-view correction.</p>
             </div>
           </div>
         </div>
@@ -625,7 +619,6 @@
       <section id="bibtex" class="fade-in">
         <div class="container">
           <h2 class="section-title">Citation</h2>
-          <p class="section-lead">To cite the Sharp3D project, use the following entry.</p>
           <pre class="bibtex"><code>@misc{sharp3d2026,
   title        = {Sharp3D: High-Fidelity 3D Gaussian Scenes Generation from Multiple Images},
   author       = {Fuqiang Zhao},

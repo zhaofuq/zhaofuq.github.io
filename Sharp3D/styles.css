@@ -1046,3 +1046,35 @@ pre.bibtex {
   opacity: 1;
   transform: none;
 }
+
+#method .card-surface {
+  margin-bottom: 1.5rem;
+}
+
+.pipeline-figure a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.pipeline-figure figcaption {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 760px) {
+  .pipeline-figure a {
+    overflow-x: auto;
+  }
+
+  .pipeline-figure img {
+    min-width: 920px;
+  }
+}
+
+.pipeline-figure .open-pipeline {
+  display: inline;
+  white-space: nowrap;
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
