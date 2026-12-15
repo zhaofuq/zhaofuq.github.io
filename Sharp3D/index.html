@@ -43,7 +43,7 @@
           <!-- <p class="venue"><sup>1</sup>Institution A &nbsp;·&nbsp; <sup>2</sup>Institution B (conference / journal TBD)</p> -->
           <div class="btn-row">
             <a class="btn btn-primary" href="https://github.com/zhaofuq/sharp3d">Code on GitHub</a>
-            <a class="btn btn-ghost" href="https://huggingface.co/zhaofq/Sharp3D">Model weights (139 MiB)</a>
+            <a class="btn btn-ghost" href="https://huggingface.co/zhaofq/Sharp3D">Model weights</a>
             <a class="btn btn-ghost" href="#results">Interactive results</a>
           </div>
         </div>
@@ -589,10 +589,12 @@
           <h2 class="section-title">Inference</h2>
           <p class="section-lead">
             The <a href="https://github.com/zhaofuq/sharp3d#installation">inference code</a> includes the three
-            input images of the Bird scene. We distribute the
-            <a href="https://huggingface.co/zhaofq/Sharp3D">Gaussian head</a> separately (139 MiB).
-            Running <code>python prepare.py</code> downloads the DA3 and SHARP weights from their original sources,
-            verifies the three files and assembles the full checkpoint (approximately 9 GiB).
+            input images of the Bird scene. For non-commercial research, download the
+            <a href="https://huggingface.co/zhaofq/Sharp3D/resolve/main/sharp3d.pt?download=true">inference checkpoint (8.25 GiB)</a>
+            and save it as <code>checkpoints/sharp3d.pt</code>. It includes the required DA3, SHARP and Gaussian head weights.
+            If you already have the two base models, you can instead use the
+            <a href="https://huggingface.co/zhaofq/Sharp3D/resolve/main/sharp3d.safetensors">Gaussian head (139 MiB)</a>
+            and assemble the checkpoint locally with <code>python prepare.py</code>.
           </p>
           <div class="spec-grid">
             <div class="spec-card">
