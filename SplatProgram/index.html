@@ -32,7 +32,7 @@
       <p class="eyebrow">Technical report &nbsp; / &nbsp; December 2026</p>
       <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
       <p class="byline"><a href="/">Fuqiang Zhao</a><span>Crysta AI</span></p>
-      <div class="actions"><a class="primary" href="SplatProgram.pdf?v=9855ce2a" target="_blank" rel="noopener">Report <small>PDF ↗</small></a><a href="#demo">House demo</a><a href="#compare">Compare views</a></div>
+      <div class="actions"><a class="primary" href="SplatProgram.pdf?v=6815ce25" target="_blank" rel="noopener">Report <small>PDF ↗</small></a><a href="#demo">House demo</a><a href="#compare">Compare views</a></div>
     </div>
     <figure class="wrap cover" id="house-views">
       <a href="assets/match14.webp" id="enlarge"><img src="assets/match14-1280.webp" srcset="assets/match14-832.webp 832w, assets/match14-1280.webp 1280w, assets/match14.webp 2160w" sizes="(max-width: 1000px) 92vw, 925px" alt="House 17 from the right. A brick gable rises above the blue front door. Two clipped shrubs overlap the adjacent wing." width="2160" height="1215" fetchpriority="high"></a>
@@ -49,12 +49,12 @@
       <h2>How would an agent edit this house?</h2>
       <div class="prose">
         <p>Ask an agent to change eight windows from six panes to twelve. In a mesh editor it can repeat a bar at a new spacing and keep the brickwork intact. In a cloud of millions of Gaussians, even finding the bars is difficult. The color of one pixel may come from the frame, the glass and the wall.</p>
-        <p>We present <strong>SplatProgram</strong>. The agent writes a program that gives each surface a name, dimensions and a material. A learned decoder turns a local view of that surface into Gaussians. We can now trace a footprint in the rendering back to the part that produced it.</p>
+        <p>We present <strong>SplatProgram</strong>. The agent writes a program that gives each surface a name, dimensions and a material. A learned decoder turns a local view of that surface into Gaussians. We can trace a footprint back to the part that produced it. The same renderer can now show individual brick courses and the leaves of a tree reconstructed from a photograph.</p>
       </div>
     </section>
     <section id="demo" class="wrap">
       <h2>House 17 in motion</h2>
-      <p class="prose">Watch the conifers move against the brickwork. Both clips use the same procedural house. Each starts from a camera fitted to a different photograph and takes a short path around it. We reconstruct the surroundings separately for each clip.</p>
+      <p class="prose">Watch the conifers move against the brickwork. Both clips use the same procedural house. Each follows a short path around a camera fitted to a photograph. The stills show the full frame. The clips use a slightly tighter crop. We reconstruct the surroundings separately for each clip.</p>
       <div class="grid two motions">
         <figure><video controls muted playsinline loop preload="none" poster="assets/open14.webp" width="1600" height="900" aria-label="Oblique view of House 17. The camera shifts across the conifers and brick facade.">
           <source src="assets/glide14.mp4" type="video/mp4"></video>
@@ -231,15 +231,26 @@
       <h3>Isolating the effect of the decoder</h3>
       <div class="prose">
         <p>At a fixed count of 98,304 Gaussians per plane, ranking cells by the color differences inside them increases the fraction of strong-edge contrast retained from <strong>36.65% to 40.43%</strong> over uniform splitting. We see this increase on all 16 test materials. The mean PSNR gain is only 0.055 dB.</p>
-        <p>There is a trade-off. Narrow fixed footprints can produce sharper edges on a plane. They let through 3.12% of the background on average, compared with 0.27% for our decoder. The <a href="SplatProgram.pdf?v=9855ce2a#page=8">report</a> gives the controls, viewing angles and measurement protocol.</p>
+        <p>There is a trade-off. Narrow fixed footprints can produce sharper edges on a plane. They let through 3.12% of the background on average, compared with 0.27% for our decoder. The <a href="SplatProgram.pdf?v=6815ce25#page=9">report</a> gives the controls, viewing angles and measurement protocol.</p>
         <p>We also evaluate 68 pairs of RGB-D crops. Adding extra samples increases PSNR in 63 of the 68 target views, by 0.295 dB on average across all views. Here the mean count rises from 65,536 to 97,688. The planar study above holds the count fixed.</p>
         <p><a href="data/scores.csv" download>Planar measurements · 384 rows ↓</a> &nbsp; <a href="data/rgbd.csv" download>RGB-D measurements · 136 rows ↓</a></p>
       </div>
+      <figure class="diagram" id="detail-gains">
+        <a href="assets/detail-gains.png"><img src="assets/detail-gains.png" alt="Ranked splits increase strong-edge contrast on all 16 materials and nine house views. PSNR improves for nine materials and three views." width="1760" height="866" loading="lazy"></a>
+        <figcaption>Ranked minus uniform splitting at equal count. Edge changes are in percentage points. Each material averages three directions. <a href="assets/detail-gains.png">Enlarge ↗</a></figcaption>
+      </figure>
+      <div class="prose" id="data">
+        <h3>Measurements</h3>
+        <p><a href="data/measurements.zip" download>Download all measurements and the analysis script · 219 KB ↓</a></p>
+        <p>The archive contains seven CSV files and a Python script that recomputes the reported means and paired changes. See the <a href="data/README.txt">data guide</a> for camera fits, metric definitions and crop coordinates, and the <a href="data/materials.csv" download>material list ↓</a> for the 16 textures and their authors.</p>
+      </div>
+      <details id="limitations"><summary>What happens outside a reconstructed view?</summary>
       <div class="grid two">
         <figure><img src="assets/macro.webp" width="1536" height="1024" alt="An oblique view of the petals against the colored screen." loading="lazy"><figcaption>Detail from a nearby view</figcaption></figure>
         <figure><img src="assets/limit.webp" width="1200" height="800" alt="The background has a gap beyond the coverage of the photograph." loading="lazy"><figcaption>Beyond the garden camera’s field of view</figcaption></figure>
       </div>
       <p class="prose">The decoded materials contain baked lighting. Moving the bowl would require updating its shadow. A large camera motion can also reveal parts of the garden that the input never observed.</p>
+      </details>
     </section>
     <section id="citation" class="wrap">
       <h2>Citation</h2>
