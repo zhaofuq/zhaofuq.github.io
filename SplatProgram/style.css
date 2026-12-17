@@ -164,3 +164,13 @@ caption{text-align:left;font-weight:600;margin-bottom:13px}
 #tour summary{max-width:815px;margin-inline:auto}
 #tour video{max-width:960px}
 @media(max-width:640px){.house-choices{margin-top:15px;gap:10px}.house-choices label{font-size:14px}.cover figcaption{margin-top:12px}}
+
+#brickwork,#sashes{scroll-margin-top:85px}
+#brickwork a,#sashes a{text-decoration:none}
+#brickwork a:hover,#sashes a:hover{text-decoration:underline}
+.changes{margin:16px auto 0;display:flex;justify-content:center;align-items:center;gap:10px 17px;color:var(--sub);font-size:15px}
+.changes output{display:block;max-width:510px;font-size:14px;line-height:1.55}
+.changes button{flex:none}
+.wipe-stage canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.wipe-stage.map :is(.handle,input,.wipe-before){display:none}
+@media(max-width:700px){.changes{flex-direction:column;text-align:center;font-size:14px}}

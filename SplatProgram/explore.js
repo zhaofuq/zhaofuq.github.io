@@ -83,7 +83,7 @@ function controls() {
 controls();
 
 function compareParts() {
-  const modes = document.querySelector('.modes');
+  const modes = document.querySelector('#garden .modes');
   const buttons = [...modes.querySelectorAll('button')];
   const wipe = document.querySelector('#shell');
   const stage = wipe.querySelector('.wipe-stage');
@@ -234,3 +234,109 @@ function houseViews(){
   btn.forEach(b=>b.addEventListener('click',()=>set(b.dataset.pose,check.checked)));
 }
 houseViews();
+
+function houseComparisons(id, closeup, full, labels) {
+  const panel = document.getElementById(id);
+  const tabs = document.querySelectorAll('[aria-controls="' + id + '"]');
+  if (!panel || !tabs.length) return;
+  const stage = panel.querySelector('.wipe-stage');
+  const images = ['before', 'after'].map(side => stage.querySelector('.wipe-' + side));
+  const links = [...panel.querySelectorAll('figcaption a')];
+  const hint = panel.querySelector('.hint');
+  const action = panel.querySelector('.changes');
+  const range = stage.querySelector('input');
+  const canvas = panel.querySelector('canvas');
+  const text = action?.querySelector('output');
+  const button = action?.querySelector('button');
+  let last = 0;
+  let loaded;
+  let mode = 'detail';
+  const normal = () => {
+    if (button) {
+      button.setAttribute('aria-pressed','false');
+      canvas.hidden = true;
+      range.disabled = false;
+      stage.classList.remove('map');
+      text.textContent = 'Compare the two lossless renders at full resolution.';
+    }
+    hint.textContent = 'Drag the divider';
+  };
+  if (button) button.addEventListener('click', () => {
+    if (!loaded || mode === 'detail') return;
+    if (!canvas.hidden) return normal();
+    try {
+      // Read the two decoded, same-pose WebPs before CSS scaling or clipping.
+      const w = canvas.width = loaded[0].naturalWidth;
+      const h = canvas.height = loaded[0].naturalHeight;
+      const ctx = canvas.getContext('2d', {willReadFrequently:true});
+      const [a,b] = loaded.map(img => {
+        ctx.drawImage(img, 0, 0);
+        return ctx.getImageData(0,0,w,h);
+      });
+      let changed = 0;
+      const p = a.data, q = b.data;
+      for (let i = 0; i < q.length; i += 4) {
+        const largest = Math.max(Math.abs(p[i]-q[i]), Math.abs(p[i+1]-q[i+1]), Math.abs(p[i+2]-q[i+2]));
+        if (largest > 5) {
+          q[i] = 255; q[i+1] = 179; q[i+2] = 57;
+          changed++;
+        } else {
+          const shade = .11*q[i]+.32*q[i+1]+.05*q[i+2];
+          q[i] = shade*.75; q[i+1] = shade*.92; q[i+2] = shade;
+        }
+      }
+      ctx.putImageData(b,0,0);
+      const result = 'Amber marks '+changed.toLocaleString('en-US')+' pixels ('+(100*changed/(w*h)).toFixed(2)+'%) where any RGB channel differs by more than 5 out of 255.';
+      canvas.setAttribute('aria-label',result);
+      canvas.hidden = false;
+      button.setAttribute('aria-pressed','true');
+      range.disabled = true;
+      stage.classList.add('map');
+      hint.textContent = 'Window changes';
+      text.textContent = result;
+    } catch {
+      normal();
+      text.textContent = 'This browser could not compare the pixel values. The slider is still available.';
+    }
+  });
+
+  tabs[0].parentElement.hidden = false;
+  tabs.forEach(tab => tab.addEventListener('click', async () => {
+    const token = ++last;
+    const pick = tab.dataset.framing;
+    const detail = pick === 'detail';
+    const names = detail ? closeup : full.map(n => n + pick);
+    const desc = detail ? 'Close-up' : pick === '14' ? 'Oblique view 14' : 'Front view 5';
+    stage.setAttribute('aria-busy', 'true');
+    if (button) button.disabled = true;
+    hint.textContent = 'Loading both views…';
+    try {
+      const pair = await Promise.all(names.map(n => decoded('assets/' + n + '.webp','high')));
+      if (token !== last) return;
+      if (pair[0].naturalWidth !== pair[1].naturalWidth || pair[0].naturalHeight !== pair[1].naturalHeight) throw Error('Mismatched pair');
+      normal();
+      images.forEach((n,i) => {
+        n.setAttribute('width',pair[i].naturalWidth);
+        n.setAttribute('height',pair[i].naturalHeight);
+        n.src = pair[i].src;
+        n.alt = desc + ' of House 17. ' + labels[i];
+        links[i].href = n.src;
+      });
+      mode = pick;
+      loaded = pair;
+      if (action) action.hidden = detail;
+      tabs.forEach(t => t.setAttribute('aria-pressed', t === tab));
+    } catch {
+      if (token === last) hint.textContent = 'Could not load this pair. Try again.';
+    } finally {
+      if (token === last) {
+        stage.removeAttribute('aria-busy');
+        if (button) button.disabled = false;
+      }
+    }
+  }));
+}
+houseComparisons('brickwork', ['flat-brick','brick'], ['mean','match'],
+  ['One average color per building face.', 'Full material detail decoded into Gaussians.']);
+houseComparisons('sashes', ['grid0','grid1'], ['six','twelve'],
+  ['Six panes per front window.', 'Twelve panes per front window.']);

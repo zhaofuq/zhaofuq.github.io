@@ -16,8 +16,8 @@
   <meta property="og:url" content="https://zhaofuq.github.io/SplatProgram/">
   <link rel="canonical" href="https://zhaofuq.github.io/SplatProgram/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script src="explore.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script src="explore.js?v=6" defer></script>
 </head>
 <body id="top">
   <header><div class="wrap">
@@ -79,27 +79,42 @@
     </section>
     <section id="compare" class="wrap">
       <h2>What does the material contribute?</h2>
-      <p class="prose">Move the divider across the entrance. On the left we replace the colors of the Gaussians on each building face by their mean. On the right we restore the decoded colors. The centers, footprints, opacities, lighting in the surroundings and camera remain fixed.</p>
+      <p class="prose">Move the divider across the house. On the left we replace the colors of the Gaussians on each building face by their mean. On the right we restore the decoded colors. The centers, footprints, opacities, lighting in the surroundings and camera remain fixed.</p>
+      <div class="modes framing" role="group" aria-label="View of the building materials" hidden>
+        <button aria-controls="brickwork" data-framing="detail" aria-pressed="false">Close-up</button>
+        <button aria-controls="brickwork" data-framing="14" aria-pressed="true">Oblique</button>
+        <button aria-controls="brickwork" data-framing="5" aria-pressed="false">Front</button>
+      </div>
       <figure class="wipe" id="brickwork">
         <div class="wipe-stage" style="--position:35%">
-          <img class="wipe-after" src="assets/brick.webp" alt="The same footprint geometry with the decoded colors of the brick and trim." width="1440" height="900" loading="lazy">
-          <img class="wipe-before" src="assets/flat-brick.webp" alt="The same Gaussian house with each building face set to its mean color." width="1440" height="900" loading="lazy">
+          <img class="wipe-after" src="assets/match14.webp" alt="The same footprint geometry with the decoded colors of the brick and trim." width="2160" height="1215" loading="lazy">
+          <img class="wipe-before" src="assets/mean14.webp" alt="The same Gaussian house with each building face set to its mean color." width="2160" height="1215" loading="lazy">
           <span class="handle" aria-hidden="true"></span>
           <input type="range" min="0" max="100" value="35" aria-label="Reveal the face averages over the decoded facade" aria-valuetext="35 percent of the left view">
         </div>
-        <figcaption><span>One color per face</span><span class="hint">Drag the divider</span><span>Decoded appearance</span></figcaption>
+        <figcaption><span><a href="assets/mean14.webp">One color per face ↗</a></span><span class="hint" role="status">Drag the divider</span><span><a href="assets/match14.webp">Decoded appearance ↗</a></span></figcaption>
       </figure>
-      <p class="prose center"><a href="assets/house-flat.webp">Full view with face averages ↗</a> &nbsp; <a href="assets/house.webp">Full decoded view ↗</a></p>
-      <h3>Change the windows. Keep the brickwork.</h3>
-      <p class="prose">For the edit we give the windows explicit frames, bars and recessed panes in a second version of the house. We change the layout of eight front windows and narrow the bars from 34 to 28 mm. Both views below use the same crop of the front camera.</p>
+      <p class="prose center">Each full view includes the Sharp3D surroundings from its photograph. The close-up uses the original modeled garden.</p>
+      <h3 id="windows">Change eight windows. Keep the brickwork.</h3>
+      <p class="prose">For the edit we give the windows explicit frames, bars and recessed panes in a second version of the house. We change the layout of eight front windows and narrow the bars from 34 to 28 mm. Start with the two windows beside the door. Switch to a full view and select <strong>Highlight changes</strong> to find all eight windows in the reconstructed garden.</p>
+      <div class="modes framing" role="group" aria-label="View of the eight windows" hidden>
+        <button aria-controls="sashes" data-framing="detail" aria-pressed="true">Close-up</button>
+        <button aria-controls="sashes" data-framing="14" aria-pressed="false">Oblique</button>
+        <button aria-controls="sashes" data-framing="5" aria-pressed="false">Front</button>
+      </div>
       <figure class="wipe" id="sashes">
         <div class="wipe-stage" style="--position:34%">
           <img class="wipe-after" src="assets/grid1.webp" alt="Three columns and four rows of panes with the surrounding wall unchanged." width="1440" height="864" loading="lazy">
           <img class="wipe-before" src="assets/grid0.webp" alt="Two columns and three rows of panes beside the blue door." width="1440" height="864" loading="lazy">
           <span class="handle" aria-hidden="true"></span>
+          <canvas role="img" hidden></canvas>
           <input type="range" min="0" max="100" value="34" aria-label="Compare six and twelve panes in the front windows" aria-valuetext="34 percent of the left view">
         </div>
-        <figcaption><span>2 × 3 panes</span><span class="hint">Drag the divider</span><span>3 × 4 panes</span></figcaption>
+        <figcaption><span><a href="assets/grid0.webp">2 × 3 panes ↗</a></span><span class="hint" role="status">Drag the divider</span><span><a href="assets/grid1.webp">3 × 4 panes ↗</a></span></figcaption>
+        <div class="changes" hidden>
+          <button type="button" aria-pressed="false">Highlight changes</button>
+          <output aria-live="polite"></output>
+        </div>
       </figure>
       <p class="prose">Only one of 25 pages needs decoding again. Across the other 2,247 faces, all <strong>6,996,432 Gaussians</strong> in the two exports agree byte for byte. We then reduced the inset of four side windows from 90.75 to 17 mm. Only 48 panes moved. We could reuse every page and obtained the same file as a full rebuild. <a href="data/edits.csv" download>Per-face counts and hashes ↓</a></p>
       <h3 id="mesh">Same house, same textures</h3>
