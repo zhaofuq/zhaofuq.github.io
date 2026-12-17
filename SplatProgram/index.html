@@ -11,13 +11,13 @@
   <meta name="citation_publication_date" content="2026/12/17">
   <meta name="citation_pdf_url" content="https://zhaofuq.github.io/SplatProgram/SplatProgram.pdf">
   <meta property="og:title" content="SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation">
-  <meta property="og:image" content="https://zhaofuq.github.io/SplatProgram/assets/house.webp">
+  <meta property="og:image" content="https://zhaofuq.github.io/SplatProgram/assets/match14.webp">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://zhaofuq.github.io/SplatProgram/">
   <link rel="canonical" href="https://zhaofuq.github.io/SplatProgram/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="explore.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="explore.js?v=5" defer></script>
 </head>
 <body id="top">
   <header><div class="wrap">
@@ -34,9 +34,16 @@
       <p class="byline"><a href="/">Fuqiang Zhao</a><span>Crysta AI</span></p>
       <div class="actions"><a class="primary" href="SplatProgram.pdf?v=9855ce2a" target="_blank" rel="noopener">Report <small>PDF ↗</small></a><a href="#demo">House demo</a><a href="#compare">Compare views</a></div>
     </div>
-    <figure class="wrap cover">
-      <a href="assets/house.webp"><img src="assets/house-medium.webp" srcset="assets/house-mobile.webp 832w, assets/house-medium.webp 1280w, assets/house.webp 2160w" sizes="(max-width: 1000px) 92vw, 925px" alt="A two-story brick house with dormers, an arched window and a blue front door seen across a lawn." width="2160" height="1215" fetchpriority="high"></a>
-      <figcaption><strong>House 17.</strong> A program places the walls, roof and steps. A surface decoder turns their materials into 3D Gaussians. We render the house and garden from a camera fitted to a reference photograph.</figcaption>
+    <figure class="wrap cover" id="house-views">
+      <a href="assets/match14.webp" id="enlarge"><img src="assets/match14-1280.webp" srcset="assets/match14-832.webp 832w, assets/match14-1280.webp 1280w, assets/match14.webp 2160w" sizes="(max-width: 1000px) 92vw, 925px" alt="House 17 from the right. A brick gable rises above the blue front door. Two clipped shrubs overlap the adjacent wing." width="2160" height="1215" fetchpriority="high"></a>
+      <div class="house-choices" hidden>
+        <div role="group" aria-label="Reference camera">
+          <button data-pose="14" aria-pressed="true">Oblique</button>
+          <button data-pose="5" aria-pressed="false">Front</button>
+        </div>
+        <label><input type="checkbox" id="show-site" checked> Include Sharp3D surroundings</label>
+      </div>
+      <figcaption><strong>House 17.</strong> A program specifies the walls, roof and steps. Our surface decoder turns their materials into 3D Gaussians. <span id="context-note" aria-live="polite">We add grass and trees reconstructed by Sharp3D from the photograph at view 14.</span></figcaption>
     </figure>
     <section id="overview" class="wrap">
       <h2>How would an agent edit this house?</h2>
@@ -47,16 +54,28 @@
     </section>
     <section id="demo" class="wrap">
       <h2>House 17 in motion</h2>
-      <figure class="house-film"><video controls playsinline preload="none" poster="assets/house-medium.webp" width="1920" height="1080" aria-label="Four silent camera moves around the front of House 17">
-        <source src="assets/walk.mp4" type="video/mp4"></video>
-        <figcaption>We start from reference view 14, move past the dormers and the entrance, and end at view 5. Every frame is a fresh rendering of the same 8,941,999 Gaussians. <a href="assets/walk.mp4">Open film · 18 s ↗</a></figcaption></figure>
+      <p class="prose">Watch the conifers move against the brickwork. Both clips use the same procedural house. Each starts from a camera fitted to a different photograph and takes a short path around it. We reconstruct the surroundings separately for each clip.</p>
+      <div class="grid two motions">
+        <figure><video controls muted playsinline loop preload="none" poster="assets/open14.webp" width="1600" height="900" aria-label="Oblique view of House 17. The camera shifts across the conifers and brick facade.">
+          <source src="assets/glide14.mp4" type="video/mp4"></video>
+          <figcaption>View 14 · <a href="assets/glide14.mp4">Oblique, 8 s ↗</a> &nbsp; <a href="assets/match14.webp">Still ↗</a></figcaption></figure>
+        <figure><video controls muted playsinline loop preload="none" poster="assets/open5.webp" width="1600" height="900" aria-label="Front view of House 17. The camera rises toward the roof.">
+          <source src="assets/glide5.mp4" type="video/mp4"></video>
+          <figcaption>View 5 · <a href="assets/glide5.mp4">Front, 8 s ↗</a> &nbsp; <a href="assets/match5.webp">Still ↗</a></figcaption></figure>
+      </div>
+      <p class="prose">We mask the building in the reconstructed Gaussians, align the remaining points to the entrance and combine them with the modeled scene. Existing garden assets cover gaps. Some seams remain near the steps and roof. Switch off Sharp3D <a href="#house-views">above</a> to see the original landscaping.</p>
+      <details id="tour"><summary>Take a wider camera path through one fixed scene · 18 s</summary>
+        <figure class="house-film"><video controls playsinline preload="none" poster="assets/house-medium.webp" width="1920" height="1080" aria-label="Four silent camera moves around the front of House 17 with the original landscaping">
+          <source src="assets/walk.mp4" type="video/mp4"></video>
+          <figcaption>For this longer path we use the same 8,941,999 Gaussians throughout, with the original modeled garden. We start from view 14, pass the dormers and the entrance, and finish at view 5. <a href="assets/walk.mp4">Open film ↗</a></figcaption></figure>
+      </details>
       <h3>Brick by brick</h3>
       <div class="grid two house-study">
         <figure><a href="assets/house-front.webp"><img src="assets/dormer.webp" width="1440" height="900" alt="Two dormer windows, horizontal siding and shingle courses." loading="lazy"></a><figcaption>The roof seen from the <a href="assets/house-front.webp">front camera ↗</a></figcaption></figure>
         <figure><a href="assets/brick.webp"><img src="assets/brick.webp" width="1440" height="900" alt="The arched window and individual brick courses in the central gable." loading="lazy"></a><figcaption>The entrance seen from the <a href="assets/house.webp">opening camera ↗</a></figcaption></figure>
       </div>
       <p class="prose">The brick courses, the thin white lines in the arched window and much of the shading come from photographs mapped to the surfaces. We decode eight pages of these materials into 4,118,101 Gaussians for the building and hardscape. The lawn, shrubs and distant trees are separate Gaussian assets.</p>
-      <p class="prose">To match the photographs, we fitted cameras to architectural landmarks. The median reprojection errors are 4.15 and 4.38 pixels for the opening and closing views at 1440 × 810. These numbers measure the camera fit on the selected points. <a href="data/camera-fit.csv" download>Camera fits ↓</a></p>
+      <p class="prose">To match the photographs, we fitted cameras to architectural landmarks. The median reprojection errors are 4.15 and 4.38 pixels for views 14 and 5 at 1440 × 810. These numbers measure the camera fit on the selected points. <a href="data/camera-fit.csv" download>Camera fits ↓</a></p>
     </section>
     <section id="compare" class="wrap">
       <h2>What does the material contribute?</h2>

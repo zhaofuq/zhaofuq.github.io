@@ -151,3 +151,16 @@ caption{text-align:left;font-weight:600;margin-bottom:13px}
 @media(max-width:490px){
   .measurements th:last-child,.measurements td:last-child{display:none}
 }
+
+.house-choices,.house-choices>div,.house-choices label{display:flex;justify-content:center;align-items:center}
+.house-choices{gap:12px 25px;margin:21px auto 0;flex-wrap:wrap}
+.house-choices>div{gap:7px}
+.house-choices label{gap:6px;font-size:15px;cursor:pointer}
+.house-choices input{height:17px;width:17px}
+#enlarge{display:block;cursor:zoom-in}
+#enlarge[aria-busy=true]{cursor:progress}
+#demo .motions figure{width:100%}
+.motions{margin-bottom:18px}
+#tour summary{max-width:815px;margin-inline:auto}
+#tour video{max-width:960px}
+@media(max-width:640px){.house-choices{margin-top:15px;gap:10px}.house-choices label{font-size:14px}.cover figcaption{margin-top:12px}}

@@ -185,3 +185,52 @@ function inspectArchitecture(){
   select.addEventListener('change',()=>loadPart(want,select.value));
 }
 inspectArchitecture();
+
+function houseViews(){
+  const ui=document.querySelector('.house-choices');
+  if(!ui)return;
+  const link=document.getElementById('enlarge');
+  const img=link.querySelector('img');
+  const btn=[...ui.querySelectorAll('button')];
+  const check=document.getElementById('show-site');
+  const caption=document.getElementById('context-note');
+  const opt={
+    14:{withSite:['match14-832','match14-1280','match14'],plain:['house-mobile','house-medium','house'],desc:'An oblique view of House 17 with a blue door and two clipped conifers.'},
+    5:{withSite:['match5-832','match5-1280','match5'],plain:['house-front'],desc:'The front of House 17 and the two dormers above the left wing.'}
+  };
+  const path=n=>'assets/'+n+'.webp';
+  let current='14',requested='14',added=true,serial=0;
+  async function set(pose,include){
+    const token=++serial;
+    requested=pose;
+    link.setAttribute('aria-busy','true');
+    const choice=opt[pose][include?'withSite':'plain'];
+    const targetWidth=img.clientWidth*(window.devicePixelRatio||1);
+    const index=choice.length===1?0:targetWidth<=832?0:targetWidth<=1280?1:2;
+    const full=path(choice[choice.length-1]);
+    try{
+      await decoded(path(choice[index]),'high');
+      if(serial!==token)return;
+      if(choice.length===1)img.removeAttribute('srcset');
+      else img.srcset=choice.map((n,i)=>path(n)+' '+[832,1280,2160][i]+'w').join(', ');
+      img.src=path(choice[index]);
+      img.alt=opt[pose].desc+(include?' Sharp3D supplies nearby vegetation.':' The original landscape is visible.');
+      link.href=full;
+      current=pose;
+      added=include;
+      check.checked=include;
+      btn.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pose===pose));
+      caption.textContent=include?'We add grass and trees reconstructed by Sharp3D from the photograph at view '+pose+'.':'View '+pose+' shows the same building with the original modeled garden.';
+    }catch{
+      if(serial!==token)return;
+      requested=current;
+      check.checked=added;
+      caption.textContent='This view could not load. The previous rendering is still shown.';
+    }finally{if(serial===token)link.removeAttribute('aria-busy');}
+  }
+  ui.hidden=false;
+  check.checked=true;
+  check.addEventListener('change',()=>set(requested,check.checked));
+  btn.forEach(b=>b.addEventListener('click',()=>set(b.dataset.pose,check.checked)));
+}
+houseViews();
