@@ -2,1493 +2,437 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Fuqiang Zhao - Computer Vision Researcher & Entrepreneur</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #e74c3c;
-            --text-color: #333;
-            --light-bg: #f8f9fa;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-        }
-
-        .navbar {
-            background-color: var(--primary-color);
-            padding: 1rem 0;
-        }
-
-        .navbar-brand {
-            color: white !important;
-            font-weight: bold;
-        }
-
-        .nav-link {
-            color: rgba(255,255,255,0.8) !important;
-            transition: all 0.3s ease;
-        }
-
-        .nav-link:hover {
-            color: white !important;
-        }
-
-        .hero {
-            background: linear-gradient(135deg, #2c3e50, #3498db);
-            padding: 4rem 0;
-            margin-bottom: 0;
-        }
-
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-
-        .section {
-            padding: 3rem 0;
-        }
-
-        .section-title {
-            color: var(--primary-color);
-            margin-bottom: 2rem;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 50px;
-            height: 3px;
-            background-color: var(--secondary-color);
-        }
-
-        .card {
-            border: none;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            margin-bottom: 1.5rem;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
-
-        .card-header {
-            background-color: white;
-            border-bottom: 1px solid rgba(0,0,0,0.1);
-            padding: 1.5rem;
-        }
-
-        .card-body {
-            padding: 1.5rem;
-        }
-
-        .publication-item {
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            border-left: 3px solid var(--secondary-color);
-            background-color: var(--light-bg);
-        }
-
-        .publication-title {
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        .publication-authors {
-            color: #666;
-            font-style: italic;
-        }
-
-        .publication-venue {
-            color: var(--secondary-color);
-            font-weight: 500;
-        }
-
-        .btn-primary {
-            background-color: var(--secondary-color);
-            border-color: var(--secondary-color);
-        }
-
-        .btn-primary:hover {
-            background-color: #2980b9;
-            border-color: #2980b9;
-        }
-
-        .skill-badge {
-            background-color: #f8f9fa;
-            color: #2c3e50;
-            padding: 0.8rem 1.5rem;
-            border-radius: 25px;
-            margin: 0.8rem;
-            display: inline-block;
-            font-size: 1.1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            border: 2px solid #e9ecef;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-
-        .skill-badge:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            background-color: #3498db;
-            color: white;
-            border-color: #3498db;
-        }
-
-        #skills h4 {
-            color: #2c3e50;
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #3498db;
-        }
-
-        #skills .row {
-            margin-bottom: 2rem;
-        }
-
-        .contact-info {
-            list-style: none;
-            padding: 0;
-        }
-
-        .contact-info li {
-            margin-bottom: 1rem;
-        }
-
-        .contact-info i {
-            width: 30px;
-            color: var(--secondary-color);
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                padding: 2rem 0;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-        }
-
-        /* Publications Section Styles */
-        .year-section {
-            margin-bottom: 3rem;
-            padding: 1rem;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-        }
-
-        #publications .paper-box {
-            margin-inline: 0;
-        }
-
-        .paper-box {
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            margin-bottom: 1.5rem;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-            border-left: 4px solid #3498db;
-        }
-
-        .paper-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-            border-left: 4px solid #2980b9;
-        }
-
-        .paper_img {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-	overflow: hidden;
-            border-radius: 6px;
-            background-color: #f8f9fa;
-            padding: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .paper_img:hover {
-            background-color: #e9ecef;
-        }
-
-        .paper_img img {
-            transition: transform 0.3s ease;
-            max-height: 200px;
-            object-fit: contain;
-        }
-
-        .paper_img:hover img {
-            transform: scale(1.05);
-        }
-
-        .paper-content {
-            padding: 1rem;
-        }
-
-        .paper-content h4 {
-            color: #2c3e50;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            line-height: 1.4;
-        }
-
-        .authors {
-            color: #666;
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .venue {
-            color: #3498db;
-            font-weight: 500;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-
-        .paper-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin: 0.25rem 0 1rem;
-        }
-
-        .paper-tag {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.28rem 0.7rem;
-            border-radius: 999px;
-            background-color: rgba(52, 152, 219, 0.1);
-            color: #2c3e50;
-            border: 1px solid rgba(52, 152, 219, 0.22);
-            font-size: 0.8rem;
-            font-weight: 600;
-            line-height: 1.2;
-        }
-
-        .paper-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .paper-links .btn {
-            padding: 0.4rem 1rem;
-            font-size: 0.9rem;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .paper-links .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 768px) {
-            .paper-box {
-                padding: 1rem;
-            }
-            
-            .paper_img {
-                margin-bottom: 1rem;
-            }
-        }
-
-        /* Experience and Education Styles */
-        .experience-list {
-            list-style-type: none;
-            padding-left: 0;
-            margin-bottom: 1rem;
-        }
-
-        .experience-list li {
-            position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: #666;
-        }
-
-        .experience-list li::before {
-            content: "•";
-            color: #3498db;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        .paper-box h4 {
-            color: #2c3e50;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .paper-box .venue {
-            color: #3498db;
-            font-weight: 500;
-            margin-bottom: 1rem;
-            font-style: italic;
-        }
-
-        .paper-box p {
-            color: #666;
-            margin-bottom: 1rem;
-            line-height: 1.6;
-        }
-
-        .paper-links {
-            margin-top: 1rem;
-        }
-
-        .paper-links .btn {
-            padding: 0.4rem 1rem;
-            font-size: 0.9rem;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .paper-links .btn:hover {
-            transform: translateY(-2px);
-        }
-
-        /* About Section Styles */
-        .highlight {
-            color: #3498db;
-            font-weight: 600;
-            position: relative;
-            display: inline-block;
-        }
-
-        .highlight::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background-color: #3498db;
-            opacity: 0.3;
-            transition: opacity 0.3s ease;
-        }
-
-        .highlight:hover::after {
-            opacity: 0.6;
-        }
-
-        /* Quick Links Styles */
-        .quick-links-card {
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .quick-links-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-        }
-
-        .quick-links-title {
-            color: #2c3e50;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            text-align: center;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-
-        .quick-links-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 50px;
-            height: 2px;
-            background-color: #3498db;
-        }
-
-        .quick-links-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-        }
-
-        .quick-link-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 1rem;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-            color: #2c3e50;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .quick-link-item:hover {
-            background-color: #e9ecef;
-            transform: translateY(-3px);
-            color: #3498db;
-        }
-
-        .quick-link-item i {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: #3498db;
-        }
-
-        .quick-link-item span {
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        @media (max-width: 768px) {
-            .quick-links-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Profile Styles */
-        .profile-image {
-            width: 250px;
-            height: 250px;
-            object-fit: cover;
-            margin-bottom: 1.5rem;
-            border: 3px solid #fff;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        .name-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-        }
-
-        .name-cn {
-            color: #666;
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .social-icon {
-            color: #3498db;
-            font-size: 1.8rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-        }
-
-        .social-icon:hover {
-            color: #2980b9;
-            transform: translateY(-3px);
-        }
-
-        /* Content Styles */
-        .about-content {
-            padding-left: 2rem;
-        }
-
-        .intro-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #444;
-            margin-bottom: 1.5rem;
-        }
-
-        .highlight-link {
-            color: #3498db;
-            text-decoration: none;
-            font-weight: 500;
-            position: relative;
-        }
-
-        .highlight-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background-color: #3498db;
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
-        }
-
-        .highlight-link:hover::after {
-            transform: scaleX(1);
-        }
-
-        .section-subtitle {
-            font-size: 1.4rem;
-            color: #2c3e50;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-
-        .section-subtitle::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: #3498db;
-        }
-
-        .interest-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .interest-list li {
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            color: #444;
-        }
-
-        .interest-list li i {
-            color: #3498db;
-            margin-right: 1rem;
-            font-size: 1.2rem;
-            width: 24px;
-        }
-
-        .service-item {
-            margin-bottom: 1.5rem;
-        }
-
-        .service-title {
-            font-size: 1.1rem;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .service-item p {
-            color: #666;
-            margin: 0;
-        }
-
-        @media (max-width: 768px) {
-            .about-content {
-                padding-left: 0;
-                margin-top: 2rem;
-            }
-        }
-
-        /* Hero Section Styles */
-        .hero {
-            background: linear-gradient(135deg, #2c3e50, #3498db);
-            padding: 4rem 0;
-            margin-bottom: 0;
-        }
-
-        /* Profile Styles */
-        .profile-image {
-            width: 250px;
-            height: 250px;
-            object-fit: cover;
-            margin-bottom: 1.5rem;
-            border: 3px solid #fff;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        .name-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 0.5rem;
-        }
-
-        .name-cn {
-            color: #666;
-            font-size: 1.1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .position-title {
-            font-size: 1.2rem;
-            color: #2c3e50;
-            font-weight: 500;
-            margin-bottom: 0.5rem;
-            line-height: 1.6;
-        }
-
-        .affiliation {
-            color: #666;
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-        }
-
-        #skills .skill-category {
-            margin-bottom: 2rem;
-        }
-
-        #skills h4 {
-            color: #2c3e50;
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 2px solid #3498db;
-        }
-
-        #skills .skill-list {
-            list-style: none;
-            padding-left: 0;
-            margin-bottom: 1rem;
-        }
-
-        #skills .skill-item {
-            font-size: 1.1rem;
-            color: #2c3e50;
-            margin-bottom: 1rem;
-            padding-left: 1.5rem;
-            position: relative;
-        }
-
-        #skills .skill-item::before {
-            content: "•";
-            color: #3498db;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-            font-size: 1.4rem;
-            line-height: 1;
-        }
-
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background-color: #3498db;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 1000;
-            border: none;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-
-        .back-to-top:hover {
-            background-color: #2980b9;
-            transform: translateY(-3px);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-
-        .back-to-top.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* 移动设备响应式样式 */
-        @media (max-width: 768px) {
-            /* 导航栏样式 */
-            .navbar {
-                padding: 0.5rem 1rem;
-            }
-            
-            .navbar-brand {
-                font-size: 1.3rem;
-            }
-
-            /* 个人信息部分 */
-            .profile-image {
-                width: 180px;
-                height: 180px;
-                margin: 1rem auto;
-            }
-
-            .name-title {
-                font-size: 1.5rem;
-                margin-top: 1rem;
-            }
-
-            .name-cn {
-                font-size: 1rem;
-            }
-
-            .position-title {
-                font-size: 1.1rem;
-                line-height: 1.4;
-                margin: 0.5rem 0;
-            }
-
-            .affiliation {
-                font-size: 1rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .intro-text {
-                font-size: 1rem;
-                line-height: 1.6;
-                text-align: left;
-                padding: 0 1rem;
-            }
-
-            /* 论文展示部分 */
-            .paper-box {
-                padding: 1rem;
-                margin-bottom: 1rem;
-            }
-
-            .paper_img {
-                margin-bottom: 1rem;
-            }
-
-            .paper-content h4 {
-                font-size: 1.2rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .authors {
-                font-size: 0.9rem;
-            }
-
-            .venue {
-                font-size: 0.9rem;
-            }
-
-            .paper-tags {
-                gap: 0.35rem;
-                margin-bottom: 0.85rem;
-            }
-
-            .paper-tag {
-                font-size: 0.74rem;
-                padding: 0.24rem 0.55rem;
-            }
-
-            .paper-links {
-                flex-wrap: wrap;
-                gap: 0.5rem;
-            }
-
-            .paper-links .btn {
-                font-size: 0.8rem;
-                padding: 0.3rem 0.8rem;
-            }
-
-            /* 经验和教育部分 */
-            .experience-list li {
-                font-size: 0.95rem;
-                margin-bottom: 0.5rem;
-            }
-
-            /* 联系方式部分 */
-            .contact-info li {
-                font-size: 0.95rem;
-            }
-
-            /* 区块标题 */
-            .section-title {
-                font-size: 1.5rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .section {
-                padding: 2rem 0;
-            }
-
-            /* 返回顶部按钮 */
-            .back-to-top {
-                width: 40px;
-                height: 40px;
-                bottom: 20px;
-                right: 20px;
-                font-size: 16px;
-            }
-        }
-
-        /* 小屏幕设备优化 */
-        @media (max-width: 576px) {
-            .container {
-                padding-left: 15px;
-                padding-right: 15px;
-            }
-
-            .paper-links .btn {
-                padding: 0.25rem 0.6rem;
-                margin: 0.2rem;
-            }
-
-            .social-links {
-                gap: 1rem;
-            }
-
-            .social-icon {
-                font-size: 1.4rem;
-            }
-        }
-
-        .cv-button {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.8rem 1.5rem;
-            background-color: #3498db;
-            color: white;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 500;
-            margin-top: 1.5rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .cv-button:hover {
-            background-color: #2980b9;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            color: white;
-        }
-
-        .cv-button i {
-            margin-right: 8px;
-        }
-
-        @media (max-width: 768px) {
-            .cv-button {
-                padding: 0.6rem 1.2rem;
-                font-size: 0.9rem;
-            }
-        }
-
-        .tooltip {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .tooltip .tooltip-inner {
-            background-color: #ffffff;
-            color: #2c3e50;
-            border: 1px solid #e9ecef;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            font-size: 0.9rem;
-            padding: 0.5rem 1rem;
-            max-width: 300px;
-        }
-
-        .tooltip.bs-tooltip-bottom .tooltip-arrow::before {
-            border-bottom-color: #ffffff;
-        }
-
-        .tooltip.bs-tooltip-top .tooltip-arrow::before {
-            border-top-color: #ffffff;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fuqiang Zhao 赵富强 | Computer Vision Researcher &amp; Entrepreneur</title>
+    <meta name="description" content="Fuqiang Zhao’s research on multimodal generation, world models, and 3D/4D reconstruction and rendering. Publications, projects, and experience.">
+    <link rel="stylesheet" href="css/fontawesome-all.min.css">
+    <link rel="stylesheet" href="css/home.css">
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+        } catch {}
+    </script>
+    <script defer src="home.js"></script>
 </head>
 <body>
-    <!-- 添加返回顶部按钮 -->
-    <button class="back-to-top" id="backToTop" title="返回顶部">
-        <i class="fas fa-arrow-up"></i>
-    </button>
-
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">Fuqiang Zhao</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#publications">Publications</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#experience">Experience</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#education">Education</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact">Contact</a>
-                    </li>
-                </ul>
-            </div>
-    </div>
+    <div class="progress" aria-hidden="true"></div>
+    <header>
+        <button class="menu glass" type="button" aria-expanded="false" aria-controls="sections" hidden>
+            <span>About</span><i class="fa fa-angle-down" aria-hidden="true"></i>
+        </button>
+        <nav id="sections" class="glass" aria-label="Main navigation">
+            <a href="#about" aria-current="location">About</a>
+            <a href="#publications">Publications</a>
+            <a href="#project">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
         </nav>
+        <button class="theme glass" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+            <i class="fa fa-moon-o" aria-hidden="true"></i>
+            <i class="fa fa-sun-o" aria-hidden="true"></i>
+        </button>
+    </header>
 
-    <!-- About Section -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-3 text-center">
-                    <img src="images/avatar.jpg" alt="Fuqiang Zhao" class="profile-image img-fluid rounded-circle mb-4">
-                    <h2 class="name-title">Fuqiang Zhao</h2>
-                    <p class="name-cn">赵富强</p>
-                    <p class="affiliation">ShanghaiTech University<br>Crysta AI / NeuDim</p>
-                    <div class="social-links mt-4">
-                        <a href="mailto:zhaofq97@gmail.com" class="social-icon" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Email: zhaofq97@gmail.com">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="https://scholar.google.com/citations?user=_LoTgnIAAAAJ" class="social-icon" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Google Scholar">
-                            <i class="fas fa-graduation-cap"></i>
-                        </a>
-                        <a href="https://github.com/zhaofuq" class="social-icon" data-bs-toggle="tooltip" data-bs-placement="bottom" title="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/fuqiang-zhao-190227208/" class="social-icon" data-bs-toggle="tooltip" data-bs-placement="bottom" title="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-                        <a href="files\CV\CV_Zhao_EN.pdf" class="social-icon" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Download CV" target="_blank">
-                            <i class="fas fa-file-alt"></i>
-                        </a>
+    <main>
+        <section id="about" aria-labelledby="name">
+            <div class="profile">
+                <aside>
+                    <div class="portrait">
+                        <img src="images/avatar.jpg" alt="Fuqiang Zhao" width="1280" height="1707" fetchpriority="high">
+                        <nav class="social" aria-label="Contact and profiles">
+                            <a href="mailto:zhaofq97@gmail.com" aria-label="Email" title="Email"><i class="fa fa-envelope-o" aria-hidden="true"></i></a>
+                            <a href="files/CV/CV_Zhao_EN.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV (PDF)"><i class="fa fa-file-text-o" aria-hidden="true"></i></a>
+                            <a href="https://scholar.google.com/citations?user=_LoTgnIAAAAJ" aria-label="Google Scholar" title="Google Scholar"><i class="fa fa-graduation-cap" aria-hidden="true"></i></a>
+                            <a href="https://github.com/zhaofuq" aria-label="GitHub" title="GitHub"><i class="fa fa-github" aria-hidden="true"></i></a>
+                            <a href="https://www.linkedin.com/in/fuqiang-zhao-190227208/" aria-label="LinkedIn" title="LinkedIn"><i class="fa fa-linkedin-square" aria-hidden="true"></i></a>
+                        </nav>
                     </div>
-                </div>
-                <div class="col-md-9">
-                    <div class="about-content">
-                        <div class="title-info mb-4">
-                            <h3 class="position-title">Ph.D. in Computer Science | ShanghaiTech University | Crysta AI &amp; NeuDim Digital Technology Inc.</h3>
-  </div>
-                        <p class="intro-text">
-                            I received my Ph.D. in Computer Science from <a href="http://www.shanghaitech.edu.cn/eng/" class="highlight-link">ShanghaiTech University</a> in June 2025, advised by <a href="http://www.yu-jingyi.com/" class="highlight-link">Prof. Jingyi Yu</a> (IEEE Fellow). My research focuses on multimodal generation, world models, and 3D/4D reconstruction and rendering. My work has appeared at SIGGRAPH, CVPR, and ICCV, with over 2,000 citations on <a href="https://scholar.google.com/citations?user=_LoTgnIAAAAJ" class="highlight-link">Google Scholar</a>.
-                        </p>
-                        <p class="intro-text">
-                            I co-founded NeuDim, which later merged into <a href="https://crysta.ai/" class="highlight-link">Crysta AI</a>, where I serve as President and Chief Scientist for Generative Technologies. I lead fundraising and research on 3D generation for our products, bringing research into practical tools for 3D content creation and full-color 3D printing. I have led two products from inception to launch: a 3D reconstruction platform and a generative full-color 3D printing platform.
-                        </p>
-
-                        <div class="row mt-5">
-                            <div class="col-md-6">
-                                <h3 class="section-subtitle">Research Interests</h3>
-                                <ul class="interest-list">
-                                    <li><i class="fas fa-cube"></i> Multimodal 3D Generation</li>
-                                    <li><i class="fas fa-cube"></i> Camera-Controlled Video Generation</li>
-                                    <li><i class="fas fa-cube"></i> 3D/4D Reconstruction</li>
-                                    <li><i class="fas fa-cube"></i> Neural Rendering</li>
-                                </ul>
-                            </div>
-                            <div class="col-md-6">
-                                <h3 class="section-subtitle">Academic Services</h3>
-                                <div class="service-item">
-                                    <h4 class="service-title">Conference Reviewer</h4>
-                                    <p>SIGGRAPH, CVPR, ICCV, ECCV, ...</p>
-		   </div>
-        </div>
-      </div>
-    </div>
-              </div>
-            </div>
-          </div>
-    </section>
-
-    <!-- Publications Section -->
-    <section id="publications" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">Publications</h2>
-                <div class="row paper-box">
-                    <div class="col-md-3 col-12 paper_img"> 
-                                <img src="files/Paper/Sharp3D.png" width="100%" alt="Sharp3D multi-view reconstruction" class="img-fluid" />
-                      </div>
-                    <div class="col-md-9 col-12 paper-content">
-                                <h4>Sharp3D: High-Fidelity 3D Gaussian Scenes Generation from Multiple Images</h4>
-                                <p class="authors">Fuqiang Zhao</p>
-                                <p class="venue">Code and model weights released · 2026</p>
-                                <div class="paper-tags">
-                                    <span class="paper-tag">Feed-forward 3D Reconstruction</span>
-                                    <span class="paper-tag">3D Gaussian Splatting</span>
-                                    <span class="paper-tag">Multi-view 3D Generation</span>
-                                </div>
-                                <div class="paper-links">
-                                    <a href="https://zhaofuq.github.io/Sharp3D/" class="btn btn-sm btn-outline-primary">Project</a>
-                                    <a href="https://zhaofuq.github.io/Sharp3D/Sharp3D.pdf?v=2953f8b1" type="application/pdf" target="_blank" rel="noopener" title="Sharp3D technical report (PDF, 8 pages)" class="btn btn-sm btn-outline-primary">Report</a>
-                                    <a href="https://github.com/zhaofuq/sharp3d" class="btn btn-sm btn-outline-primary">Code</a>
-                                    <a href="https://huggingface.co/zhaofq/Sharp3D" class="btn btn-sm btn-outline-primary">Model Weights</a>
-                                </div>
+                    <div class="email">
+                        <a href="mailto:zhaofq97@gmail.com">zhaofq97@gmail.com</a>
+                        <button type="button" aria-label="Copy email address" title="Copy email address" hidden><i class="fa fa-clone" aria-hidden="true"></i></button>
+                        <span role="status"></span>
                     </div>
-                  </div>
-
-                <div class="row paper-box">
-                    <div class="col-md-3 col-12 paper_img"> 
-                                <img src="files/Paper/SIG26Printing.jpg" width="100%" alt="AerialGo" class="img-fluid" />
-                      </div>
-                    <div class="col-md-9 col-12 paper-content">
-                                <h4>Printing the Underdetermined: Materializing Multi-solutionness in Figurative Paintings</h4>
-                                <p class="authors">Yutao Ming, Teng Xu, Youjia Wang, Yunyang Liu, Fengmin Yang, Fuqiang Zhao, Jingyi Yu, Yanjun Zhou</p>
-                                <p class="venue">SIGGRAPH 2026 Art Papers</p>
-                                <div class="paper-tags">
-                                    <span class="paper-tag">Generative 3D Printing</span>
-                                    <span class="paper-tag">3D from Video Generation</span>
-                                    <span class="paper-tag">Multi-solution Visual Perception</span>
-                                </div>
-                                <div class="paper-links">
-                                    <a href="https://dl.acm.org/doi/full/10.1145/3816091" class="btn btn-sm btn-outline-primary">Paper</a>
-                                </div>
-                    </div>
-                  </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/aerialgo.png" width="100%" alt="AerialGo" class="img-fluid" />
-              </div>
-            <div class="col-md-9 col-12 paper-content">
-                        <h4>AerialGo: Walking-through City View Generation from Aerial Perspectives</h4>
-                        <p class="authors"><strong>Fuqiang Zhao*</strong>, Yijing Guo*, Siyuan Yang*, Xi Chen, Luo Wang, Lan Xu, Yingliang Zhang, Yujiao Shi, Jingyi Yu</p>
-                        <p class="venue">Arxiv Preprint, 2024</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Camera-conditioned View Generation</span>
-                            <span class="paper-tag">Multi-view Diffusion</span>
-                            <span class="paper-tag">City-scale World Generation</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="https://zhaofuq.github.io/AerialGo/" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/abs/2412.00157" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                        </div>
-            </div>
-          </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/letsgo.jpg" width="100%" alt="LetsGo" class="img-fluid" />
-              </div>
-            <div class="col-md-9 col-12 paper-content">
-                        <h4>LetsGo: Large-Scale Garage Modeling and Rendering via LiDAR-Assisted Gaussian Primitives</h4>
-                        <p class="authors">Jiadi Cui*, Junming Cao*, <strong>Fuqiang Zhao*</strong>, Zhipeng He, Yifan Chen, Yuhui Zhong, Lan Xu, Yujiao Shi, Yingliang Zhang, Jingyi Yu</p>
-                        <p class="venue">SIGGRAPH Asia 2024</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Large-scale Scene Reconstruction</span>
-                            <span class="paper-tag">Level of Detail 3D Gaussians</span>
-                            <span class="paper-tag">Autonomous Driving / Simulation</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="LetsGo/" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/pdf/2404.09748" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                            <a href="https://www.youtube.com/watch?v=PhcF4ZfG1Sw" class="btn btn-sm btn-outline-primary">Video</a>
-                            <a href="https://github.com/zhaofuq/LOD-3DGS" class="btn btn-sm btn-outline-primary">Code</a>
-                            <a href="https://github.com/zhaofuq/LOD-SIBR-Viewer" class="btn btn-sm btn-outline-primary">Viewer</a>
-                            <a href="https://github.com/zhaofuq/LOD-Web-Viewer" class="btn btn-sm btn-outline-primary">Web</a>
-                        </div>
-                    </div>
-            </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/nephele.png" width="100%" alt="NEPHELE" class="img-fluid" />
-              </div>
-            <div class="col-md-9 col-12 paper-content">
-                        <h4>NEPHELE: A Neural Platform for Highly Realistic Cloud Radiance Rendering</h4>
-                        <p class="authors">Haimin Luo, Siyuan Zhang, <strong>Fuqiang Zhao</strong>, Haotian Jing, Penghao Wang, Zhenxiao Yu, Dongxue Yan, Junran Ding, Boyuan Zhang, Qiang Hu, Shu Yin, Lan Xu, JIngyi Yu</p>
-                        <p class="venue">Arxiv Preprint, 2023</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Neural Rendering</span>
-                            <span class="paper-tag">Volumetric Cloud Modeling</span>
-                            <span class="paper-tag">Instant NGP/ Real-time NeRF</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="#" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/pdf/2303.04086.pdf" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row paper-box">
-                    <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/HPRAM.jpg" width="90%" alt="Human Performance" class="img-fluid" />
-                    </div>
-                    <div class="col-md-9 col-12 paper-content">
-                        <h4>Human Performance Modeling and Rendering via Neural Animated Mesh</h4>
-                        <p class="authors"><strong>Fuqiang Zhao</strong>, Yuheng Jiang, Kaixin Yao, Jiakai Zhang, Liao Wang, Haizhao Dai, Yuhui Zhong, Yingliang Zhang, Minye Wu, Lan Xu, Jingyi Yu</p>
-                        <p class="venue">SIGGRAPH Asia 2022</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Dynamic 4D Humans</span>
-                            <span class="paper-tag">Real-time Surface Reconstruction</span>
-                            <span class="paper-tag">Instant NSR/Instant NGP</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="https://zhaofuq.github.io/NeuralAM/" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/pdf/2209.08468.pdf" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                            <a href="https://github.com/zhaofuq/Instant-NSR" class="btn btn-sm btn-outline-primary">Code1</a>
-                            <a href="https://github.com/nowheretrix/Instant-NK" class="btn btn-sm btn-outline-primary">Code2</a>
-                        </div>
-                    </div>
-          </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/neuvv.png" width="90%" alt="NeuVV" class="img-fluid" />
-              </div>
-            <div class="col-md-9 col-12 paper-content">
-                        <h4>NeuVV: Neural Volumetric Videos with Immersive Rendering and Editing</h4>
-                        <p class="authors">Jiakai Zhang, Liao Wang, Xinhang Liu, <strong>Fuqiang Zhao</strong>, Minzhang Li, Haizhao Dai, Boyuan Zhang, Wei Yang, Lan Xu, Jingyi Yu</p>
-                        <p class="venue">Arxiv Preprint, 2022</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Volumetric Video</span>
-                            <span class="paper-tag">Free-viewpoint Rendering</span>
-                            <span class="paper-tag">Neural Scene Editing</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="#" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/pdf/2202.06088.pdf" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                        </div>
-            </div>
-          </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/fpo.png" width="90%" alt="FPO" class="img-fluid" />
-              </div>
-            <div class="col-md-9 col-12 paper-content">
-                        <h4>Fourier PlenOctrees for Dynamic Radiance Field Rendering in Real-time</h4>
-                        <p class="authors">Liao Wang*, Jiakai Zhang*, Xinhang Liu, <strong>Fuqiang Zhao</strong>, Yanshun Zhang, Yingliang Zhang, Minye Wu Lan Xu, Jingyi Yu</p>
-                        <p class="venue">CVPR 2022 (Oral)</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Real-time Dynamic Rendering</span>
-                            <span class="paper-tag">Neural Radiance Fields</span>
-                            <span class="paper-tag">PlenOctree Representation</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="https://aoliao12138.github.io/FPO/" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/abs/2202.08614" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                            <a href="https://aoliao12138.github.io/FPO/" class="btn btn-sm btn-outline-primary">Code</a>
-                        </div>
-            </div>
-          </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/humannerf.png" width="90%" alt="HumanNeRF" class="img-fluid" />
-              </div>
-            <div class="col-md-9 col-12 paper-content">
-                        <h4>HumanNeRF: Efficiently Generated Human Radiance Field from Sparse Inputs</h4>
-                        <p class="authors"><strong>Fuqiang Zhao</strong>, Wei Yang, Jiakai Zhang, Pei Lin, Yingliang Zhang, Jingyi Yu, Lan Xu</p>
-                        <p class="venue">CVPR 2022</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Generative Dynamic 4D Humans</span>
-                            <span class="paper-tag">Sparse-view Reconstruction</span>
-                            <span class="paper-tag">Neural Radiance Fields</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="https://zhaofuq.github.io/humannerf/" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/pdf/2112.02789.pdf" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                            <a href="https://zhaofuq.github.io/humannerf/" class="btn btn-sm btn-outline-primary">Code</a>
-                        </div>
-                    </div>
-                </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/mvsnerf.png" width="90%" alt="MVSNeRF" class="img-fluid" />
-              </div>
-            <div class="col-md-9 col-12 paper-content">
-                        <h4>MVSNeRF: Fast Generalizable Radiance Field Reconstruction from Multi-View Stereo</h4>
-                        <p class="authors">Anpei Chen, Zexiang Xu, <strong>Fuqiang Zhao</strong>, Xiaoshuai Zhang, Fanbo Xiang, Jingyi Yu, Hao Su</p>
-                        <p class="venue">ICCV 2021</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Feed-forward 3D Reconstruction</span>
-                            <span class="paper-tag">Multi-view Stereo</span>
-                            <span class="paper-tag">Generalizable NeRF</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="https://apchenstu.github.io/mvsnerf/" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/abs/2103.15595" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                            <a href="https://github.com/apchenstu/mvsnerf" class="btn btn-sm btn-outline-primary">Code</a>
-                        </div>
-            </div>
-          </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/editable.png" width="90%" alt="Editable" class="img-fluid" />
-                  </div>
-                <div class="col-md-9 col-12 paper-content">
-                  <h4>Editable Free-Viewpoint Video using a Layered Neural Representation</h4>
-                        <p class="authors">Jiakai Zhang, Xinhang Liu, Xinyi Ye, <strong>Fuqiang Zhao</strong>, Yanshun Zhang, Minye Wu, Yingliang Zhang, Lan Xu and Jingyi Yu</p>
-                        <p class="venue">SIGGRAPH 2021</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">Free-viewpoint Video</span>
-                            <span class="paper-tag">Layered Neural Representation</span>
-                            <span class="paper-tag">Dynamic Scene Editing</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="https://jiakai-zhang.github.io/st-nerf/" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/pdf/2104.14786.pdf" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                            <a href="https://github.com/DarlingHang/st-nerf" class="btn btn-sm btn-outline-primary">Code</a>
-                            <a href="https://www.youtube.com/watch?v=UrB-tqA8oeg&t=2s" class="btn btn-sm btn-outline-primary">Video</a>
-                        </div>
-                    </div>
-                </div>
-
-          <div class="row paper-box">
-            <div class="col-md-3 col-12 paper_img"> 
-                        <img src="files/Paper/mirrornerf.png" width="90%" alt="MirrorNeRF" class="img-fluid" />
-              </div>
-            <div class="col-md-9 col-12 paper-content">
-                        <h4>MirrorNeRF: One-shot Neural Portrait Radiance Field from Multi-mirror Catadioptric Imaging</h4>
-                        <p class="authors">Ziyu Wang, Liao Wang, <strong>Fuqiang Zhao</strong>, Minye Wu, Lan Xu, Jingyi Yu</p>
-                        <p class="venue">ICCP 2021</p>
-                        <div class="paper-tags">
-                            <span class="paper-tag">One-shot Portrait Reconstruction</span>
-                            <span class="paper-tag">Catadioptric Imaging</span>
-                            <span class="paper-tag">Neural Radiance Fields</span>
-                        </div>
-                        <div class="paper-links">
-                            <a href="#" class="btn btn-sm btn-outline-primary">Project</a>
-                            <a href="https://arxiv.org/pdf/2104.02607.pdf" class="btn btn-sm btn-outline-primary">Arxiv</a>
-                        </div>
-                    </div>
-                </div>
-        </div>
-    </section>
-
-    <section id="project" class="section">
-        <div class="container">
-            <h2 class="section-title">Project Experience</h2>
-            
-            <div class="year-section">
-                <div class="paper-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <h4>Generative Full-Color 3D Printing Platform</h4>
-                            <p class="venue">May 2025 - Present</p>
-                            <ul class="experience-list">
-                                <li>Served as Project Manager, leading the development of a platform integrating 3D/video foundation models and 3D reconstruction techniques (NeRF \& 3DGS). </li>
-                                <li>Designed a user-friendly workflow that enables users to generate personalized full-color 3D-printed artworks from a single photo. </li>
-                            </ul>
-                            <div class="paper-links">
-                                <a href="https://crysta.ai/" class="btn btn-sm btn-outline-primary">Product Page</a>
-                </div>
-              </div>
-            </div>
-                </div>
-                <div class="paper-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <h4>3D Generative Content Creation Platform</h4>
-                            <p class="venue">January 2023 - April 2025</p>
-                            <p>Built a low-barrier 3D content creation platform leveraging 3D Gaussian Splatting (3DGS) and Neural Radiance Fields (NeRF), enabling efficient 3D generation from multi-view images or videos.</p>
-                            <div class="paper-links">
-                                <a href="https://recon.neudim.com/" class="btn btn-sm btn-outline-primary">Product Page</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="paper-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <h4>Multi-view Camera Capture System</h4>
-                            <p class="venue">September 2020 - December 2024</p>
-                            <ul class="experience-list">
-                                <li>Designed and implemented a multi-camera capture system for dynamic multi-view video acquisition.  </li>
-                                <li>Conducted research on multi-view 3D reconstruction algorithms, with multiple works published at top conferences including SIGGRAPH and CVPR.</li>
-                            </ul>
-                        </div>
-                    </div>
+                    <p class="affiliations">ShanghaiTech University<br>Crysta AI / NeuDim</p>
+                </aside>
+                <div class="bio">
+                    <h1 id="name">Fuqiang Zhao <span lang="zh-CN">赵富强</span></h1>
+                    <p>I received my Ph.D. in Computer Science from <a href="http://www.shanghaitech.edu.cn/eng/">ShanghaiTech University</a> in June 2025, advised by <a href="http://www.yu-jingyi.com/">Prof. Jingyi Yu</a> (IEEE Fellow).</p>
+                    <p>My research focuses on multimodal generation, world models, and 3D/4D reconstruction and rendering. My work has appeared at SIGGRAPH, CVPR, and ICCV, with over 2,000 citations on <a href="https://scholar.google.com/citations?user=_LoTgnIAAAAJ">Google Scholar</a>.</p>
+                    <p>I co-founded NeuDim, which later merged into <a href="https://crysta.ai/">Crysta AI</a>, where I serve as President and Chief Scientist for Generative Technologies. I lead fundraising and research on 3D generation for our products, bringing research into practical tools for 3D content creation and full-color 3D printing. I have led two products from inception to launch: a 3D reconstruction platform and a generative full-color 3D printing platform.</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="section">
-        <div class="container">
-            <h2 class="section-title">Professional Experience</h2>
-
-            <div class="year-section">
-                <div class="paper-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <h4>Crysta.AI</h4>
-                            <p class="venue">Co-founder | May 2025 - Present</p>
-                            <ul class="experience-list">
-                                <li>Co-founded an AI startup focused on Generative 3D full-color Printing technologies</li>
-                                <li>Leading the development of a Crysta AI Product</li>
-                                <li>Researching advanced 3D modeling techniques (NeRF & 3DGS) and generative design (3D Generation) in 3D printing</li>
-                            </ul>
-                            <div class="paper-links">
-                                <a href="https://crysta.ai/" class="btn btn-sm btn-outline-primary">Company Website</a>
-                            </div>
-                        </div>
-                    </div>
+            <div class="research">
+                <div>
+                    <h2>Research Interests</h2>
+                    <ul>
+                        <li data-interest="multimodal">Multimodal 3D Generation</li>
+                        <li data-interest="view">Camera-Controlled View Generation</li>
+                        <li data-interest="reconstruction">3D/4D Reconstruction</li>
+                        <li data-interest="rendering">Neural Rendering</li>
+                    </ul>
                 </div>
-       
-                <div class="paper-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <h4>NeuDim Digital Technology Inc. - 上海赜深数字科技有限公司</h4>
-                            <p class="venue">Founder | July 2022 - Present</p>
-                            <ul class="experience-list">
-                                <li>Founded and led a tech startup focused on neural 3D/4D reconstruction</li>
-                                <li>Developed innovative neural approaches to replace traditional photogrammetry</li>
-                                <li>Built a team of PhD researchers with expertise in neural modeling and rendering</li>
-                            </ul>
-                            <div class="paper-links">
-                                <a href="http://neudim.com/" class="btn btn-sm btn-outline-primary">Company Website</a>
-                            </div>
-                        </div>
-                    </div>
+                <div>
+                    <h2>Academic Services</h2>
+                    <p>Conference Reviewer<br>SIGGRAPH, CVPR, ICCV, ECCV, …</p>
                 </div>
-     
-                <div class="paper-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <h4>DGene Digital Technology Inc. - 上海叠境数字科技有限公司</h4>
-                            <p class="venue">R&D Intern | January 2022 - September 2022</p>
-                            <p>Conducted research and development in computer vision and 3D reconstruction technologies.</p>
-                            <div class="paper-links">
-                                <a href="https://www.dgene.com/cn/" class="btn btn-sm btn-outline-primary">Company Website</a>
-                            </div>
-                        </div>
+            </div>
+        </section>
+
+        <section id="publications" aria-labelledby="publications-title">
+            <div class="section-heading">
+                <h2 id="publications-title">Publications</h2>
+                <a href="https://scholar.google.com/citations?user=_LoTgnIAAAAJ"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Google Scholar ↗</a>
+            </div>
+            <div class="filters glass" role="group" aria-label="Filter publications by research interest" hidden></div>
+
+            <article class="paper" data-interests="multimodal">
+                <a class="figure" href="files/Paper/Sharp3D.png" aria-label="Enlarge figure for Sharp3D: High-Fidelity 3D Gaussian Scenes Generation from Multiple Images">
+                    <img src="files/Paper/Sharp3D.png" loading="lazy" alt="Sharp3D multi-view reconstruction">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://zhaofuq.github.io/Sharp3D/">Sharp3D: High-Fidelity 3D Gaussian Scenes Generation from Multiple Images</a> <span class="venue">Code and model weights released · 2026</span></h3>
+                    <p class="authors"><strong>Fuqiang Zhao</strong></p>
+                    <div class="links">
+                        <a href="https://zhaofuq.github.io/Sharp3D/"><i class="fa fa-globe" aria-hidden="true"></i> Project</a>
+                        <a href="https://zhaofuq.github.io/Sharp3D/Sharp3D.pdf?v=2953f8b1" type="application/pdf" target="_blank" rel="noopener" title="Sharp3D technical report (PDF, 8 pages)"><i class="fa fa-file-pdf-o" aria-hidden="true"></i> Report</a>
+                        <a href="https://github.com/zhaofuq/sharp3d"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
+                        <a href="https://huggingface.co/zhaofq/Sharp3D"><i class="fa fa-database" aria-hidden="true"></i> Model Weights</a>
+                    </div>
+                    <p class="tags"><span>Feed-forward 3D Reconstruction</span><span>3D Gaussian Splatting</span><span>Multi-view 3D Generation</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="multimodal view">
+                <a class="figure" href="files/Paper/SIG26Printing.jpg" aria-label="Enlarge figure for Printing the Underdetermined: Materializing Multi-solutionness in Figurative Paintings">
+                    <img src="files/Paper/SIG26Printing.jpg" loading="lazy" alt="Printing the Underdetermined">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://dl.acm.org/doi/full/10.1145/3816091">Printing the Underdetermined: Materializing Multi-solutionness in Figurative Paintings</a> <span class="venue">SIGGRAPH 2026 Art Papers</span></h3>
+                    <p class="authors">Yutao Ming, Teng Xu, Youjia Wang, Yunyang Liu, Fengmin Yang, <strong>Fuqiang Zhao</strong>, Jingyi Yu, Yanjun Zhou</p>
+                    <div class="links">
+                        <a href="https://dl.acm.org/doi/full/10.1145/3816091"><i class="fa fa-file-text-o" aria-hidden="true"></i> Paper</a>
+                    </div>
+                    <p class="tags"><span>Generative 3D Printing</span><span>3D from Video Generation</span><span>Multi-solution Visual Perception</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="multimodal view rendering">
+                <a class="figure" href="files/Paper/aerialgo.png" aria-label="Enlarge figure for AerialGo: Walking-through City View Generation from Aerial Perspectives">
+                    <img src="files/Paper/aerialgo.png" loading="lazy" alt="AerialGo">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://zhaofuq.github.io/AerialGo/">AerialGo: Walking-through City View Generation from Aerial Perspectives</a> <span class="venue">arXiv Preprint, 2024</span></h3>
+                    <p class="authors"><strong>Fuqiang Zhao</strong>*, Yijing Guo*, Siyuan Yang*, Xi Chen, Luo Wang, Lan Xu, Yingliang Zhang, Yujiao Shi, Jingyi Yu</p>
+                    <div class="links">
+                        <a href="https://zhaofuq.github.io/AerialGo/"><i class="fa fa-globe" aria-hidden="true"></i> Project</a>
+                        <a href="https://arxiv.org/abs/2412.00157"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                    </div>
+                    <p class="tags"><span>Camera-conditioned View Generation</span><span>Multi-view Diffusion</span><span>City-scale World Generation</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="reconstruction">
+                <a class="figure" href="files/Paper/letsgo.jpg" aria-label="Enlarge figure for LetsGo: Large-Scale Garage Modeling and Rendering via LiDAR-Assisted Gaussian Primitives">
+                    <img src="files/Paper/letsgo.jpg" loading="lazy" alt="LetsGo">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://zhaofuq.github.io/LetsGo/">LetsGo: Large-Scale Garage Modeling and Rendering via LiDAR-Assisted Gaussian Primitives</a> <span class="venue">SIGGRAPH Asia 2024</span></h3>
+                    <p class="authors">Jiadi Cui*, Junming Cao*, <strong>Fuqiang Zhao</strong>*, Zhipeng He, Yifan Chen, Yuhui Zhong, Lan Xu, Yujiao Shi, Yingliang Zhang, Jingyi Yu</p>
+                    <div class="links">
+                        <a href="https://zhaofuq.github.io/LetsGo/"><i class="fa fa-globe" aria-hidden="true"></i> Project</a>
+                        <a href="https://arxiv.org/pdf/2404.09748"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                        <a href="https://www.youtube.com/watch?v=PhcF4ZfG1Sw"><i class="fa fa-youtube-play" aria-hidden="true"></i> Video</a>
+                        <a href="https://github.com/zhaofuq/LOD-3DGS"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
+                        <a href="https://github.com/zhaofuq/LOD-SIBR-Viewer"><i class="fa fa-desktop" aria-hidden="true"></i> Viewer</a>
+                        <a href="https://github.com/zhaofuq/LOD-Web-Viewer"><i class="fa fa-globe" aria-hidden="true"></i> Web</a>
+                    </div>
+                    <p class="tags"><span>Large-scale Scene Reconstruction</span><span>Level of Detail 3D Gaussians</span><span>Autonomous Driving / Simulation</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="rendering">
+                <a class="figure" href="files/Paper/nephele.png" aria-label="Enlarge figure for NEPHELE: A Neural Platform for Highly Realistic Cloud Radiance Rendering">
+                    <img src="files/Paper/nephele.png" loading="lazy" alt="NEPHELE">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://arxiv.org/pdf/2303.04086.pdf">NEPHELE: A Neural Platform for Highly Realistic Cloud Radiance Rendering</a> <span class="venue">arXiv Preprint, 2023</span></h3>
+                    <p class="authors">Haimin Luo, Siyuan Zhang, <strong>Fuqiang Zhao</strong>, Haotian Jing, Penghao Wang, Zhenxiao Yu, Dongxue Yan, Junran Ding, Boyuan Zhang, Qiang Hu, Shu Yin, Lan Xu, Jingyi Yu</p>
+                    <div class="links">
+                        <a href="https://arxiv.org/pdf/2303.04086.pdf"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                    </div>
+                    <p class="tags"><span>Neural Rendering</span><span>Volumetric Cloud Modeling</span><span>Instant NGP/ Real-time NeRF</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="reconstruction rendering">
+                <a class="figure" href="files/Paper/HPRAM.jpg" aria-label="Enlarge figure for Human Performance Modeling and Rendering via Neural Animated Mesh">
+                    <img src="files/Paper/HPRAM.jpg" loading="lazy" alt="Human Performance">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://zhaofuq.github.io/NeuralAM/">Human Performance Modeling and Rendering via Neural Animated Mesh</a> <span class="venue">SIGGRAPH Asia 2022</span></h3>
+                    <p class="authors"><strong>Fuqiang Zhao</strong>, Yuheng Jiang, Kaixin Yao, Jiakai Zhang, Liao Wang, Haizhao Dai, Yuhui Zhong, Yingliang Zhang, Minye Wu, Lan Xu, Jingyi Yu</p>
+                    <div class="links">
+                        <a href="https://zhaofuq.github.io/NeuralAM/"><i class="fa fa-globe" aria-hidden="true"></i> Project</a>
+                        <a href="https://arxiv.org/pdf/2209.08468.pdf"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                        <a href="https://github.com/zhaofuq/Instant-NSR"><i class="fa fa-github" aria-hidden="true"></i> Code 1</a>
+                        <a href="https://github.com/nowheretrix/Instant-NK"><i class="fa fa-github" aria-hidden="true"></i> Code 2</a>
+                    </div>
+                    <p class="tags"><span>Dynamic 4D Humans</span><span>Real-time Surface Reconstruction</span><span>Instant NSR/Instant NGP</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="rendering">
+                <a class="figure" href="files/Paper/neuvv.png" aria-label="Enlarge figure for NeuVV: Neural Volumetric Videos with Immersive Rendering and Editing">
+                    <img src="files/Paper/neuvv.png" loading="lazy" alt="NeuVV">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://arxiv.org/pdf/2202.06088.pdf">NeuVV: Neural Volumetric Videos with Immersive Rendering and Editing</a> <span class="venue">arXiv Preprint, 2022</span></h3>
+                    <p class="authors">Jiakai Zhang, Liao Wang, Xinhang Liu, <strong>Fuqiang Zhao</strong>, Minzhang Li, Haizhao Dai, Boyuan Zhang, Wei Yang, Lan Xu, Jingyi Yu</p>
+                    <div class="links">
+                        <a href="https://arxiv.org/pdf/2202.06088.pdf"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                    </div>
+                    <p class="tags"><span>Volumetric Video</span><span>Free-viewpoint Rendering</span><span>Neural Scene Editing</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="reconstruction rendering">
+                <a class="figure" href="files/Paper/fpo.png" aria-label="Enlarge figure for Fourier PlenOctrees for Dynamic Radiance Field Rendering in Real-time">
+                    <img src="files/Paper/fpo.png" loading="lazy" alt="FPO">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://aoliao12138.github.io/FPO/">Fourier PlenOctrees for Dynamic Radiance Field Rendering in Real-time</a> <span class="venue">CVPR 2022 (Oral)</span></h3>
+                    <p class="authors">Liao Wang*, Jiakai Zhang*, Xinhang Liu, <strong>Fuqiang Zhao</strong>, Yanshun Zhang, Yingliang Zhang, Minye Wu, Lan Xu, Jingyi Yu</p>
+                    <div class="links">
+                        <a href="https://aoliao12138.github.io/FPO/"><i class="fa fa-globe" aria-hidden="true"></i> Project</a>
+                        <a href="https://arxiv.org/abs/2202.08614"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                        <a href="https://aoliao12138.github.io/FPO/"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
+                    </div>
+                    <p class="tags"><span>Real-time Dynamic Rendering</span><span>Neural Radiance Fields</span><span>PlenOctree Representation</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="multimodal reconstruction">
+                <a class="figure" href="files/Paper/humannerf.png" aria-label="Enlarge figure for HumanNeRF: Efficiently Generated Human Radiance Field from Sparse Inputs">
+                    <img src="files/Paper/humannerf.png" loading="lazy" alt="HumanNeRF">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://zhaofuq.github.io/humannerf/">HumanNeRF: Efficiently Generated Human Radiance Field from Sparse Inputs</a> <span class="venue">CVPR 2022</span></h3>
+                    <p class="authors"><strong>Fuqiang Zhao</strong>, Wei Yang, Jiakai Zhang, Pei Lin, Yingliang Zhang, Jingyi Yu, Lan Xu</p>
+                    <div class="links">
+                        <a href="https://zhaofuq.github.io/humannerf/"><i class="fa fa-globe" aria-hidden="true"></i> Project</a>
+                        <a href="https://arxiv.org/pdf/2112.02789.pdf"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                        <a href="https://zhaofuq.github.io/humannerf/"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
+                    </div>
+                    <p class="tags"><span>Generative Dynamic 4D Humans</span><span>Sparse-view Reconstruction</span><span>Neural Radiance Fields</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="multimodal rendering">
+                <a class="figure" href="files/Paper/mvsnerf.png" aria-label="Enlarge figure for MVSNeRF: Fast Generalizable Radiance Field Reconstruction from Multi-View Stereo">
+                    <img src="files/Paper/mvsnerf.png" loading="lazy" alt="MVSNeRF">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://apchenstu.github.io/mvsnerf/">MVSNeRF: Fast Generalizable Radiance Field Reconstruction from Multi-View Stereo</a> <span class="venue">ICCV 2021</span></h3>
+                    <p class="authors">Anpei Chen, Zexiang Xu, <strong>Fuqiang Zhao</strong>, Xiaoshuai Zhang, Fanbo Xiang, Jingyi Yu, Hao Su</p>
+                    <div class="links">
+                        <a href="https://apchenstu.github.io/mvsnerf/"><i class="fa fa-globe" aria-hidden="true"></i> Project</a>
+                        <a href="https://arxiv.org/abs/2103.15595"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                        <a href="https://github.com/apchenstu/mvsnerf"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
+                    </div>
+                    <p class="tags"><span>Feed-forward 3D Reconstruction</span><span>Multi-view Stereo</span><span>Generalizable NeRF</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="reconstruction rendering">
+                <a class="figure" href="files/Paper/editable.png" aria-label="Enlarge figure for Editable Free-Viewpoint Video using a Layered Neural Representation">
+                    <img src="files/Paper/editable.png" loading="lazy" alt="Editable">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://jiakai-zhang.github.io/st-nerf/">Editable Free-Viewpoint Video using a Layered Neural Representation</a> <span class="venue">SIGGRAPH 2021</span></h3>
+                    <p class="authors">Jiakai Zhang, Xinhang Liu, Xinyi Ye, <strong>Fuqiang Zhao</strong>, Yanshun Zhang, Minye Wu, Yingliang Zhang, Lan Xu and Jingyi Yu</p>
+                    <div class="links">
+                        <a href="https://jiakai-zhang.github.io/st-nerf/"><i class="fa fa-globe" aria-hidden="true"></i> Project</a>
+                        <a href="https://arxiv.org/pdf/2104.14786.pdf"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                        <a href="https://github.com/DarlingHang/st-nerf"><i class="fa fa-github" aria-hidden="true"></i> Code</a>
+                        <a href="https://www.youtube.com/watch?v=UrB-tqA8oeg&amp;t=2s"><i class="fa fa-youtube-play" aria-hidden="true"></i> Video</a>
+                    </div>
+                    <p class="tags"><span>Free-viewpoint Video</span><span>Layered Neural Representation</span><span>Dynamic Scene Editing</span></p>
+                </div>
+            </article>
+
+            <article class="paper" data-interests="reconstruction">
+                <a class="figure" href="files/Paper/mirrornerf.png" aria-label="Enlarge figure for MirrorNeRF: One-shot Neural Portrait Radiance Field from Multi-mirror Catadioptric Imaging">
+                    <img src="files/Paper/mirrornerf.png" loading="lazy" alt="MirrorNeRF">
+                    <i class="fa fa-expand" aria-hidden="true"></i>
+                </a>
+                <div>
+                    <h3><a href="https://arxiv.org/pdf/2104.02607.pdf">MirrorNeRF: One-shot Neural Portrait Radiance Field from Multi-mirror Catadioptric Imaging</a> <span class="venue">ICCP 2021</span></h3>
+                    <p class="authors">Ziyu Wang, Liao Wang, <strong>Fuqiang Zhao</strong>, Minye Wu, Lan Xu, Jingyi Yu</p>
+                    <div class="links">
+                        <a href="https://arxiv.org/pdf/2104.02607.pdf"><i class="fa fa-file-text-o" aria-hidden="true"></i> arXiv</a>
+                    </div>
+                    <p class="tags"><span>One-shot Portrait Reconstruction</span><span>Catadioptric Imaging</span><span>Neural Radiance Fields</span></p>
+                </div>
+            </article>
+        </section>
+
+        <section id="project" class="timeline" aria-labelledby="project-title">
+            <h2 id="project-title">Project Experience</h2>
+            <article>
+                <div class="entry-heading">
+                    <h3>Generative Full-Color 3D Printing Platform</h3>
+                    <p class="dates">May 2025 – Present</p>
+                </div>
+                <ul>
+                    <li>Served as Project Manager, leading the development of a platform integrating 3D/video foundation models and 3D reconstruction techniques (NeRF &amp; 3DGS).</li>
+                    <li>Designed a user-friendly workflow that enables users to generate personalized full-color 3D-printed artworks from a single photo.</li>
+                </ul>
+                <div class="links">
+                    <a href="https://crysta.ai/">Product Page ↗</a>
+                </div>
+            </article>
+            <article>
+                <div class="entry-heading">
+                    <h3>3D Generative Content Creation Platform</h3>
+                    <p class="dates">January 2023 – April 2025</p>
+                </div>
+                <p>Built a low-barrier 3D content creation platform leveraging 3D Gaussian Splatting (3DGS) and Neural Radiance Fields (NeRF), enabling efficient 3D generation from multi-view images or videos.</p>
+                <div class="links">
+                    <a href="https://recon.neudim.com/">Product Page ↗</a>
+                </div>
+            </article>
+            <article>
+                <div class="entry-heading">
+                    <h3>Multi-view Camera Capture System</h3>
+                    <p class="dates">September 2020 – December 2024</p>
+                </div>
+                <ul>
+                    <li>Designed and implemented a multi-camera capture system for dynamic multi-view video acquisition.</li>
+                    <li>Conducted research on multi-view 3D reconstruction algorithms, with multiple works published at top conferences including SIGGRAPH and CVPR.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="experience" class="timeline" aria-labelledby="experience-title">
+            <h2 id="experience-title">Professional Experience</h2>
+            <article>
+                <div class="entry-heading">
+                    <h3>Crysta.AI</h3>
+                    <p class="dates">May 2025 – Present</p>
+                </div>
+                <p class="role">Co-founder</p>
+                <ul>
+                    <li>Co-founded an AI startup focused on Generative 3D full-color Printing technologies</li>
+                    <li>Leading the development of a Crysta AI Product</li>
+                    <li>Researching advanced 3D modeling techniques (NeRF &amp; 3DGS) and generative design (3D Generation) in 3D printing</li>
+                </ul>
+                <div class="links">
+                    <a href="https://crysta.ai/">Company Website ↗</a>
+                </div>
+            </article>
+            <article>
+                <div class="entry-heading">
+                    <h3>NeuDim Digital Technology Inc. <span lang="zh-CN">上海赜深数字科技有限公司</span></h3>
+                    <p class="dates">July 2022 – Present</p>
+                </div>
+                <p class="role">Founder</p>
+                <ul>
+                    <li>Founded and led a tech startup focused on neural 3D/4D reconstruction</li>
+                    <li>Developed innovative neural approaches to replace traditional photogrammetry</li>
+                    <li>Built a team of PhD researchers with expertise in neural modeling and rendering</li>
+                </ul>
+                <div class="links">
+                    <a href="http://neudim.com/">Company Website ↗</a>
+                </div>
+            </article>
+            <article>
+                <div class="entry-heading">
+                    <h3>DGene Digital Technology Inc. <span lang="zh-CN">上海叠境数字科技有限公司</span></h3>
+                    <p class="dates">January 2022 – September 2022</p>
+                </div>
+                <p class="role">R&amp;D Intern</p>
+                <p>Conducted research and development in computer vision and 3D reconstruction technologies.</p>
+                <div class="links">
+                    <a href="https://www.dgene.com/cn/">Company Website ↗</a>
+                </div>
+            </article>
+        </section>
+
+        <section id="education" class="timeline" aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <article>
+                <div class="entry-heading">
+                    <h3>ShanghaiTech University <span lang="zh-CN">上海科技大学</span></h3>
+                    <p class="dates">September 2020 – June 2025</p>
+                </div>
+                <p class="role">Ph.D. in Computer Science</p>
+                <ul>
+                    <li>Research Focus: Neural Rendering, 3D Reconstruction, and 3D Generative AI</li>
+                    <li>Published multiple papers in top-tier conferences (CVPR, SIGGRAPH, ICCV)</li>
+                    <li>Advised by Prof. Jingyi Yu, Executive Dean of SIST</li>
+                </ul>
+                <div class="links">
+                    <a href="http://www.shanghaitech.edu.cn/eng/">University Website ↗</a>
+                    <a href="http://www.yu-jingyi.com/">Advisor's Page ↗</a>
+                </div>
+            </article>
+            <article>
+                <div class="entry-heading">
+                    <h3>China University of Petroleum <span lang="zh-CN">中国石油大学(华东)</span></h3>
+                    <p class="dates">September 2016 – July 2020</p>
+                </div>
+                <p class="role">Bachelor of Engineering in Software Engineering</p>
+                <ul>
+                    <li>Outstanding Graduates of China University of Petroleum 2020</li>
+                    <li>First Prize of Shandong Software Design Competition 2018</li>
+                    <li>National Inspirational Scholarship 2017, 2018</li>
+                    <li>Merit Student 2017, 2018</li>
+                </ul>
+                <div class="links">
+                    <a href="http://english.upc.edu.cn/">University Website ↗</a>
+                </div>
+            </article>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact</h2>
+            <div class="contact-info">
+                <div>
+                    <h3>Get in Touch</h3>
+                    <a href="mailto:zhaofq97@gmail.com">zhaofq97@gmail.com</a>
+                    <p>ShanghaiTech University, Shanghai, China</p>
+                </div>
+                <div>
+                    <h3>Connect</h3>
+                    <div class="links">
+                        <a href="https://github.com/zhaofuq"><i class="fa fa-github" aria-hidden="true"></i> GitHub</a>
+                        <a href="https://www.linkedin.com/in/fuqiang-zhao-190227208/"><i class="fa fa-linkedin-square" aria-hidden="true"></i> LinkedIn</a>
+                        <a href="https://scholar.google.com/citations?user=_LoTgnIAAAAJ"><i class="fa fa-graduation-cap" aria-hidden="true"></i> Scholar</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Education Section -->
-    <section id="education" class="section bg-light">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            
-            <div class="year-section">
-                <div class="paper-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <h4>ShanghaiTech University - 上海科技大学</h4>
-                            <p class="venue">Ph.D Candidate in Computer Science | September 2020 - Present</p>
-                            <ul class="experience-list">
-                                <li>Research Focus: Neural Rendering, 3D Reconstruction, and 3D Generative AI</li>
-                                <li>Published multiple papers in top-tier conferences (CVPR, SIGGRAPH, ICCV)</li>
-                                <li>Advised by Prof. Jingyi Yu, Executive Dean of SIST</li>
-                            </ul>
-                            <div class="paper-links">
-                                <a href="http://www.shanghaitech.edu.cn/eng/" class="btn btn-sm btn-outline-primary">University Website</a>
-                                <a href="http://www.yu-jingyi.com/" class="btn btn-sm btn-outline-primary">Advisor's Page</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="paper-box">
-                    <div class="row">
-                        <div class="col-md-9">
-                            <h4>China University of Petroleum - 中国石油大学(华东)</h4>
-                            <p class="venue">Bachelor of Engineering in Software Engineering | September 2016 - July 2020</p>
-                            <ul class="experience-list">
-                <li>Outstanding Graduates of China University of Petroleum 2020</li>
-                <li>First Prize of Shandong Software Design Competition 2018</li>
-                <li>National Inspirational Scholarship 2017,2018</li>
-                <li>Merit Student 2017,2018</li>
-                            </ul>
-                            <div class="paper-links">
-                                <a href="http://english.upc.edu.cn/" class="btn btn-sm btn-outline-primary">University Website</a>
-                            </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="container">
-            <h2 class="section-title">Contact</h2>
-            <div class="row">
-                <div class="col-md-6">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Get in Touch</h5>
-                            <ul class="contact-info">
-                                <li><i class="fas fa-envelope"></i> <a href="mailto:zhaofq97@gmail.com">zhaofq97@gmail.com</a></li>
-                                <li><i class="fas fa-map-marker-alt"></i> ShanghaiTech University, Shanghai, China</li>
-      </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="card">
-                        <div class="card-body">
-                            <h5 class="card-title">Connect</h5>
-                            <div class="d-flex gap-3">
-                                <a href="https://github.com/zhaofuq" class="btn btn-outline-primary"><i class="fab fa-github"></i> GitHub</a>
-                                <a href="https://www.linkedin.com/in/fuqiang-zhao-190227208/" class="btn btn-outline-primary"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                                <a href="https://scholar.google.com/citations?user=_LoTgnIAAAAJ" class="btn btn-outline-primary"><i class="fas fa-graduation-cap"></i> Scholar</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <!-- <footer class="bg-dark text-white py-4">
-        <div class="container text-center">
-            <p class="mb-0">© 2024 Fuqiang Zhao. All rights reserved.</p>
-  </div>
-    </footer> -->
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-        // 返回顶部按钮功能
-        const backToTopButton = document.getElementById('backToTop');
-        
-        // 监听滚动事件
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) { // 当页面滚动超过300px时显示按钮
-                backToTopButton.classList.add('show');
-            } else {
-                backToTopButton.classList.remove('show');
-            }
-        });
-        
-        // 点击按钮返回顶部
-        backToTopButton.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth' // 平滑滚动
-            });
-        });
-
-        // 初始化所有的 tooltips
-        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-            return new bootstrap.Tooltip(tooltipTriggerEl)
-        })
-  </script>
+    <a class="back-top glass" href="#about" aria-label="Back to top" hidden><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
+    <dialog aria-labelledby="figure-title">
+        <form method="dialog">
+            <h3 id="figure-title"></h3>
+            <button type="submit" aria-label="Close figure" autofocus><i class="fa fa-times" aria-hidden="true"></i></button>
+        </form>
+        <img alt="">
+    </dialog>
 </body>
 </html>
