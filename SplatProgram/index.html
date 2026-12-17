@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://zhaofuq.github.io/SplatProgram/">
   <link rel="canonical" href="https://zhaofuq.github.io/SplatProgram/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script src="explore.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -46,12 +46,17 @@
       </div>
     </section>
     <section id="demo" class="wrap">
-      <h2>Brick by brick</h2>
+      <h2>House 17 in motion</h2>
+      <figure class="house-film"><video controls playsinline preload="none" poster="assets/house.webp" width="1920" height="1080" aria-label="Four silent camera moves around the front of House 17">
+        <source src="assets/walk.mp4" type="video/mp4"></video>
+        <figcaption>We start from reference view 14, move past the dormers and the entrance, and end at view 5. Every frame is a fresh rendering of the same 8,941,999 Gaussians. <a href="assets/walk.mp4">Open film · 18 s ↗</a></figcaption></figure>
+      <h3>Brick by brick</h3>
       <div class="grid two house-study">
         <figure><a href="assets/house-front.webp"><img src="assets/dormer.webp" width="1440" height="900" alt="Two dormer windows, horizontal siding and shingle courses." loading="lazy"></a><figcaption>The roof seen from the <a href="assets/house-front.webp">front camera ↗</a></figcaption></figure>
         <figure><a href="assets/brick.webp"><img src="assets/brick.webp" width="1440" height="900" alt="The arched window and individual brick courses in the central gable." loading="lazy"></a><figcaption>The entrance seen from the <a href="assets/house.webp">opening camera ↗</a></figcaption></figure>
       </div>
       <p class="prose">The brick courses, the thin white lines in the arched window and much of the shading come from photographs mapped to the surfaces. We decode eight pages of these materials into 4,118,101 Gaussians for the building and hardscape. The lawn, shrubs and distant trees are separate Gaussian assets.</p>
+      <p class="prose">To match the photographs, we fitted cameras to architectural landmarks. The median reprojection errors are 4.15 and 4.38 pixels for the opening and closing views at 1440 × 810. These numbers measure the camera fit on the selected points. <a href="data/camera-fit.csv" download>Camera fits ↓</a></p>
     </section>
     <section id="compare" class="wrap">
       <h2>What does the material contribute?</h2>
@@ -77,7 +82,7 @@
         </div>
         <figcaption><span>2 × 3 panes</span><span class="hint">Drag the divider</span><span>3 × 4 panes</span></figcaption>
       </figure>
-      <p class="prose">Only one of 25 pages needs decoding again. Across the other 2,247 faces, all <strong>6,996,432 Gaussians</strong> in the two exports agree byte for byte.</p>
+      <p class="prose">Only one of 25 pages needs decoding again. Across the other 2,247 faces, all <strong>6,996,432 Gaussians</strong> in the two exports agree byte for byte. We then reduced the inset of four side windows from 90.75 to 17 mm. Only 48 panes moved. We could reuse every page and obtained the same file as a full rebuild. <a href="data/edits.csv" download>Per-face counts and hashes ↓</a></p>
     </section>
     <section id="method" class="wrap">
       <h2>From a surface to Gaussians</h2>
