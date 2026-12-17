@@ -11,275 +11,128 @@
   <meta name="citation_publication_date" content="2026/12/17">
   <meta name="citation_pdf_url" content="https://zhaofuq.github.io/SplatProgram/SplatProgram.pdf">
   <meta property="og:title" content="SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation">
-  <meta property="og:image" content="https://zhaofuq.github.io/SplatProgram/assets/match14.webp">
+  <meta property="og:image" content="https://zhaofuq.github.io/SplatProgram/v2/scene6.webp">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://zhaofuq.github.io/SplatProgram/">
   <link rel="canonical" href="https://zhaofuq.github.io/SplatProgram/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="explore.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=house-v2">
+  <script src="explore.js?v=house-v2" defer></script>
 </head>
 <body id="top">
-  <header><div class="wrap">
-    <a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">SplatProgram</a>
-    <nav aria-label="On this page">
-      <a href="#overview">Overview</a><a href="#demo">Demo</a><a href="#compare">Compare</a><a href="#method">Method</a>
-      <a href="#harness">Harness</a><a href="#results">Results</a><a href="#citation">Citation</a>
-    </nav>
-  </div></header>
-  <main>
-    <div class="intro wrap">
-      <p class="eyebrow">Technical report &nbsp; / &nbsp; December 2026</p>
-      <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
-      <p class="byline"><a href="/">Fuqiang Zhao</a><span>Crysta AI</span></p>
-      <div class="actions"><a class="primary" href="SplatProgram.pdf?v=6815ce25" target="_blank" rel="noopener">Report <small>PDF ↗</small></a><a href="#demo">House demo</a><a href="#compare">Compare views</a></div>
-    </div>
-    <figure class="wrap cover" id="house-views">
-      <a href="assets/match14.webp" id="enlarge"><img src="assets/match14-1280.webp" srcset="assets/match14-832.webp 832w, assets/match14-1280.webp 1280w, assets/match14.webp 2160w" sizes="(max-width: 1000px) 92vw, 925px" alt="House 17 from the right. A brick gable rises above the blue front door. Two clipped shrubs overlap the adjacent wing." width="2160" height="1215" fetchpriority="high"></a>
-      <div class="house-choices" hidden>
-        <div role="group" aria-label="Reference camera">
-          <button data-pose="14" aria-pressed="true">Oblique</button>
-          <button data-pose="5" aria-pressed="false">Front</button>
-        </div>
-        <label><input type="checkbox" id="show-site" checked> Include Sharp3D surroundings</label>
-      </div>
-      <figcaption><strong>House 17.</strong> A program specifies the walls, roof and steps. Our surface decoder turns their materials into 3D Gaussians. <span id="context-note" aria-live="polite">We add grass and trees reconstructed by Sharp3D from the photograph at view 14.</span></figcaption>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">SplatProgram</a>
+    <nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#harness">Harness</a><a href="#demo">Demo</a><a href="#compare">Comparisons</a></nav>
+    <a class="report" href="SplatProgram.pdf?v=91fc4f94">PDF ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="mast">
+    <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
+    <p class="by"><a href="/">Fuqiang Zhao</a> <span>Crysta AI</span></p>
+    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=91fc4f94">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
+  </div>
+  <section id="abstract" aria-labelledby="abs">
+    <h2 id="abs">Abstract</h2>
+    <p class="text">How can an agent move a window while keeping the brickwork around it intact? <strong>SplatProgram</strong> turns the faces of a modeling program into 3D Gaussians. A learned surface decoder controls how each color sample covers its neighborhood. We follow one house from a single window to the complete exterior, adding generated objects and reconstructed surroundings in the same renderer.</p>
+    <figure class="overview">
+      <div><a class="zoom" href="v2/model6.webp"><img src="v2/model6.webp" alt="Procedural brick facade, dormers and entrance steps" width="1920" height="1080" decoding="async"></a><span>Procedural house</span></div>
+      <div><a class="zoom" href="v2/site6.webp"><img src="v2/site6.webp" alt="Front yard and two generated shrubs added around the house" width="1920" height="1080" decoding="async"></a><span>Ground and objects</span></div>
+      <div><a class="zoom" href="v2/scene6.webp"><img src="v2/scene6.webp" alt="Complete front view with reconstructed trees and sky" width="1920" height="1080" decoding="async"></a><span>Sharp3D surroundings</span></div>
     </figure>
-    <section id="overview" class="wrap">
-      <h2>How would an agent edit this house?</h2>
-      <div class="prose">
-        <p>Ask an agent to change eight windows from six panes to twelve. In a mesh editor it can repeat a bar at a new spacing and keep the brickwork intact. In a cloud of millions of Gaussians, even finding the bars is difficult. The color of one pixel may come from the frame, the glass and the wall.</p>
-        <p>We present <strong>SplatProgram</strong>. The agent writes a program that gives each surface a name, dimensions and a material. A learned decoder turns a local view of that surface into Gaussians. We can trace a footprint back to the part that produced it. The same renderer can now show individual brick courses and the leaves of a tree reconstructed from a photograph.</p>
+  </section>
+  <section id="method" aria-labelledby="alg">
+    <h2 id="alg">Decoder-based procedural modeling</h2>
+    <p class="text">A mesh gives the agent faces to edit and a texture to sample. Individual splats have neither a named face nor a texture map. We keep the program as the editable description and give each face a local camera. The program supplies depth and a mask. The decoder predicts the footprint, opacity and color correction of each Gaussian.</p>
+    <figure class="diagram">
+      <a class="zoom" href="v2/decoder.png"><img src="v2/decoder.png" alt="From window p4 through its color chart and split mask to local Gaussian ellipses and placement on the front wall" width="2180" height="721" loading="lazy"></a>
+      <figcaption><strong>One upstairs window.</strong> Each cell holds four color samples. Across each atlas page we give a second Gaussian to cells with stronger local changes, prioritizing the interior. This window uses 3,892 single cells and 3,884 split cells. The ellipses show the decoded footprints where two window bars cross. <a href="v2/p4-window.zip" download>Window data ↓</a></figcaption>
+    </figure>
+    <h3>The procedural house</h3>
+    <p class="text">Four programs describe the front elevation, the other walls, the roof and the paved surfaces. They produce 2,019 faces and 4,099,717 Gaussians. The brick joints come from the material. The sills, dormers and curved steps have their own geometry.</p>
+    <figure class="models two">
+      <div><a class="zoom" href="v2/model6.webp"><img src="v2/model6.webp" alt="Front elevation with a central blue door and two dormers" width="1920" height="1080" loading="lazy"></a><span>Front elevation</span></div>
+      <div><a class="zoom" href="v2/model9.webp"><img src="v2/model9.webp" alt="Elevated oblique view of the roof, dormers and the curved paving" width="1920" height="1080" loading="lazy"></a><span>Roof and entrance</span></div>
+    </figure>
+    <figure class="shutters" id="edit">
+      <div class="row"><h3>A local edit</h3><div role="group" class="tabs" aria-label="Shutter pose" data-set="shutter"><button type="button" aria-pressed="false" data-value="before">Original</button><button type="button" aria-pressed="false" data-value="flat">Add shutters</button><button type="button" aria-pressed="true" data-value="swing">Rotate 60°</button></div></div>
+      <div class="edits"><a class="zoom" href="v2/front_swing.webp"><img src="v2/front_swing.webp" alt="Eight windows with blue shutters on the front facade" width="1760" height="995" loading="lazy"></a><a class="zoom" href="v2/both_swing.webp"><img src="v2/both_swing.webp" alt="Oblique detail shows the hinges and open lower shutters" width="960" height="1238" loading="lazy"></a></div>
+      <figcaption aria-live="polite"><strong id="edit-label">Lower shutters rotated 60°.</strong> The eight upper leaves stay fixed. The pose change reuses all four atlas requests, and the cached result matches a fresh decode exactly. This design variation is excluded from the fidelity tests.</figcaption>
+    </figure>
+  </section>
+  <section id="harness" aria-labelledby="framework">
+    <h2 id="framework">The 3DGS Harness</h2>
+    <p class="text">The agent chooses how to build each part. A program sets the terrace height. TripoSplat supplies the dining set and the clay fireplace. Sharp3D recovers the view beyond the house. The harness records each asset separately from its placement so the agent can adjust one part and check the same camera again.</p>
+    <figure class="diagram">
+      <a class="zoom" href="v2/routing.png"><img src="v2/routing.png" loading="lazy" width="2180" height="753" alt="The agent routes surfaces, objects and surroundings to three models, places the resulting Gaussians, renders and revises"></a>
+      <figcaption><strong>From a scene plan to a rendering.</strong> The three paths share a metric coordinate frame. Here each background uses the single-view SHARP path in <a href="/Sharp3D/">Sharp3D</a>. Multi-view reconstruction can also use Depth Anything 3.</figcaption>
+    </figure>
+    <figure id="demo">
+      <div class="row"><h3>The assembled scene</h3><div role="group" class="tabs" aria-label="Scene camera" data-set="view"><button type="button" aria-pressed="true" data-value="6">Front</button><button type="button" aria-pressed="false" data-value="9">Oblique</button><button type="button" aria-pressed="false" data-value="13">Garden</button><button type="button" aria-pressed="false" data-value="10">Terrace</button></div></div>
+      <div class="stage">
+        <video id="film" controls loop muted playsinline preload="none" poster="v2/poster6.webp" width="1600" height="900" aria-label="A short camera move across the front of the house" src="v2/walk6.mp4"></video>
+        <a href="v2/scene6.webp" class="zoom" hidden><img id="still" alt="Front elevation in its reconstructed setting" loading="lazy" src="v2/scene6.webp" width="1920" height="1080"></a>
       </div>
-    </section>
-    <section id="demo" class="wrap">
-      <h2>House 17 in motion</h2>
-      <p class="prose">Watch the conifers move against the brickwork. Both clips use the same procedural house. Each follows a short path around a camera fitted to a photograph. The stills show the full frame. The clips use a slightly tighter crop. We reconstruct the surroundings separately for each clip.</p>
-      <div class="grid two motions">
-        <figure><video controls muted playsinline loop preload="none" poster="assets/open14.webp" width="1600" height="900" aria-label="Oblique view of House 17. The camera shifts across the conifers and brick facade.">
-          <source src="assets/glide14.mp4" type="video/mp4"></video>
-          <figcaption>View 14 · <a href="assets/glide14.mp4">Oblique, 8 s ↗</a> &nbsp; <a href="assets/match14.webp">Still ↗</a></figcaption></figure>
-        <figure><video controls muted playsinline loop preload="none" poster="assets/open5.webp" width="1600" height="900" aria-label="Front view of House 17. The camera rises toward the roof.">
-          <source src="assets/glide5.mp4" type="video/mp4"></video>
-          <figcaption>View 5 · <a href="assets/glide5.mp4">Front, 8 s ↗</a> &nbsp; <a href="assets/match5.webp">Still ↗</a></figcaption></figure>
+      <div class="row tools"><label>Show <select id="layer"><option value="move">Camera motion</option><option value="scene">Complete scene</option><option value="site">House and objects</option><option value="model">House only</option></select></label><a id="large" href="v2/scene6.webp">Full-resolution still ↗</a></div>
+      <figcaption><strong id="camera-label">Front facade.</strong> <span id="camera-note">Two clipped shrubs share a single TripoSplat prediction. We removed wall fragments and wrapped the remaining foliage around each crown.</span> Each camera has its own reconstructed background. The two short paths stay close to the input views.</figcaption>
+    </figure>
+    <figure class="two assets">
+      <div><a class="zoom" href="v2/objects10.webp"><img src="v2/objects10.webp" alt="Isolated TripoSplat furniture and clay fireplace after cleanup" width="1080" height="756" loading="lazy"></a><span>Generated assets</span></div>
+      <div><a class="zoom" href="v2/placed10.webp"><img src="v2/placed10.webp" alt="Generated objects placed on the modeled terrace with foreground shadows" width="1080" height="756" loading="lazy"></a><span>On the procedural terrace</span></div>
+    </figure>
+  </section>
+  <section id="compare" aria-labelledby="contrasts">
+    <h2 id="contrasts">Comparisons</h2>
+    <p class="text">How much texture survives conversion to Gaussians? We rasterize the same faces with the same materials as a textured mesh. Drag the divider to compare the two renderings at a fixed review camera. These tests isolate the architecture, with no generated props or reconstructed background.</p>
+    <figure id="results">
+      <div class="row"><h3>Matched renderings</h3><div role="group" class="tabs" aria-label="Review camera" data-set="pair"><button type="button" aria-pressed="true" data-value="front">Entrance</button><button type="button" aria-pressed="false" data-value="oblique">Dormers</button></div></div>
+      <div class="split">
+        <img id="gs" loading="lazy" width="2048" height="1056" src="v2/front-ranked.webp" alt="Decoded Gaussian architecture">
+        <img id="mesh" loading="lazy" width="2048" height="1056" src="v2/front-mesh.webp" alt="Same building rasterized as a textured mesh">
+        <span class="left">Textured mesh</span><span class="right">Decoded GS</span>
+        <div class="handle" aria-hidden="true"><b>↔</b></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Share of the image occupied by the textured mesh">
       </div>
-      <p class="prose">We mask the building in the reconstructed Gaussians, align the remaining points to the entrance and combine them with the modeled scene. Existing garden assets cover gaps. Some seams remain near the steps and roof. Switch off Sharp3D <a href="#house-views">above</a> to see the original landscaping.</p>
-      <details id="tour"><summary>Take a wider camera path through one fixed scene · 18 s</summary>
-        <figure class="house-film"><video controls playsinline preload="none" poster="assets/house-medium.webp" width="1920" height="1080" aria-label="Four silent camera moves around the front of House 17 with the original landscaping">
-          <source src="assets/walk.mp4" type="video/mp4"></video>
-          <figcaption>For this longer path we use the same 8,941,999 Gaussians throughout, with the original modeled garden. We start from view 14, pass the dormers and the entrance, and finish at view 5. <a href="assets/walk.mp4">Open film ↗</a></figcaption></figure>
-      </details>
-      <h3>Brick by brick</h3>
-      <div class="grid two house-study">
-        <figure><a href="assets/house-front.webp"><img src="assets/dormer.webp" width="1440" height="900" alt="Two dormer windows, horizontal siding and shingle courses." loading="lazy"></a><figcaption>The roof seen from the <a href="assets/house-front.webp">front camera ↗</a></figcaption></figure>
-        <figure><a href="assets/brick.webp"><img src="assets/brick.webp" width="1440" height="900" alt="The arched window and individual brick courses in the central gable." loading="lazy"></a><figcaption>The entrance seen from the <a href="assets/house.webp">opening camera ↗</a></figcaption></figure>
+      <div class="row tools"><a id="mesh-link" href="v2/front-mesh.webp">Full mesh view ↗</a><a id="gs-link" href="v2/front-ranked.webp">Full Gaussian view ↗</a></div>
+      <div class="crops">
+        <div data-method="mesh"><a class="zoom" href="v2/entrance-mesh.webp"><img src="v2/entrance-mesh.webp" alt="Textured mesh detail of the entrance" width="416" height="272" loading="lazy"></a><span>Textured mesh</span></div>
+        <div data-method="one"><a class="zoom" href="v2/entrance-one.webp"><img src="v2/entrance-one.webp" alt="One site detail of the entrance" width="416" height="272" loading="lazy"></a><span>One site</span></div>
+        <div data-method="uniform"><a class="zoom" href="v2/entrance-uniform.webp"><img src="v2/entrance-uniform.webp" alt="Uniform detail of the entrance" width="416" height="272" loading="lazy"></a><span>Uniform</span></div>
+        <div data-method="ranked"><a class="zoom" href="v2/entrance-ranked.webp"><img src="v2/entrance-ranked.webp" alt="Ranked detail of the entrance" width="416" height="272" loading="lazy"></a><span>Ranked</span></div>
       </div>
-      <p class="prose">The brick courses, the thin white lines in the arched window and much of the shading come from photographs mapped to the surfaces. We decode eight pages of these materials into 4,118,101 Gaussians for the building and hardscape. The lawn, shrubs and distant trees are separate Gaussian assets.</p>
-      <p class="prose">To match the photographs, we fitted cameras to architectural landmarks. The median reprojection errors are 4.15 and 4.38 pixels for views 14 and 5 at 1440 × 810. These numbers measure the camera fit on the selected points. <a href="data/camera-fit.csv" download>Camera fits ↓</a></p>
-    </section>
-    <section id="compare" class="wrap">
-      <h2>What does the material contribute?</h2>
-      <p class="prose">Move the divider across the house. On the left we replace the colors of the Gaussians on each building face by their mean. On the right we restore the decoded colors. The centers, footprints, opacities, lighting in the surroundings and camera remain fixed.</p>
-      <div class="modes framing" role="group" aria-label="View of the building materials" hidden>
-        <button aria-controls="brickwork" data-framing="detail" aria-pressed="false">Close-up</button>
-        <button aria-controls="brickwork" data-framing="14" aria-pressed="true">Oblique</button>
-        <button aria-controls="brickwork" data-framing="5" aria-pressed="false">Front</button>
+      <figcaption>One site puts a single Gaussian in each cell. Uniform and ranked use the same number of extra sites. Uniform assigns them in random order within each priority group. Ranked uses local color differences. Select a crop to see its native pixels.</figcaption>
+    </figure>
+    <h3>Detail and coverage</h3>
+    <p class="text">At 4,099,717 Gaussians, ranking increases contrast at strong edges in all four views. The mean rises from <strong>51.46% to 54.80%</strong> of the mesh reference. The error in signed color differences falls by 2.90%, while PSNR falls by 0.036 dB.</p>
+    <div class="metrics">
+      <table>
+        <caption>Four review cameras · 3,537,180 interior pixels</caption>
+        <thead><tr><th scope="col">Variant</th><th scope="col">GS (M)</th><th scope="col">PSNR<br>(dB)</th><th scope="col">Edge<br>contrast</th><th scope="col">Light<br>leakage</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One site</th><td>2.733</td><td>23.83</td><td>43.63%</td><td>0.140%</td></tr>
+          <tr><th scope="row">Fixed</th><td>4.100</td><td>24.77</td><td>45.49%</td><td>0.213%</td></tr>
+          <tr><th scope="row">Narrow</th><td>4.100</td><td>26.59</td><td>56.87%</td><td>0.786%</td></tr>
+          <tr><th scope="row">Page mean</th><td>4.100</td><td>23.49</td><td>41.25%</td><td>0.071%</td></tr>
+          <tr><th scope="row">Uniform</th><td>4.100</td><td>24.64</td><td>51.46%</td><td>0.132%</td></tr>
+          <tr class="chosen"><th scope="row">Ranked</th><td>4.100</td><td>24.61</td><td>54.80%</td><td>0.123%</td></tr>
+          <tr><th scope="row">All split</th><td>5.466</td><td>25.86</td><td>59.86%</td><td>0.118%</td></tr>
+        </tbody>
+      </table>
+      <p>Edge contrast is measured on the strongest tenth of neighboring pixel pairs in the mesh rendering. Leakage is mean transmittance inside opaque surfaces. The narrow fixed footprint gives higher PSNR but admits 6.39 times as much background as the ranked decoder. These measures describe one house and its authored materials.</p>
+    </div>
+    <figure class="repair">
+      <h3>Why the dormers changed</h3>
+      <div class="trio">
+        <div><a class="zoom" href="v2/oblique-0-gs.png"><img src="v2/oblique-0-gs.png" width="416" height="272" alt="Dormer windows at an angle. Initial spacing" loading="lazy"></a><span>Initial spacing</span></div>
+        <div><a class="zoom" href="v2/oblique-20-gs.png"><img src="v2/oblique-20-gs.png" width="416" height="272" alt="Dormer windows at an angle. Glass moved 20 mm" loading="lazy"></a><span>Glass moved 20 mm</span></div>
+        <div><a class="zoom" href="v2/oblique-20-mesh.png"><img src="v2/oblique-20-mesh.png" width="416" height="272" alt="Dormer windows at an angle. Revised mesh" loading="lazy"></a><span>Revised mesh</span></div>
       </div>
-      <figure class="wipe" id="brickwork">
-        <div class="wipe-stage" style="--position:35%">
-          <img class="wipe-after" src="assets/match14.webp" alt="The same footprint geometry with the decoded colors of the brick and trim." width="2160" height="1215" loading="lazy">
-          <img class="wipe-before" src="assets/mean14.webp" alt="The same Gaussian house with each building face set to its mean color." width="2160" height="1215" loading="lazy">
-          <span class="handle" aria-hidden="true"></span>
-          <input type="range" min="0" max="100" value="35" aria-label="Reveal the face averages over the decoded facade" aria-valuetext="35 percent of the left view">
-        </div>
-        <figcaption><span><a href="assets/mean14.webp">One color per face ↗</a></span><span class="hint" role="status">Drag the divider</span><span><a href="assets/match14.webp">Decoded appearance ↗</a></span></figcaption>
-      </figure>
-      <p class="prose center">Each full view includes the Sharp3D surroundings from its photograph. The close-up uses the original modeled garden.</p>
-      <h3 id="windows">Change eight windows. Keep the brickwork.</h3>
-      <p class="prose">For the edit we give the windows explicit frames, bars and recessed panes in a second version of the house. We change the layout of eight front windows and narrow the bars from 34 to 28 mm. Start with the two windows beside the door. Switch to a full view and select <strong>Highlight changes</strong> to find all eight windows in the reconstructed garden.</p>
-      <div class="modes framing" role="group" aria-label="View of the eight windows" hidden>
-        <button aria-controls="sashes" data-framing="detail" aria-pressed="true">Close-up</button>
-        <button aria-controls="sashes" data-framing="14" aria-pressed="false">Oblique</button>
-        <button aria-controls="sashes" data-framing="5" aria-pressed="false">Front</button>
-      </div>
-      <figure class="wipe" id="sashes">
-        <div class="wipe-stage" style="--position:34%">
-          <img class="wipe-after" src="assets/grid1.webp" alt="Three columns and four rows of panes with the surrounding wall unchanged." width="1440" height="864" loading="lazy">
-          <img class="wipe-before" src="assets/grid0.webp" alt="Two columns and three rows of panes beside the blue door." width="1440" height="864" loading="lazy">
-          <span class="handle" aria-hidden="true"></span>
-          <canvas role="img" hidden></canvas>
-          <input type="range" min="0" max="100" value="34" aria-label="Compare six and twelve panes in the front windows" aria-valuetext="34 percent of the left view">
-        </div>
-        <figcaption><span><a href="assets/grid0.webp">2 × 3 panes ↗</a></span><span class="hint" role="status">Drag the divider</span><span><a href="assets/grid1.webp">3 × 4 panes ↗</a></span></figcaption>
-        <div class="changes" hidden>
-          <button type="button" aria-pressed="false">Highlight changes</button>
-          <output aria-live="polite"></output>
-        </div>
-      </figure>
-      <p class="prose">Only one of 25 pages needs decoding again. Across the other 2,247 faces, all <strong>6,996,432 Gaussians</strong> in the two exports agree byte for byte. We then reduced the inset of four side windows from 90.75 to 17 mm. Only 48 panes moved. We could reuse every page and obtained the same file as a full rebuild. <a href="data/edits.csv" download>Per-face counts and hashes ↓</a></p>
-      <h3 id="mesh">Same house, same textures</h3>
-      <p class="prose">How closely can the Gaussians reproduce the surfaces of the editable house? We triangulate its 2,775 faces and render all 76 materials with perspective-correct texture coordinates. Move the divider across the narrow bars and the mortar joints. Both renderers use the same camera and the same neutral background.</p>
-      <div id="architecture-controls" class="arch-tools" hidden>
-        <div role="group" aria-label="House detail">
-          <button data-part="exterior" aria-pressed="false">House</button>
-          <button data-part="facade" aria-pressed="true">Windows</button>
-          <button data-part="roof" aria-pressed="false">Roof</button>
-        </div>
-        <label for="architecture-source">Compare with
-          <select id="architecture-source">
-            <option value="mesh" selected>Textured mesh</option>
-            <option value="one">One site per cell</option>
-            <option value="uniform">Uniform splits</option>
-            <option value="fixed">Fixed footprints</option>
-            <option value="narrow">Narrow fixed</option>
-          </select>
-        </label>
-      </div>
-      <figure class="wipe" id="architecture">
-        <div class="wipe-stage" style="--position:50%">
-          <img class="wipe-after" src="assets/ablation/facade-ranked.webp" alt="The same surfaces rendered with Gaussian footprints." width="500" height="372" loading="lazy">
-          <img class="wipe-before" src="assets/ablation/facade-mesh.webp" alt="Detailed mesh of the entrance and window bars." width="500" height="372" loading="lazy">
-          <span class="handle" aria-hidden="true"></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare the reference with SplatProgram on the editable house" aria-valuetext="50 percent of the left view">
-        </div>
-        <figcaption><span>Textured mesh</span><span class="hint">Drag the divider</span><span>SplatProgram</span></figcaption>
-      </figure>
-
-      <p class="prose">Direct texture lookup resolves thinner bars. With Gaussians, shifting the extra samples toward local color changes preserves more contrast at the same count. The <a href="#results">nine-view measurements</a> also show where a narrow fixed footprint works better.</p>
-    </section>
-    <section id="method" class="wrap">
-      <h2>From a surface to Gaussians</h2>
-      <div class="prose">
-        <p>To study a fine edge in isolation, we put a printed nameplate on a wooden display. Look at the first letter on the plate. A mesh can store the N in a texture. With Gaussians, its outline depends on how neighboring footprints overlap. A broad footprint blurs the stroke. A narrow one can leave a gap through which the background is visible.</p>
-        <p>We give a <strong>surface decoder</strong> a front-facing view of the material, the depth, a mask and the camera intrinsics. The program fixes the base centers. The decoder predicts two scales, an in-plane rotation, opacity and three color corrections for each occupied cell.</p>
-      </div>
-      <figure class="diagram"><a href="assets/method.png"><img src="assets/method.png" width="1950" height="669" alt="A local chart passes through a frozen SHARP encoder and a learned surface decoder. The measured elliptical footprints on the N are transformed into the tilted plate." loading="lazy"></a>
-        <figcaption>The ellipses show one standard deviation of the actual Gaussians on the letter N. <a href="assets/letter.png">Inspect the footprints ↗</a></figcaption></figure>
-      <div class="grid three chart">
-        <figure><img src="assets/chart.png" width="448" height="162" alt="Input nameplate texture." loading="lazy"><figcaption>Source texture</figcaption></figure>
-        <figure><img src="assets/coarse.png" width="448" height="162" alt="One Gaussian per cell softens the small letters." loading="lazy"><figcaption>One site per cell</figcaption></figure>
-        <figure><img src="assets/fine.png" width="448" height="162" alt="Adaptive splitting makes the second line more distinct." loading="lazy"><figcaption>Adaptive splitting</figcaption></figure>
-      </div>
-      <p class="prose">We retain the four color samples in each 2 × 2 cell. Where the material changes rapidly, we can replace a single footprint with two smaller ones. The nameplate starts with 18,144 cells. We split 9,072 of them and place the resulting 27,216 Gaussians on the tilted surface.</p>
-    </section>
-    <section id="harness" class="wrap">
-      <h2>The 3DGS harness</h2>
-      <div class="prose"><p>We give the agent the operations it needs to build a scene in parts. It can name a surface, check its size, repeat an element, inspect a rendering and revise one part. The source of the geometry depends on what we know about each object.</p></div>
-      <div class="grid three assembly">
-        <figure><img src="assets/base.webp" loading="lazy" alt="The empty circular aperture and the bowl on a plinth." width="1800" height="1200"><figcaption><strong>Program the structure</strong>Specify dimensions, cut the opening, mirror the lattice and revolve a profile to make the bowl.</figcaption></figure>
-        <figure><img src="assets/object.webp" loading="lazy" alt="A three-dimensional flower sits in the bowl." width="1800" height="1200"><figcaption><strong>Generate the object</strong>Use <a href="https://github.com/VAST-AI-Research/TripoSplat">TripoSplat</a> for the lily. The agent can also use <a href="https://github.com/speridlabs/idol-sdk">Idol</a> for photographed objects.</figcaption></figure>
-        <figure><img src="assets/wide.webp" loading="lazy" alt="The garden appears through the opening." width="1800" height="1200"><figcaption><strong>Reconstruct the setting</strong>For this single garden view <a href="/Sharp3D/">Sharp3D</a> uses <a href="https://apple.github.io/ml-sharp/">SHARP</a>. For multiple views, <a href="https://github.com/ByteDance-Seed/Depth-Anything-3">Depth Anything 3</a> supplies cameras and depth.</figcaption></figure>
-      </div>
-      <h3>A generated flower in a procedural display</h3>
-      <figure><video controls playsinline preload="none" poster="assets/poster.webp" width="1600" height="900" aria-label="Silent 17.8 second rendering of the display, nameplate, garden and petals">
-        <source src="assets/study.mp4" type="video/mp4"></video>
-        <figcaption>Four camera moves through a scene of 6,577,165 Gaussians. We generated the assets through the harness and rendered the assembled scene offline with gsplat. <a href="assets/study.mp4">Open film ↗</a></figcaption></figure>
-      <details id="garden"><summary>Inspect the opening and compare 29 views with a textured mesh</summary>
-      <p class="prose">Change the radius of the circular opening. We keep the camera on the reconstructed garden and move the wooden surround with the cut.</p>
-      <figure class="wipe" id="radii">
-        <div class="wipe-stage" style="--position:50%">
-          <img class="wipe-after" src="assets/wide-window.webp" alt="The enlarged opening reveals more of the garden." width="1400" height="1050" loading="lazy">
-          <img class="wipe-before" src="assets/small-window.webp" alt="Smaller circular aperture with the garden partially occluded." width="1400" height="1050" loading="lazy">
-          <span class="handle" aria-hidden="true"></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare the two radii at the same camera" aria-valuetext="50 percent of the left view">
-        </div>
-        <figcaption><span>438 mm radius</span><span class="hint">Drag the divider</span><span>595 mm radius</span></figcaption>
-      </figure>
-      <p class="prose">The opening and the surrounding ring change together. We decoded the two screens independently and compared the exported records face by face. All 1,372,119 Gaussians on the other 434 faces agree byte for byte. <a href="data/faces.csv" download>Face measurements ↓</a></p>
-      <h3>What changes with the viewpoint?</h3>
-      <p class="prose">We triangulate the same display and use the same materials. In the mesh example the two reference images sit on fixed polygons. In the Gaussian scene, the flower has volume and the garden has depth. Look at the petals at the back of the bowl as the camera rises.</p>
-      <div class="comparison">
-        <div class="grid two" id="views">
-          <figure><img src="assets/turn/cards52.webp" width="1200" height="800" loading="lazy" alt="A fixed card in a textured mesh display, seen from 52 degrees."><figcaption>Textured mesh + two image cards</figcaption></figure>
-          <figure><img src="assets/turn/gs52.webp" width="1200" height="800" loading="lazy" alt="Gaussian surfaces and a generated lily, seen from 52 degrees."><figcaption>SplatProgram</figcaption></figure>
-        </div>
-        <div class="tilt-controls" hidden>
-          <label for="angle">Camera elevation <output for="angle" id="degrees">52°</output></label>
-          <input id="angle" type="range" min="12" max="68" step="2" value="52" aria-describedby="tilt-help">
-          <div class="presets" role="group" aria-label="Camera presets">
-            <button data-angle="12" aria-pressed="false">12°</button>
-            <button data-angle="36" aria-pressed="false">36°</button>
-            <button data-angle="52" aria-pressed="true">52°</button>
-            <button data-angle="68" aria-pressed="false">68°</button>
-          </div>
-        </div>
-        <p id="tilt-help" role="status">Matched views at 52° elevation.</p>
-      </div>
-      <p class="prose">We use 4,004 triangles for the display and two textured rectangles for the images. The fixed flower retains the strokes in the source illustration. From above, it narrows to a strip. The generated petals overlap differently as the camera moves. A fully modeled mesh flower could also reveal these details.</p>
-      <h3>Which details come from the surface decoder?</h3>
-      <p class="prose">Remove the flower and the garden, and keep the same faces, materials and cameras. Direct texture lookup retains a sharper border on this flat sign. The decoder gives the agent a surface it can combine with all the other Gaussian assets.</p>
-      <div class="modes" role="group" aria-label="Inspect the display" hidden>
-        <button data-scene="label" aria-pressed="true">Nameplate</button>
-        <button data-scene="shell" aria-pressed="false">Structure only</button>
-        <button data-scene="all" aria-pressed="false">Complete scene</button>
-      </div>
-      <figure class="wipe" id="shell">
-        <div class="wipe-stage" style="--position:48%">
-          <img class="wipe-after" src="assets/label.webp" alt="Decoded splats on the nameplate." width="1320" height="880" loading="lazy">
-          <img class="wipe-before" src="assets/meshlabel.webp" alt="Direct texture on the two-triangle nameplate." width="1320" height="880" loading="lazy">
-          <span class="handle" aria-hidden="true"></span>
-          <input type="range" min="0" max="100" value="48" aria-label="Reveal the mesh rendering over the Gaussian rendering" aria-valuetext="48 percent of the left view">
-        </div>
-        <figcaption><span>Textured mesh</span><span class="hint">Drag the divider</span><span>SplatProgram</span></figcaption>
-      </figure>
-      </details>
-    </section>
-    <section id="results" class="wrap">
-      <h2>How much detail survives decoding?</h2>
-      <div class="prose">
-        <p>We use the textured mesh as a reference for the editable house. We render all nine fitted cameras without trees or sky. For each view we measure image error and the fraction of contrast retained on the strongest tenth of reference edges.</p>
-      </div>
-      <div class="measurements">
-        <table id="house-metrics">
-          <caption>House 17 · nine views, equal weight per camera</caption>
-          <thead><tr><th scope="col">Surface model</th><th scope="col">Gaussians</th><th scope="col">PSNR<br><small>dB</small></th><th scope="col">Edge contrast<br><small>retained</small></th><th scope="col">Silhouette<br><small>IoU</small></th></tr></thead>
-          <tbody>
-            <tr><th scope="row">One site per cell</th><td>4,803,758</td><td>22.180</td><td>51.81%</td><td>99.35%</td></tr>
-            <tr><th scope="row">Fixed footprints</th><td>7,205,637</td><td>23.385</td><td>55.97%</td><td>99.54%</td></tr>
-            <tr><th scope="row">Narrow fixed</th><td>7,205,637</td><td>24.543</td><td>63.64%</td><td>99.64%</td></tr>
-            <tr><th scope="row">Uniform splits</th><td>7,205,637</td><td>22.506</td><td>55.50%</td><td>99.35%</td></tr>
-            <tr class="focus"><th scope="row">SplatProgram</th><td>7,205,637</td><td>22.480</td><td>56.95%</td><td>99.36%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="prose">At equal count, ranking the cells by local color variation preserves more edge contrast than uniform splitting in all nine views. PSNR drops by 0.025 dB on average. Narrow fixed footprints match this mesh most closely. The <a href="data/house-scores.csv" download>per-camera scores ↓</a> also include a check against the exported PLY.</p>
-      <h3>Isolating the effect of the decoder</h3>
-      <div class="prose">
-        <p>At a fixed count of 98,304 Gaussians per plane, ranking cells by the color differences inside them increases the fraction of strong-edge contrast retained from <strong>36.65% to 40.43%</strong> over uniform splitting. We see this increase on all 16 test materials. The mean PSNR gain is only 0.055 dB.</p>
-        <p>There is a trade-off. Narrow fixed footprints can produce sharper edges on a plane. They let through 3.12% of the background on average, compared with 0.27% for our decoder. The <a href="SplatProgram.pdf?v=6815ce25#page=9">report</a> gives the controls, viewing angles and measurement protocol.</p>
-        <p>We also evaluate 68 pairs of RGB-D crops. Adding extra samples increases PSNR in 63 of the 68 target views, by 0.295 dB on average across all views. Here the mean count rises from 65,536 to 97,688. The planar study above holds the count fixed.</p>
-        <p><a href="data/scores.csv" download>Planar measurements · 384 rows ↓</a> &nbsp; <a href="data/rgbd.csv" download>RGB-D measurements · 136 rows ↓</a></p>
-      </div>
-      <figure class="diagram" id="detail-gains">
-        <a href="assets/detail-gains.png"><img src="assets/detail-gains.png" alt="Ranked splits increase strong-edge contrast on all 16 materials and nine house views. PSNR improves for nine materials and three views." width="1760" height="866" loading="lazy"></a>
-        <figcaption>Ranked minus uniform splitting at equal count. Edge changes are in percentage points. Each material averages three directions. <a href="assets/detail-gains.png">Enlarge ↗</a></figcaption>
-      </figure>
-      <div class="prose" id="data">
-        <h3>Measurements</h3>
-        <p><a href="data/measurements.zip" download>Download all measurements and the analysis script · 219 KB ↓</a></p>
-        <p>The archive contains seven CSV files and a Python script that recomputes the reported means and paired changes. See the <a href="data/README.txt">data guide</a> for camera fits, metric definitions and crop coordinates, and the <a href="data/materials.csv" download>material list ↓</a> for the 16 textures and their authors.</p>
-      </div>
-      <details id="limitations"><summary>What happens outside a reconstructed view?</summary>
-      <div class="grid two">
-        <figure><img src="assets/macro.webp" width="1536" height="1024" alt="An oblique view of the petals against the colored screen." loading="lazy"><figcaption>Detail from a nearby view</figcaption></figure>
-        <figure><img src="assets/limit.webp" width="1200" height="800" alt="The background has a gap beyond the coverage of the photograph." loading="lazy"><figcaption>Beyond the garden camera’s field of view</figcaption></figure>
-      </div>
-      <p class="prose">The decoded materials contain baked lighting. Moving the bowl would require updating its shadow. A large camera motion can also reveal parts of the garden that the input never observed.</p>
-      </details>
-    </section>
-    <section id="citation" class="wrap">
-      <h2>Citation</h2>
-      <pre><code id="bibtex">@techreport{zhao2026splatprogram,
-  title = {SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation},
-  author = {Zhao, Fuqiang},
-  institution = {Crysta AI},
-  year = {2026},
-  url = {https://zhaofuq.github.io/SplatProgram/}
-}</code></pre>
-      <div class="copy-row"><button id="copy" type="button" hidden>Copy BibTeX</button></div>
-      <p class="credit">House 17 uses project photographs for its materials and camera references. Shading and window reflections are fixed. The water lily comes from the <a href="https://github.com/VAST-AI-Research/TripoSplat">TripoSplat examples</a>. We use <a href="https://polyhaven.com/a/chinese_garden">Chinese Garden</a> by Andreas Mischok and <a href="https://polyhaven.com/license">CC0</a> materials from Poly Haven, including <a href="https://polyhaven.com/a/wood_table_001">Wood Table 001</a> by Dimitrios Savva and Rico Cilliers, <a href="https://polyhaven.com/a/marble_01">Marble 01</a> by Rob Tuytel and <a href="https://polyhaven.com/a/plastered_wall_02">Plastered Wall 02</a> by Charlotte Baglioni.</p>
-    </section>
-  </main>
-  <footer class="wrap"><a href="/">Fuqiang Zhao</a><a href="#top">Back to top ↑</a></footer>
+      <figcaption>The white backing washed out the glass at an angle. Moving two faces forward changed the positions of 2,838 Gaussians and restored the darker panes. All methods in the table use the revised spacing.</figcaption>
+    </figure>
+    <div class="actions downloads"><a href="v2/house-measurements.zip" download>Measurements and script ↓</a><a href="v2/house-scores.csv" download>Per-view scores ↓</a></div>
+  </section>
+</main>
+<footer class="wrap"><a href="/">Fuqiang Zhao</a><span>Technical report · December 2026</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
