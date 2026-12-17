@@ -136,3 +136,52 @@ if (navigator.clipboard && copy) {
     setTimeout(() => { copy.textContent = 'Copy BibTeX'; }, 2000);
   });
 }
+
+function inspectArchitecture(){
+  const panel=document.getElementById('architecture');
+  if(!panel)return;
+  const controls=document.getElementById('architecture-controls');
+  const select=document.getElementById('architecture-source');
+  const buttons=[...controls.querySelectorAll('[data-part]')];
+  const stage=panel.querySelector('.wipe-stage');
+  const images=['before','after'].map(side=>stage.querySelector('.wipe-'+side));
+  const status=panel.querySelector('.hint');
+  const parts={exterior:[940,528,'House 17 in view 14'],facade:[500,372,'Brickwork and panes in view 14'],roof:[524,300,'Dormers in view 5']};
+  let active='facade',left='mesh',want='facade',request=0;
+  async function loadPart(part,method){
+    let id=++request;
+    want=part;
+    stage.setAttribute('aria-busy','true');
+    status.textContent='Loading…';
+    try{
+      const pair=await Promise.all([method,'ranked'].map(m=>decoded('assets/ablation/'+part+'-'+m+'.webp','high')));
+      if(id!==request)return;
+      const [w,h,desc]=parts[part];
+      if(pair.some(im=>im.naturalWidth!==w||im.naturalHeight!==h))throw Error('Mismatched view');
+      const title=select.options[select.selectedIndex].textContent;
+      images.forEach((im,i)=>{
+        im.src=pair[i].src;
+        im.setAttribute('width',w);
+        im.setAttribute('height',h);
+        im.alt=desc+' · '+(i?'SplatProgram':title);
+      });
+      panel.querySelector('figcaption span').textContent=title;
+      buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.part===part));
+      status.textContent='Drag the divider';
+      left=method;
+      active=part;
+    }catch{
+      if(id===request){
+        status.textContent='Could not load pair. Try again.';
+        select.value=left;
+        want=active;
+      }
+    }finally{
+      if(id===request)stage.removeAttribute('aria-busy');
+    }
+  }
+  controls.hidden=false;
+  buttons.forEach(b=>b.addEventListener('click',()=>loadPart(b.dataset.part,select.value)));
+  select.addEventListener('change',()=>loadPart(want,select.value));
+}
+inspectArchitecture();

@@ -16,8 +16,8 @@
   <meta property="og:url" content="https://zhaofuq.github.io/SplatProgram/">
   <link rel="canonical" href="https://zhaofuq.github.io/SplatProgram/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="explore.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="explore.js?v=4" defer></script>
 </head>
 <body id="top">
   <header><div class="wrap">
@@ -35,7 +35,7 @@
       <div class="actions"><a class="primary" href="SplatProgram.pdf?v=9855ce2a" target="_blank" rel="noopener">Report <small>PDF ↗</small></a><a href="#demo">House demo</a><a href="#compare">Compare views</a></div>
     </div>
     <figure class="wrap cover">
-      <a href="assets/house.webp"><img src="assets/house.webp" alt="A two-story brick house with dormers, an arched window and a blue front door seen across a lawn." width="2160" height="1215" fetchpriority="high"></a>
+      <a href="assets/house.webp"><img src="assets/house-medium.webp" srcset="assets/house-mobile.webp 832w, assets/house-medium.webp 1280w, assets/house.webp 2160w" sizes="(max-width: 1000px) 92vw, 925px" alt="A two-story brick house with dormers, an arched window and a blue front door seen across a lawn." width="2160" height="1215" fetchpriority="high"></a>
       <figcaption><strong>House 17.</strong> A program places the walls, roof and steps. A surface decoder turns their materials into 3D Gaussians. We render the house and garden from a camera fitted to a reference photograph.</figcaption>
     </figure>
     <section id="overview" class="wrap">
@@ -47,7 +47,7 @@
     </section>
     <section id="demo" class="wrap">
       <h2>House 17 in motion</h2>
-      <figure class="house-film"><video controls playsinline preload="none" poster="assets/house.webp" width="1920" height="1080" aria-label="Four silent camera moves around the front of House 17">
+      <figure class="house-film"><video controls playsinline preload="none" poster="assets/house-medium.webp" width="1920" height="1080" aria-label="Four silent camera moves around the front of House 17">
         <source src="assets/walk.mp4" type="video/mp4"></video>
         <figcaption>We start from reference view 14, move past the dormers and the entrance, and end at view 5. Every frame is a fresh rendering of the same 8,941,999 Gaussians. <a href="assets/walk.mp4">Open film · 18 s ↗</a></figcaption></figure>
       <h3>Brick by brick</h3>
@@ -83,6 +83,35 @@
         <figcaption><span>2 × 3 panes</span><span class="hint">Drag the divider</span><span>3 × 4 panes</span></figcaption>
       </figure>
       <p class="prose">Only one of 25 pages needs decoding again. Across the other 2,247 faces, all <strong>6,996,432 Gaussians</strong> in the two exports agree byte for byte. We then reduced the inset of four side windows from 90.75 to 17 mm. Only 48 panes moved. We could reuse every page and obtained the same file as a full rebuild. <a href="data/edits.csv" download>Per-face counts and hashes ↓</a></p>
+      <h3 id="mesh">Same house, same textures</h3>
+      <p class="prose">How closely can the Gaussians reproduce the surfaces of the editable house? We triangulate its 2,775 faces and render all 76 materials with perspective-correct texture coordinates. Move the divider across the narrow bars and the mortar joints. Both renderers use the same camera and the same neutral background.</p>
+      <div id="architecture-controls" class="arch-tools" hidden>
+        <div role="group" aria-label="House detail">
+          <button data-part="exterior" aria-pressed="false">House</button>
+          <button data-part="facade" aria-pressed="true">Windows</button>
+          <button data-part="roof" aria-pressed="false">Roof</button>
+        </div>
+        <label for="architecture-source">Compare with
+          <select id="architecture-source">
+            <option value="mesh" selected>Textured mesh</option>
+            <option value="one">One site per cell</option>
+            <option value="uniform">Uniform splits</option>
+            <option value="fixed">Fixed footprints</option>
+            <option value="narrow">Narrow fixed</option>
+          </select>
+        </label>
+      </div>
+      <figure class="wipe" id="architecture">
+        <div class="wipe-stage" style="--position:50%">
+          <img class="wipe-after" src="assets/ablation/facade-ranked.webp" alt="The same surfaces rendered with Gaussian footprints." width="500" height="372" loading="lazy">
+          <img class="wipe-before" src="assets/ablation/facade-mesh.webp" alt="Detailed mesh of the entrance and window bars." width="500" height="372" loading="lazy">
+          <span class="handle" aria-hidden="true"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the reference with SplatProgram on the editable house" aria-valuetext="50 percent of the left view">
+        </div>
+        <figcaption><span>Textured mesh</span><span class="hint">Drag the divider</span><span>SplatProgram</span></figcaption>
+      </figure>
+
+      <p class="prose">Direct texture lookup resolves thinner bars. With Gaussians, shifting the extra samples toward local color changes preserves more contrast at the same count. The <a href="#results">nine-view measurements</a> also show where a narrow fixed footprint works better.</p>
     </section>
     <section id="method" class="wrap">
       <h2>From a surface to Gaussians</h2>
@@ -162,7 +191,25 @@
       </details>
     </section>
     <section id="results" class="wrap">
-      <h2>Detail and coverage</h2>
+      <h2>How much detail survives decoding?</h2>
+      <div class="prose">
+        <p>We use the textured mesh as a reference for the editable house. We render all nine fitted cameras without trees or sky. For each view we measure image error and the fraction of contrast retained on the strongest tenth of reference edges.</p>
+      </div>
+      <div class="measurements">
+        <table id="house-metrics">
+          <caption>House 17 · nine views, equal weight per camera</caption>
+          <thead><tr><th scope="col">Surface model</th><th scope="col">Gaussians</th><th scope="col">PSNR<br><small>dB</small></th><th scope="col">Edge contrast<br><small>retained</small></th><th scope="col">Silhouette<br><small>IoU</small></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One site per cell</th><td>4,803,758</td><td>22.180</td><td>51.81%</td><td>99.35%</td></tr>
+            <tr><th scope="row">Fixed footprints</th><td>7,205,637</td><td>23.385</td><td>55.97%</td><td>99.54%</td></tr>
+            <tr><th scope="row">Narrow fixed</th><td>7,205,637</td><td>24.543</td><td>63.64%</td><td>99.64%</td></tr>
+            <tr><th scope="row">Uniform splits</th><td>7,205,637</td><td>22.506</td><td>55.50%</td><td>99.35%</td></tr>
+            <tr class="focus"><th scope="row">SplatProgram</th><td>7,205,637</td><td>22.480</td><td>56.95%</td><td>99.36%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">At equal count, ranking the cells by local color variation preserves more edge contrast than uniform splitting in all nine views. PSNR drops by 0.025 dB on average. Narrow fixed footprints match this mesh most closely. The <a href="data/house-scores.csv" download>per-camera scores ↓</a> also include a check against the exported PLY.</p>
+      <h3>Isolating the effect of the decoder</h3>
       <div class="prose">
         <p>At a fixed count of 98,304 Gaussians per plane, ranking cells by the color differences inside them increases the fraction of strong-edge contrast retained from <strong>36.65% to 40.43%</strong> over uniform splitting. We see this increase on all 16 test materials. The mean PSNR gain is only 0.055 dB.</p>
         <p>There is a trade-off. Narrow fixed footprints can produce sharper edges on a plane. They let through 3.12% of the background on average, compared with 0.27% for our decoder. The <a href="SplatProgram.pdf?v=9855ce2a#page=8">report</a> gives the controls, viewing angles and measurement protocol.</p>
