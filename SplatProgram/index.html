@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation</title>
+  <meta name="description" content="A surface decoder turns a modeling program into 3D Gaussians. Explore an editable display, a generated water lily and a garden reconstructed from a photograph.">
+  <meta name="author" content="Fuqiang Zhao">
+  <meta name="citation_title" content="SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation">
+  <meta name="citation_author" content="Zhao, Fuqiang">
+  <meta name="citation_publication_date" content="2026/12/17">
+  <meta name="citation_pdf_url" content="https://zhaofuq.github.io/SplatProgram/SplatProgram.pdf">
+  <meta property="og:title" content="SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation">
+  <meta property="og:image" content="https://zhaofuq.github.io/SplatProgram/assets/wide.webp">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://zhaofuq.github.io/SplatProgram/">
+  <link rel="canonical" href="https://zhaofuq.github.io/SplatProgram/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header><div class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">SplatProgram</a>
+    <nav aria-label="On this page">
+      <a href="#overview">Overview</a><a href="#method">Method</a><a href="#harness">Harness</a>
+      <a href="#demo">Demo</a><a href="#compare">Compare</a><a href="#results">Results</a><a href="#citation">Citation</a>
+    </nav>
+  </div></header>
+  <main>
+    <div class="intro wrap">
+      <p class="eyebrow">Technical report &nbsp; / &nbsp; December 2026</p>
+      <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
+      <p class="byline"><a href="/">Fuqiang Zhao</a><span>Crysta AI</span></p>
+      <div class="actions"><a class="primary" href="SplatProgram.pdf?v=886d8843" target="_blank" rel="noopener">Report <small>PDF ↗</small></a><a href="#demo">Watch demo</a><a href="#compare">Compare views</a></div>
+    </div>
+    <figure class="wrap cover">
+      <a href="assets/wide.webp"><img src="assets/wide.webp" alt="A pastel water lily rests in a shallow bowl before a carved wooden screen. A round window frames a garden pavilion." width="1800" height="1200" fetchpriority="high"></a>
+      <figcaption><strong>One scene, three sources of Gaussians.</strong> A program builds the woodwork, bowl and nameplate. TripoSplat generates the flower. Sharp3D reconstructs the garden.</figcaption>
+    </figure>
+    <section id="overview" class="wrap">
+      <h2>Widen the window</h2>
+      <div class="prose">
+        <p>An agent can make a window larger by changing one number in a modeling program. How should it make the same edit in a collection of millions of 3D Gaussians? Two splats that overlap on the screen may belong to the wooden rim and a tree several meters behind it.</p>
+        <p>We present <strong>SplatProgram</strong>. We keep the program that defines each surface and learn to decode its appearance into Gaussians. The agent can change the opening, preserve the surrounding lattice and render the result from a new viewpoint.</p>
+      </div>
+      <div class="grid two" id="radii">
+        <figure><a href="assets/small.webp"><img src="assets/small.webp" width="1800" height="1200" loading="lazy" alt="Window with a 438 mm opening radius."></a><figcaption>438 mm radius</figcaption></figure>
+        <figure><a href="assets/wide.webp"><img src="assets/wide.webp" width="1800" height="1200" loading="lazy" alt="The enlarged opening reveals more trees without changing the flanking lattice."></a><figcaption>595 mm radius</figcaption></figure>
+      </div>
+      <p class="prose">The opening and the surrounding ring change together. We decoded the two screens independently and compared the exported records face by face. All 1,372,119 Gaussians on the other 434 faces agree byte for byte. <a href="data/faces.csv" download>Face measurements ↓</a></p>
+    </section>
+    <section id="method" class="wrap">
+      <h2>From a surface to Gaussians</h2>
+      <div class="prose">
+        <p>Look at the first letter on the plate. A mesh can store the N in a texture. With Gaussians, its outline depends on how neighboring footprints overlap. A broad footprint blurs the stroke. A narrow one can leave a gap through which the background is visible.</p>
+        <p>We give a <strong>surface decoder</strong> a front-facing view of the material, the depth, a mask and the camera intrinsics. The program fixes the base centers. The decoder predicts two scales, an in-plane rotation, opacity and three color corrections for each occupied cell.</p>
+      </div>
+      <figure class="diagram"><a href="assets/method.png"><img src="assets/method.png" width="1950" height="669" alt="A local chart passes through a frozen SHARP encoder and a learned surface decoder. The measured elliptical footprints on the N are transformed into the tilted plate." loading="lazy"></a>
+        <figcaption>The ellipses show one standard deviation of the actual Gaussians on the letter N. <a href="assets/letter.png">Inspect the footprints ↗</a></figcaption></figure>
+      <div class="grid three chart">
+        <figure><img src="assets/chart.png" width="448" height="162" alt="Input nameplate texture." loading="lazy"><figcaption>Source texture</figcaption></figure>
+        <figure><img src="assets/coarse.png" width="448" height="162" alt="One Gaussian per cell softens the small letters." loading="lazy"><figcaption>One site per cell</figcaption></figure>
+        <figure><img src="assets/fine.png" width="448" height="162" alt="Adaptive splitting makes the second line more distinct." loading="lazy"><figcaption>Adaptive splitting</figcaption></figure>
+      </div>
+      <p class="prose">We retain the four color samples in each 2 × 2 cell. Where the material changes rapidly, we can replace a single footprint with two smaller ones. The nameplate starts with 18,144 cells. We split 9,072 of them and place the resulting 27,216 Gaussians on the tilted surface.</p>
+    </section>
+    <section id="harness" class="wrap">
+      <h2>The 3DGS harness</h2>
+      <div class="prose"><p>We give the agent the operations it needs to build a scene in parts. It can name a surface, check its size, repeat an element, inspect a rendering and revise one part. The source of the geometry depends on what we know about each object.</p></div>
+      <div class="grid three assembly">
+        <figure><img src="assets/base.webp" loading="lazy" alt="The empty circular aperture and the bowl on a plinth." width="1800" height="1200"><figcaption><strong>Program the structure</strong>Specify dimensions, cut the opening, mirror the lattice and revolve a profile to make the bowl.</figcaption></figure>
+        <figure><img src="assets/object.webp" loading="lazy" alt="A three-dimensional flower sits in the bowl." width="1800" height="1200"><figcaption><strong>Generate the object</strong>Use <a href="https://github.com/VAST-AI-Research/TripoSplat">TripoSplat</a> for the lily. The agent can also use <a href="https://github.com/speridlabs/idol-sdk">Idol</a> for photographed objects.</figcaption></figure>
+        <figure><img src="assets/wide.webp" loading="lazy" alt="The garden appears through the opening." width="1800" height="1200"><figcaption><strong>Reconstruct the setting</strong>For this single garden view <a href="/Sharp3D/">Sharp3D</a> uses <a href="https://apple.github.io/ml-sharp/">SHARP</a>. For multiple views, <a href="https://github.com/ByteDance-Seed/Depth-Anything-3">Depth Anything 3</a> supplies cameras and depth.</figcaption></figure>
+      </div>
+    </section>
+    <section id="demo" class="wrap">
+      <h2>A walk around the display</h2>
+      <figure><video controls playsinline preload="none" poster="assets/poster.webp" width="1600" height="900" aria-label="Silent 17.8 second rendering of the display, nameplate, garden and petals">
+        <source src="assets/study.mp4" type="video/mp4"></video>
+        <figcaption>Four camera moves through a scene of 6,577,165 Gaussians. We generated the assets through the harness and rendered the assembled scene offline with gsplat. <a href="assets/study.mp4">Open film ↗</a></figcaption></figure>
+    </section>
+    <section id="compare" class="wrap">
+      <h2>What changes with the viewpoint?</h2>
+      <p class="prose">We triangulate the same display and use the same materials. In the mesh example the two reference images sit on fixed polygons. In the Gaussian scene, the flower has volume and the garden has depth. Look at the petals at the back of the bowl as the camera rises.</p>
+      <div class="grid two" id="views">
+        <figure><img src="assets/turn/cards52.webp" width="1200" height="800" loading="lazy" alt="The lily image narrows from above."><figcaption>Textured mesh + two image cards</figcaption></figure>
+        <figure><img src="assets/turn/gs52.webp" width="1200" height="800" loading="lazy" alt="The interior of the generated flower becomes visible."><figcaption>SplatProgram</figcaption></figure>
+      </div>
+      <p class="prose">Both cameras are at 52° elevation. This comparison shows what the two workflows recover from the available images. A fully modeled mesh flower could also reveal individual petals. Direct texture lookup preserves a sharper border on the flat nameplate.</p>
+    </section>
+    <section id="results" class="wrap">
+      <h2>Detail and coverage</h2>
+      <div class="prose">
+        <p>At a fixed count of 98,304 Gaussians per plane, ranking cells by the color differences inside them increases the fraction of strong-edge contrast retained from <strong>36.65% to 40.43%</strong> over uniform splitting. We see this increase on all 16 test materials. The mean PSNR gain is only 0.055 dB.</p>
+        <p>There is a trade-off. Narrow fixed footprints can produce sharper edges on a plane. They let through 3.12% of the background on average, compared with 0.27% for our decoder. The <a href="SplatProgram.pdf?v=886d8843#page=7">report</a> gives the controls, viewing angles and measurement protocol.</p>
+      </div>
+      <div class="grid two">
+        <figure><img src="assets/macro.webp" width="1536" height="1024" alt="An oblique view of the petals against the colored screen." loading="lazy"><figcaption>Detail from a nearby view</figcaption></figure>
+        <figure><img src="assets/limit.webp" width="1200" height="800" alt="The background has a gap beyond the coverage of the photograph." loading="lazy"><figcaption>Beyond the garden camera’s field of view</figcaption></figure>
+      </div>
+      <p class="prose">The decoded materials contain baked lighting. Moving the bowl would require updating its shadow. A large camera motion can also reveal parts of the garden that the input never observed.</p>
+    </section>
+    <section id="citation" class="wrap">
+      <h2>Citation</h2>
+      <pre><code>@techreport{zhao2026splatprogram,
+  title = {SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation},
+  author = {Zhao, Fuqiang},
+  institution = {Crysta AI},
+  year = {2026},
+  url = {https://zhaofuq.github.io/SplatProgram/}
+}</code></pre>
+      <p class="credit">The water lily comes from the <a href="https://github.com/VAST-AI-Research/TripoSplat">TripoSplat examples</a>. We use <a href="https://polyhaven.com/a/chinese_garden">Chinese Garden</a> by Andreas Mischok and <a href="https://polyhaven.com/license">CC0</a> materials from Poly Haven, including <a href="https://polyhaven.com/a/wood_table_001">Wood Table 001</a> by Dimitrios Savva and Rico Cilliers, <a href="https://polyhaven.com/a/marble_01">Marble 01</a> by Rob Tuytel and <a href="https://polyhaven.com/a/plastered_wall_02">Plastered Wall 02</a> by Charlotte Baglioni.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="/">Fuqiang Zhao</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
