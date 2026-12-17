@@ -32,7 +32,7 @@
       <p class="eyebrow">Technical report &nbsp; / &nbsp; December 2026</p>
       <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
       <p class="byline"><a href="/">Fuqiang Zhao</a><span>Crysta AI</span></p>
-      <div class="actions"><a class="primary" href="SplatProgram.pdf?v=886d8843" target="_blank" rel="noopener">Report <small>PDF ↗</small></a><a href="#demo">House demo</a><a href="#compare">Compare views</a></div>
+      <div class="actions"><a class="primary" href="SplatProgram.pdf?v=9855ce2a" target="_blank" rel="noopener">Report <small>PDF ↗</small></a><a href="#demo">House demo</a><a href="#compare">Compare views</a></div>
     </div>
     <figure class="wrap cover">
       <a href="assets/house.webp"><img src="assets/house.webp" alt="A two-story brick house with dormers, an arched window and a blue front door seen across a lawn." width="2160" height="1215" fetchpriority="high"></a>
@@ -165,7 +165,9 @@
       <h2>Detail and coverage</h2>
       <div class="prose">
         <p>At a fixed count of 98,304 Gaussians per plane, ranking cells by the color differences inside them increases the fraction of strong-edge contrast retained from <strong>36.65% to 40.43%</strong> over uniform splitting. We see this increase on all 16 test materials. The mean PSNR gain is only 0.055 dB.</p>
-        <p>There is a trade-off. Narrow fixed footprints can produce sharper edges on a plane. They let through 3.12% of the background on average, compared with 0.27% for our decoder. The <a href="SplatProgram.pdf?v=886d8843#page=7">report</a> gives the controls, viewing angles and measurement protocol.</p>
+        <p>There is a trade-off. Narrow fixed footprints can produce sharper edges on a plane. They let through 3.12% of the background on average, compared with 0.27% for our decoder. The <a href="SplatProgram.pdf?v=9855ce2a#page=8">report</a> gives the controls, viewing angles and measurement protocol.</p>
+        <p>We also evaluate 68 pairs of RGB-D crops. Adding extra samples increases PSNR in 63 of the 68 target views, by 0.295 dB on average across all views. Here the mean count rises from 65,536 to 97,688. The planar study above holds the count fixed.</p>
+        <p><a href="data/scores.csv" download>Planar measurements · 384 rows ↓</a> &nbsp; <a href="data/rgbd.csv" download>RGB-D measurements · 136 rows ↓</a></p>
       </div>
       <div class="grid two">
         <figure><img src="assets/macro.webp" width="1536" height="1024" alt="An oblique view of the petals against the colored screen." loading="lazy"><figcaption>Detail from a nearby view</figcaption></figure>
@@ -183,7 +185,7 @@
   url = {https://zhaofuq.github.io/SplatProgram/}
 }</code></pre>
       <div class="copy-row"><button id="copy" type="button" hidden>Copy BibTeX</button></div>
-      <p class="credit">The water lily comes from the <a href="https://github.com/VAST-AI-Research/TripoSplat">TripoSplat examples</a>. We use <a href="https://polyhaven.com/a/chinese_garden">Chinese Garden</a> by Andreas Mischok and <a href="https://polyhaven.com/license">CC0</a> materials from Poly Haven, including <a href="https://polyhaven.com/a/wood_table_001">Wood Table 001</a> by Dimitrios Savva and Rico Cilliers, <a href="https://polyhaven.com/a/marble_01">Marble 01</a> by Rob Tuytel and <a href="https://polyhaven.com/a/plastered_wall_02">Plastered Wall 02</a> by Charlotte Baglioni.</p>
+      <p class="credit">House 17 uses project photographs for its materials and camera references. Shading and window reflections are fixed. The water lily comes from the <a href="https://github.com/VAST-AI-Research/TripoSplat">TripoSplat examples</a>. We use <a href="https://polyhaven.com/a/chinese_garden">Chinese Garden</a> by Andreas Mischok and <a href="https://polyhaven.com/license">CC0</a> materials from Poly Haven, including <a href="https://polyhaven.com/a/wood_table_001">Wood Table 001</a> by Dimitrios Savva and Rico Cilliers, <a href="https://polyhaven.com/a/marble_01">Marble 01</a> by Rob Tuytel and <a href="https://polyhaven.com/a/plastered_wall_02">Plastered Wall 02</a> by Charlotte Baglioni.</p>
     </section>
   </main>
   <footer class="wrap"><a href="/">Fuqiang Zhao</a><a href="#top">Back to top ↑</a></footer>
