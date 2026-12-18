@@ -1,106 +1,128 @@
-'use strict';
-
-const $ = selector => document.querySelector(selector);
-const files = name => 'v2/' + name + '.webp';
-
-function updateImage(link, name, description) {
-  const img = link.querySelector('img');
-  link.href = img.src = files(name);
-  img.alt = description;
-}
-
-function buttons(group, change) {
-  const box = $('[data-set="' + group + '"]');
-  const all = box.querySelectorAll('button');
-  for (const button of all) {
-    button.addEventListener('click', () => {
-      for (const other of all) other.setAttribute('aria-pressed', String(button === other));
-      change(button.dataset.value);
+(() => {
+  'use strict';
+  const $ = sel => document.querySelector(sel);
+  const asset = name => 'v4/' + name;
+  const title = name => name[0].toUpperCase() + name.slice(1);
+  function choose(group, render) {
+    const tabs = $('[data-set="' + group + '"]');
+    const buttons = [...tabs.querySelectorAll('button')];
+    for (const button of buttons) button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      render(button.dataset.value);
     });
   }
-}
-
-const poses = {
-  before: 'Original facade without shutters.',
-  flat: 'Sixteen shutters against the brick wall.',
-  swing: 'Lower shutters rotated 60°.'
-};
-buttons('shutter', pose => {
-  updateImage($('.edits a:first-child'), 'front_' + pose, 'Front view. ' + poses[pose]);
-  updateImage($('.edits a:last-child'), 'both_' + pose, 'Oblique view. ' + poses[pose]);
-  $('#edit-label').textContent = poses[pose];
-});
-
-const cameras = {
-  6: ['Front facade.', 'Two clipped shrubs share a single TripoSplat prediction. We removed wall fragments and wrapped the remaining foliage around each crown.'],
-  9: ['Oblique view.', 'The pitched roof and dormers show how the decoded charts meet. The camera looks down across the front planting beds.'],
-  13: ['Garden elevation.', 'The programs define the rear siding, chimney and curved paving. Look for the dining set on the left side of the terrace.'],
-  10: ['On the terrace.', 'The dining set is one TripoSplat asset. A second job used a perspective-corrected crop to generate the clay fireplace on its programmed metal stand.']
-};
-let camera = '6';
-let preferred = 'move';
-const film = $('#film');
-const select = $('#layer');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let onScreen = false;
-let autoStart = !reducedMotion.matches;
-
-function playWhenVisible() {
-  if (onScreen && autoStart && !film.hidden) {
-    autoStart = false;
-    film.play().catch(() => { /* Native controls are available if autoplay is blocked. */ });
+  function show(img, src, alt) {
+    img.src = asset(src);
+    img.alt = alt;
+    const link = img.closest('a');
+    if (link) link.href = img.src;
   }
-}
-if ('IntersectionObserver' in window) {
-  new IntersectionObserver(entries => {
-    onScreen = entries[0].isIntersecting;
-    if (!onScreen) film.pause();
-    else playWhenVisible();
-  }, {threshold: .15}).observe($('.stage'));
-}
-function scene() {
-  const moving = camera === '6' || camera === '9';
-  const mode = !moving && preferred === 'move' ? 'scene' : preferred;
-  const option = select.querySelector('[value=move]');
-  option.hidden = option.disabled = !moving;
-  select.value = mode;
-  film.pause();
-  film.hidden = mode !== 'move';
-  const still = $('.stage a');
-  still.hidden = !film.hidden;
-  const [title, note] = cameras[camera];
-  $('#camera-label').textContent = title;
-  $('#camera-note').textContent = note;
-  if (!film.hidden) {
-    film.poster = files('poster' + camera);
-    film.src = 'v2/walk' + camera + '.mp4';
-    film.setAttribute('aria-label', 'Short camera motion. ' + title);
-    autoStart = !reducedMotion.matches;
-    playWhenVisible();
-  } else {
-    updateImage(still, mode + camera, title + ' ' + select.selectedOptions[0].text);
-    $('#still').height = moving ? 1080 : 1280;
-  }
-  $('#large').href = files((film.hidden ? mode : 'scene') + camera);
-}
-buttons('view', value => { camera = value; scene(); });
-select.addEventListener('change', () => { preferred = select.value; scene(); });
 
-const range = $('.split input');
-function divide() {
-  $('.split').style.setProperty('--x', range.value + '%');
-  range.setAttribute('aria-valuetext', range.value + '% mesh, ' + (100 - range.value) + '% Gaussians');
-}
-range.addEventListener('input', divide);
-divide();
-buttons('pair', view => {
-  const detail = view === 'front' ? 'entrance' : 'roof';
-  for (const [id, method] of [['mesh','mesh'], ['gs','ranked']]) {
-    const img = $('#' + id);
-    img.height = view === 'front' ? 1056 : 1050;
-    $('#' + id + '-link').href = img.src = files(view + '-' + method);
+  const door = {
+    raw: ['Decoded front wall.', 'The front of the right lantern reads clearly. At this angle its side becomes a broad strip of flat color.'],
+    daylight: ['Baked daylight.', 'Light and local occlusion change the shading of the brick and trim. The flat side of the lamp is still visible.'],
+    architecture: ['Refined fixtures.', 'An octagonal section swept along the height of the lantern supplies its side panes. The knocker, brick returns and mat also change.']
+  };
+  choose('edit', key => {
+    const [label, note] = door[key];
+    show($('#entrance'), 'entrance-' + key + '.webp', label + ' ' + note);
+    $('#edit-label').textContent = label;
+    $('#edit-note').textContent = note;
+  });
+
+  const views = {
+    garden: 'We frame the house from across the lawn using photograph 06 as a guide.',
+    street: 'Gaps in the topiary reveal patches of the brickwork.',
+    entrance: 'The oblique view reveals the window recesses and the sides of the lamps.',
+    oblique: 'The ridge and dormers separate the garden from the distant trees.',
+    front: 'Look across the lawn toward the front steps.',
+    garage: 'The drive turns toward the two garage doors.',
+    terrace: 'The low maple stands beside the dining set.',
+    back: 'The chimney and patio furniture sit in front of the rear siding.'
+  };
+  const layers = {
+    studio: 'Studio export of all 13 layers.',
+    architecture: 'Offline rendering of the finished architecture with 7,406,110 Gaussians.',
+    site: 'Offline rendering with the terrace objects, plants and grounds, totaling 13,491,354 Gaussians.',
+    full: 'Offline rendering of all 16,116,437 Gaussians, including the distant environment.'
+  };
+  let view = 'garden';
+  function scene() {
+    const layer = $('#layer').value;
+    const file = view + (layer === 'studio' ? '' : '-' + layer) + '.webp';
+    const img = $('#still');
+    img.width = view === 'entrance' ? 2400 : 2880;
+    img.height = view === 'entrance' ? 1600 : 1620;
+    show(img, file, title(view) + '. ' + layers[layer]);
+    $('#large').href = img.src;
+    $('#camera-label').textContent = title(view) + '.';
+    $('#camera-note').textContent = views[view];
+    $('#render-note').textContent = layers[layer];
   }
-  for (const tile of document.querySelectorAll('.crops div')) {
-    updateImage(tile.querySelector('a'), detail + '-' + tile.dataset.method, tile.querySelector('span').textContent + ' detail of the ' + detail);
+  choose('view', key => { view = key; scene(); });
+  $('#layer').addEventListener('change', scene);
+
+  choose('motion', key => {
+    const player = $('#film');
+    if (player.src.endsWith('/' + key + '.mp4')) return;
+    const playing = !player.paused;
+    player.pause();
+    player.poster = asset(key + '-poster.webp');
+    player.src = asset(key + '.mp4');
+    player.setAttribute('aria-label', title(key) + ' camera path');
+    $('#film-link').href = player.src;
+    player.load();
+    if (playing) player.play().catch(() => {});
+  });
+
+  for (const input of document.querySelectorAll('.split input')) {
+    const update = () => input.closest('.split').style.setProperty('--x', input.value + '%');
+    input.addEventListener('input', update);
+    update();
   }
-});
+  function comparison(id, before, after, subject, label) {
+    const box = $('#' + id + ' .split');
+    const left = box.querySelector('.left');
+    const dims = before.startsWith('entrance-') ? [3, 2]
+      : /^(arch|brass|muntins)-/.test(before) ? [4, 3] : [16, 9];
+    for (const image of box.querySelectorAll('img')) {
+      [image.width, image.height] = dims;
+      image.style.aspectRatio = dims.join(' / ');
+    }
+    if (label) left.textContent = label;
+    show(box.querySelector('.before'), before, left.textContent + ' · ' + subject);
+    show(box.querySelector('.after'), after, box.querySelector('.right').textContent + ' · ' + subject);
+    box.querySelector('input').setAttribute('aria-label', 'Reveal more of the left image for ' + subject);
+  }
+
+  const details = {
+    arch: ['street', 'Arched window'],
+    brass: ['entrance', 'Brass knocker'],
+    muntins: ['back', 'Rear windows']
+  };
+  let detail = 'arch';
+  function surfaces() {
+    const [camera, subject] = details[detail];
+    const selected = $('#baseline');
+    const frame = $('#scope').value === 'frame';
+    const source = frame ? camera : detail;
+    comparison('results', source + '-' + selected.value + '.png', source + '-ranked.png',
+      frame ? title(camera) : subject, selected.selectedOptions[0].textContent);
+    $('#results .split').classList.toggle('detail', !frame);
+    for (const crop of document.querySelectorAll('.crops [data-method]')) {
+      show(crop.querySelector('img'), detail + '-' + crop.dataset.method + '.png',
+        subject + ' · ' + crop.querySelector('span').textContent);
+    }
+  }
+  choose('detail', key => { detail = key; surfaces(); });
+  $('#scope').addEventListener('change', surfaces);
+  $('#baseline').addEventListener('change', surfaces);
+  choose('revision', key => {
+    const before = key + '-previous.webp', after = key + '.webp';
+    comparison('landscape', before, after, title(key));
+    $('#prior').href = asset(before);
+    $('#latest').href = asset(after);
+  });
+  scene();
+  surfaces();
+})();
