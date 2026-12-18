@@ -24,14 +24,14 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">SplatProgram</a>
     <nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#harness">Harness</a><a href="#demo">Demo</a><a href="#compare">Comparisons</a></nav>
-    <a class="report" href="SplatProgram.pdf?v=68001344">PDF ↗</a>
+    <a class="report" href="SplatProgram.pdf?v=f5ba9086">PDF ↗</a>
   </div>
 </header>
 <main class="wrap">
   <div class="mast">
     <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
     <p class="by"><a href="/">Fuqiang Zhao</a> <span>Crysta AI</span></p>
-    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=68001344">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
+    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=f5ba9086">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
   </div>
   <section id="abstract" aria-labelledby="abs">
     <h2 id="abs">Abstract</h2>
@@ -76,10 +76,17 @@
   </section>
   <section id="harness" aria-labelledby="framework">
     <h2 id="framework">The 3DGS Harness</h2>
-    <p class="text">The agent chooses how to build each part. A program sets the terrace height. TripoSplat supplies the dining set and the clay fireplace. Sharp3D recovers the view beyond the house. The harness records each asset separately from its placement so the agent can adjust one part and check the same camera again.</p>
+    <p class="text">A program can set the height of a shelf to the millimeter. The shape and glaze of a ceramic vase on it are easier to show in a photograph. Through a nearby window we may see hundreds of branches. How can an agent combine these sources and still move the vase or change the height of the shelf?</p>
+    <p class="text">The <strong>3DGS Harness</strong> separates how a part is built from where it is used. The agent programs the dimensions that other parts depend on, generates individual objects from reference images and reconstructs the surroundings from scene views. Each path produces a Gaussian asset that can be placed more than once.</p>
     <figure class="diagram">
-      <a class="zoom" href="v2/routing.png"><img src="v2/routing.png" loading="lazy" width="2180" height="753" alt="The agent routes surfaces, objects and surroundings to three models, places the resulting Gaussians, renders and revises"></a>
-      <figcaption><strong>From a scene plan to a rendering.</strong> The three paths share a metric coordinate frame. Here each background uses the single-view SHARP path in <a href="/Sharp3D/">Sharp3D</a>. Multi-view reconstruction can also use Depth Anything 3.</figcaption>
+      <a class="zoom" href="v2/framework.png"><img src="v2/framework.png" loading="lazy" width="2620" height="1037" alt="An agent chooses the surface decoder, an object generator or scene reconstruction for each part. The three paths lead to reusable assets, placed instances and a joint rendering. Feedback revises the pose or the source."></a>
+      <figcaption><strong>Choosing a construction for each part.</strong> The surface decoder takes programs and materials. TripoSplat or IDOL generates a subject from object views. <a href="/Sharp3D/">Sharp3D</a> reconstructs an environment from one or more views. The insets show selected layers from the same terrace camera. Here we used TripoSplat and the single-view SHARP path. Multi-view reconstruction can use Depth Anything 3 to estimate cameras and depth.</figcaption>
+    </figure>
+    <h3>Placing and revising an instance</h3>
+    <p class="text">An asset pairs Gaussians with a record of how they were built. An instance specifies where they go. The agent aligns the axes, sets the scale from a known dimension and checks the placement against its support. A single renderer then resolves occlusions across all visible instances.</p>
+    <figure class="diagram">
+      <a class="zoom" href="v2/placement.png"><img src="v2/placement.png" loading="lazy" width="2620" height="724" alt="A programmed iron stand and generated clay vessel viewed separately, then together. Raising the vessel 20 centimeters leaves a gap that disappears when its original pose is restored."></a>
+      <figcaption><strong>Adjusting placement without regeneration.</strong> We deliberately raise the generated vessel by 20 cm while keeping its programmed stand fixed. The gap is easiest to see with the pair isolated. Restoring the transform puts the vessel back on the stand. Only the 59,336 centers of the vessel move.</figcaption>
     </figure>
     <figure id="demo">
       <div class="row"><h3>The assembled scene</h3><div role="group" class="tabs" aria-label="Scene camera" data-set="view"><button type="button" aria-pressed="true" data-value="6">Front</button><button type="button" aria-pressed="false" data-value="9">Oblique</button><button type="button" aria-pressed="false" data-value="13">Garden</button><button type="button" aria-pressed="false" data-value="10">Terrace</button></div></div>
