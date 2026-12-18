@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation</title>
-  <meta name="description" content="A surface decoder turns a modeling program into 3D Gaussians. Inspect the brickwork of a house and edit its windows at the same camera.">
+  <meta name="description" content="SplatProgram lets agents build editable 3D Gaussian scenes with a learned surface decoder, object generation and feed-forward reconstruction.">
   <meta name="author" content="Fuqiang Zhao">
   <meta name="citation_title" content="SplatProgram: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation">
   <meta name="citation_author" content="Zhao, Fuqiang">
@@ -24,18 +24,19 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">SplatProgram</a>
     <nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#harness">Harness</a><a href="#demo">Demo</a><a href="#compare">Comparisons</a></nav>
-    <a class="report" href="SplatProgram.pdf?v=91fc4f94">PDF ↗</a>
+    <a class="report" href="SplatProgram.pdf?v=96c4a1ac">PDF ↗</a>
   </div>
 </header>
 <main class="wrap">
   <div class="mast">
     <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
     <p class="by"><a href="/">Fuqiang Zhao</a> <span>Crysta AI</span></p>
-    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=91fc4f94">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
+    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=96c4a1ac">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
   </div>
   <section id="abstract" aria-labelledby="abs">
     <h2 id="abs">Abstract</h2>
-    <p class="text">How can an agent move a window while keeping the brickwork around it intact? <strong>SplatProgram</strong> turns the faces of a modeling program into 3D Gaussians. A learned surface decoder controls how each color sample covers its neighborhood. We follow one house from a single window to the complete exterior, adding generated objects and reconstructed surroundings in the same renderer.</p>
+    <p class="text">Coding agents can now write programs that build playable games and interactive 3D scenes. In a mesh-based scene, a short loop can place every window on a facade. Capturing the weathering beneath each sill or the shifting gaps between leaves takes far more work. 3D Gaussian splatting (3DGS) can reproduce such detail from images. How can an agent keep the geometric control of a mesh?</p>
+    <p class="text">To our knowledge, <strong>SplatProgram</strong> is the first procedural modeling system for agents that uses a learned decoder to turn named surfaces and their materials directly into editable groups of 3D Gaussians. The decoder preserves fine detail by keeping distinct color samples at sharp transitions. Our <strong>3DGS Harness</strong> combines this approach with object generation and feed-forward reconstruction. Here the agent programs the house, generates furniture with TripoSplat and recovers the surroundings with Sharp3D.</p>
     <figure class="overview">
       <div><a class="zoom" href="v2/model6.webp"><img src="v2/model6.webp" alt="Procedural brick facade, dormers and entrance steps" width="1920" height="1080" decoding="async"></a><span>Procedural house</span></div>
       <div><a class="zoom" href="v2/site6.webp"><img src="v2/site6.webp" alt="Front yard and two generated shrubs added around the house" width="1920" height="1080" decoding="async"></a><span>Ground and objects</span></div>
