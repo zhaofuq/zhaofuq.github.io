@@ -24,14 +24,14 @@
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">SplatProgram</a>
     <nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#harness">Harness</a><a href="#demo">Demo</a><a href="#compare">Comparisons</a></nav>
-    <a class="report" href="SplatProgram.pdf?v=96c4a1ac">PDF ↗</a>
+    <a class="report" href="SplatProgram.pdf?v=68001344">PDF ↗</a>
   </div>
 </header>
 <main class="wrap">
   <div class="mast">
     <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
     <p class="by"><a href="/">Fuqiang Zhao</a> <span>Crysta AI</span></p>
-    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=96c4a1ac">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
+    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=68001344">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
   </div>
   <section id="abstract" aria-labelledby="abs">
     <h2 id="abs">Abstract</h2>
@@ -45,13 +45,25 @@
   </section>
   <section id="method" aria-labelledby="alg">
     <h2 id="alg">Decoder-based procedural modeling</h2>
-    <p class="text">A mesh gives the agent faces to edit and a texture to sample. Individual splats have neither a named face nor a texture map. We keep the program as the editable description and give each face a local camera. The program supplies depth and a mask. The decoder predicts the footprint, opacity and color correction of each Gaussian.</p>
+    <p class="text">A program lets an agent revise a design by changing a few parameters. Widening an opening can move its trim and hinges together. In a mesh workflow, the program builds faces and assigns texture coordinates. The renderer then looks up the material at each visible point.</p>
+    <p class="text">How can an agent exercise the same control over 3D Gaussians? Placing their centers on a surface fixes only part of the problem. <strong>Scale and rotation</strong> determine how neighboring splats overlap. <strong>Opacity and color</strong> determine what they contribute to the image. Together, these properties decide whether a thin line stays sharp, blurs or breaks apart.</p>
+    <p class="text">We introduce a <strong>surface decoder</strong> that predicts these properties in a local frame attached to each surface. The agent specifies the shape and material in code. The decoder turns them into Gaussians that carry the material’s fine detail.</p>
     <figure class="diagram">
-      <a class="zoom" href="v2/decoder.png"><img src="v2/decoder.png" alt="From window p4 through its color chart and split mask to local Gaussian ellipses and placement on the front wall" width="2180" height="721" loading="lazy"></a>
-      <figcaption><strong>One upstairs window.</strong> Each cell holds four color samples. Across each atlas page we give a second Gaussian to cells with stronger local changes, prioritizing the interior. This window uses 3,892 single cells and 3,884 split cells. The ellipses show the decoded footprints where two window bars cross. <a href="v2/p4-window.zip" download>Window data ↓</a></figcaption>
+      <a class="zoom" href="v2/pipeline.png"><img src="v2/pipeline.png" alt="A radio program expands into named faces, local material charts and decoded Gaussian blocks. Face identities and transforms connect the parts to the assembled radio." width="2450" height="770" loading="lazy"></a>
+      <figcaption><strong>From program to Gaussian scene.</strong> The radio program expands into a set of named faces. We sample their materials with local cameras and decode the resulting images into Gaussian blocks. Face identifiers and transforms pass directly to assembly, so the agent can still move individual parts.</figcaption>
+    </figure>
+    <figure class="diagram">
+      <a class="zoom" href="v2/footprints.png"><img src="v2/footprints.png" alt="Crops of the tuning scale compare the material and decoded rendering with wider, rotated, less opaque and color-averaged Gaussians." width="2450" height="367" loading="lazy"></a>
+      <figcaption><strong>Fixed centers, different textures.</strong> The first panel shows the material. The five renderings use the same 89,184 Gaussian centers and camera. Starting from the decoded result, we change one property at a time. Wider footprints blur the numbers. A 90° rotation breaks the tick marks into jagged strokes. Lower opacity reveals the white background. Averaging the two colors in each split cell softens fine edges.</figcaption>
+    </figure>
+    <h3>How the surface decoder works</h3>
+    <p class="text">A local camera samples color, depth and surface coverage. For each 2 × 2 cell, geometry gives us a center, tangent directions and sample spacing. The network learns how to stretch the Gaussian along a stroke while limiting how far it spreads across the stroke.</p>
+    <figure class="diagram">
+      <a class="zoom" href="v2/surface.png"><img src="v2/surface.png" alt="Frozen SHARP features and local RGB-D features fuse with a boundary branch. Seven outputs specify two scales, an angle, opacity and an RGB offset. Analytic geometry and sample selection produce one or two Gaussians per occupied cell." width="2450" height="1034" loading="lazy"></a>
+      <figcaption><strong>Predicting footprints and retaining detail.</strong> The decoder combines image, depth and boundary features to predict seven values per cell. A separate rule assigns a second Gaussian to half of the eligible cells on each page. It gives priority to surface interiors and ranks cells by local color differences. The two Gaussians retain distinct material samples that would otherwise be averaged.</figcaption>
     </figure>
     <h3>The procedural house</h3>
-    <p class="text">Four programs describe the front elevation, the other walls, the roof and the paved surfaces. They produce 2,019 faces and 4,099,717 Gaussians. The brick joints come from the material. The sills, dormers and curved steps have their own geometry.</p>
+    <p class="text">Four programs describe the front elevation, the other walls, the roof and the paved surfaces. They produce 2,019 faces and 4,099,717 Gaussians. The brick joints come from the material. The sills, dormers and curved steps have their own geometry. <a href="v2/p4-window.zip" download>Download one window’s samples ↓</a></p>
     <figure class="models two">
       <div><a class="zoom" href="v2/model6.webp"><img src="v2/model6.webp" alt="Front elevation with a central blue door and two dormers" width="1920" height="1080" loading="lazy"></a><span>Front elevation</span></div>
       <div><a class="zoom" href="v2/model9.webp"><img src="v2/model9.webp" alt="Elevated oblique view of the roof, dormers and the curved paving" width="1920" height="1080" loading="lazy"></a><span>Roof and entrance</span></div>
