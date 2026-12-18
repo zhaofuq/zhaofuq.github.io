@@ -16,22 +16,22 @@
   <meta property="og:url" content="https://zhaofuq.github.io/SplatProgram/">
   <link rel="canonical" href="https://zhaofuq.github.io/SplatProgram/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=landscape-4">
-  <script src="explore.js?v=landscape-4" defer></script>
+  <link rel="stylesheet" href="style.css?v=photo-1">
+  <script src="explore.js?v=photo-1" defer></script>
 </head>
 <body id="top">
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">SplatProgram</a>
     <nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#harness">Harness</a><a href="#demo">Demo</a><a href="#compare">Comparisons</a></nav>
-    <a class="report" href="SplatProgram.pdf?v=a30db6a0">PDF ↗</a>
+    <a class="report" href="SplatProgram.pdf?v=ae2efa17">PDF ↗</a>
   </div>
 </header>
 <main class="wrap">
   <div class="mast">
     <h1>SplatProgram<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
     <p class="by"><a href="/">Fuqiang Zhao</a> <span>Crysta AI</span></p>
-    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=a30db6a0">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
+    <div class="actions"><a class="primary" href="SplatProgram.pdf?v=ae2efa17">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
   </div>
   <figure class="opener">
     <div><a class="zoom" href="v4/garden.webp"><img src="v4/garden.webp" fetchpriority="high"width="2880" height="1620" alt="The brick house and garden from across the front lawn"></a>
@@ -41,7 +41,7 @@
   <section id="abstract" aria-labelledby="abs">
     <h2 id="abs">Abstract</h2>
     <p class="text">Coding agents can now build playable games and interactive 3D scenes by writing and revising programs. In a mesh-based workflow, a few lines of code can place every window on a facade. Reproducing the weathering beneath each sill or the changing gaps between leaves takes considerably more work. 3D Gaussian splatting (3DGS) can capture such detail from images. How can an agent retain the geometric control of a mesh while working directly with Gaussians?</p>
-    <p class="text">We present <strong>SplatProgram</strong>. To our knowledge, it is the first procedural modeling system for agents that uses a learned decoder to turn named surfaces and their materials directly into editable groups of 3D Gaussians. The decoder works in a local view of each surface and preserves high-frequency detail by retaining distinct color samples at sharp transitions. At a fixed Gaussian budget, this improves edge contrast over uniform allocation in all six views of a house. To extend this approach to complex scenes, we introduce the <strong>3DGS Harness</strong>. It lets an agent combine procedural modeling with 3D Gaussian generative models for objects and feed-forward reconstruction for the surroundings. We use this framework to redesign the grounds of a house while preserving the building, terrace furniture and their placement.</p>
+    <p class="text">We present <strong>SplatProgram</strong>. To our knowledge, it is the first procedural modeling system for agents that uses a learned decoder to turn named surfaces and their materials directly into editable groups of 3D Gaussians. The decoder works in a local view of each surface and preserves high-frequency detail by retaining distinct color samples at sharp transitions. At a fixed Gaussian budget, this improves edge contrast over uniform allocation in all six views of a house. To extend this approach to complex scenes, we introduce the <strong>3DGS Harness</strong>. It lets an agent combine procedural modeling with 3D Gaussian generative models for objects and feed-forward reconstruction for the surroundings. We compare the assembled scene with a separately modeled Blender mesh against eight reference photographs. The Gaussian scene scores higher on average in structural similarity, while the Blender scene has lower perceptual distance in every view.</p>
   </section>
   <section id="method" aria-labelledby="alg">
     <h2 id="alg">Decoder-based procedural modeling</h2>
@@ -73,6 +73,47 @@
       <a class="zoom" href="v4/entrance-raw.webp"><img id="entrance" src="v4/entrance-raw.webp" loading="lazy" width="2400" height="1600" alt="The initial entrance with extruded lanterns"></a>
       <figcaption aria-live="polite"><strong id="edit-label">Decoded front wall.</strong> <span id="edit-note">The front of the right lantern reads clearly. At this angle its side becomes a broad strip of flat color.</span> <a href="v4/portal.webp">Compare the crops ↗</a></figcaption>
     </figure>
+    <details class="diagnostic">
+      <summary>Surface decoder ablation</summary>
+      <p class="text">This test measures how well the decoder retains a material. We use a rasterization of the same surfaces as the target. The separate <a href="#compare">Blender study</a> below evaluates complete scenes against photographs.</p>
+    <figure id="results">
+      <div class="row"><h3>Material detail</h3><div role="group" class="tabs" aria-label="Architectural detail" data-set="detail"><button type="button" data-value="arch" aria-pressed="true">Arch</button><button type="button" data-value="brass" aria-pressed="false">Knocker</button><button type="button" data-value="muntins" aria-pressed="false">Rear windows</button></div></div>
+      <div class="split">
+        <img class="after" loading="lazy" width="272" height="204" src="v4/arch-ranked.png" alt="Ranked split · the arch">
+        <img class="before" loading="lazy" width="272" height="204" src="v4/arch-uniform.png" alt="Uniform split · the arch">
+        <span class="left">Uniform split</span><span class="right">Ranked split</span>
+        <div class="handle" aria-hidden="true"><b>↔</b></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the left image for the arch">
+      </div>
+      <div class="row tools"><label>Left <select id="baseline"><option value="uniform">Uniform split</option><option value="mesh">Rasterized input</option></select></label><label>View <select id="scope"><option value="crop">Detail</option><option value="frame">Full frame</option></select></label></div>
+      <div class="crops">
+        <div data-method="mesh"><a class="zoom" href="v4/arch-mesh.png"><img src="v4/arch-mesh.png" loading="lazy"width="272" height="204" alt="Rasterized input at the arch"></a><span>Mesh reference</span></div>
+        <div data-method="one"><a class="zoom" href="v4/arch-one.png"><img src="v4/arch-one.png" loading="lazy"width="272" height="204" alt="One site per cell at the arch"></a><span>One site per cell</span></div>
+        <div data-method="uniform"><a class="zoom" href="v4/arch-uniform.png"><img src="v4/arch-uniform.png" loading="lazy"width="272" height="204" alt="Uniform split at the arch"></a><span>Uniform split</span></div>
+        <div data-method="ranked"><a class="zoom" href="v4/arch-ranked.png"><img src="v4/arch-ranked.png" loading="lazy"width="272" height="204" alt="Ranked split at the arch"></a><span>Ranked split</span></div>
+      </div>
+      <figcaption>Each crop uses the same pixels across methods. One site assigns one Gaussian per cell. Uniform adds sites in a seeded random order within priority groups. Ranked favors cells with stronger color transitions. <a href="v4/contrast.png">See all three details ↗</a></figcaption>
+    </figure>
+    <h3>Detail and coverage</h3>
+    <p class="text">At 7,366,298 Gaussians, ranking increases strong-edge contrast in all six views, averaging <strong>53.29% of the mesh reference</strong> against 49.41% for uniform allocation. The largest increase occurs at the back of the house, where the window bars cross dark panes.</p>
+    <div class="metrics">
+      <table>
+        <caption>Six cameras · 9,099,520 interior pixels</caption>
+        <thead><tr><th scope="col">Variant</th><th scope="col">GS (M)</th><th scope="col">PSNR<br>(dB)</th><th scope="col">Edge<br>contrast</th><th scope="col">Light<br>leakage</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One site</th><td>4.911</td><td>23.73</td><td>41.17%</td><td>0.071%</td></tr>
+          <tr><th scope="row">Fixed</th><td>7.366</td><td>24.59</td><td>43.25%</td><td>0.125%</td></tr>
+          <tr><th scope="row">Narrow</th><td>7.366</td><td>26.20</td><td>54.63%</td><td>0.466%</td></tr>
+          <tr><th scope="row">Page mean</th><td>7.366</td><td>22.80</td><td>37.07%</td><td>0.053%</td></tr>
+          <tr><th scope="row">Uniform</th><td>7.366</td><td>24.49</td><td>49.41%</td><td>0.070%</td></tr>
+          <tr class="chosen"><th scope="row">Ranked</th><td>7.366</td><td>24.70</td><td>53.29%</td><td>0.066%</td></tr>
+          <tr><th scope="row">All split</th><td>9.822</td><td>25.53</td><td>57.01%</td><td>0.067%</td></tr>
+        </tbody>
+      </table>
+      <p>Edge contrast uses the strongest tenth of adjacent pixel pairs in the reference. Leakage measures background transmittance through opaque interiors. The narrow footprint gives higher PSNR but transmits seven times as much background as the ranked decoder. These scores measure surface fidelity to a textured mesh. The reference photographs also inform the materials and camera choices.</p>
+    </div>
+    <div class="actions downloads"><a href="v4/house-measurements.zip" download>Decoder measurements and script ↓</a><a href="v4/house-scores.csv" download>Per-view scores ↓</a></div>
+    </details>
   </section>
   <section id="harness" aria-labelledby="framework">
     <h2 id="framework">The 3DGS Harness</h2>
@@ -102,46 +143,8 @@
       <video id="film" aria-label="Camera motion across the garden" controls loop muted playsinline preload="none" poster="v4/garden-poster.webp" width="1920" height="1080" src="v4/garden.mp4"></video>
       <figcaption>Each six-second path renders the same scene at 30 frames per second. Watch the branches move against the facade. The offline renderer can differ slightly from Studio in sampling and compositing. <a id="film-link" href="v4/garden.mp4">Open video ↗</a></figcaption>
     </figure>
-  </section>
-  <section id="compare" aria-labelledby="contrasts">
-    <h2 id="contrasts">Comparisons</h2>
-    <p class="text">How much texture survives decoding? We rasterize the same geometry and materials as a mesh, before relighting and local edits. Choose a detail to compare both allocation rules at the same budget, or use the mesh as the reference.</p>
-    <figure id="results">
-      <div class="row"><h3>Material detail</h3><div role="group" class="tabs" aria-label="Architectural detail" data-set="detail"><button type="button" data-value="arch" aria-pressed="true">Arch</button><button type="button" data-value="brass" aria-pressed="false">Knocker</button><button type="button" data-value="muntins" aria-pressed="false">Rear windows</button></div></div>
-      <div class="split">
-        <img class="after" loading="lazy" width="272" height="204" src="v4/arch-ranked.png" alt="Ranked split · the arch">
-        <img class="before" loading="lazy" width="272" height="204" src="v4/arch-uniform.png" alt="Uniform split · the arch">
-        <span class="left">Uniform split</span><span class="right">Ranked split</span>
-        <div class="handle" aria-hidden="true"><b>↔</b></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the left image for the arch">
-      </div>
-      <div class="row tools"><label>Left <select id="baseline"><option value="uniform">Uniform split</option><option value="mesh">Textured mesh</option></select></label><label>View <select id="scope"><option value="crop">Detail</option><option value="frame">Full frame</option></select></label></div>
-      <div class="crops">
-        <div data-method="mesh"><a class="zoom" href="v4/arch-mesh.png"><img src="v4/arch-mesh.png" loading="lazy"width="272" height="204" alt="Mesh reference at the arch"></a><span>Mesh reference</span></div>
-        <div data-method="one"><a class="zoom" href="v4/arch-one.png"><img src="v4/arch-one.png" loading="lazy"width="272" height="204" alt="One site per cell at the arch"></a><span>One site per cell</span></div>
-        <div data-method="uniform"><a class="zoom" href="v4/arch-uniform.png"><img src="v4/arch-uniform.png" loading="lazy"width="272" height="204" alt="Uniform split at the arch"></a><span>Uniform split</span></div>
-        <div data-method="ranked"><a class="zoom" href="v4/arch-ranked.png"><img src="v4/arch-ranked.png" loading="lazy"width="272" height="204" alt="Ranked split at the arch"></a><span>Ranked split</span></div>
-      </div>
-      <figcaption>Each crop uses the same pixels across methods. One site assigns one Gaussian per cell. Uniform adds sites in a seeded random order within priority groups. Ranked favors cells with stronger color transitions. <a href="v4/contrast.png">See all three details ↗</a></figcaption>
-    </figure>
-    <h3>Detail and coverage</h3>
-    <p class="text">At 7,366,298 Gaussians, ranking increases strong-edge contrast in all six views, averaging <strong>53.29% of the mesh reference</strong> against 49.41% for uniform allocation. The largest increase occurs at the back of the house, where the window bars cross dark panes.</p>
-    <div class="metrics">
-      <table>
-        <caption>Six cameras · 9,099,520 interior pixels</caption>
-        <thead><tr><th scope="col">Variant</th><th scope="col">GS (M)</th><th scope="col">PSNR<br>(dB)</th><th scope="col">Edge<br>contrast</th><th scope="col">Light<br>leakage</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">One site</th><td>4.911</td><td>23.73</td><td>41.17%</td><td>0.071%</td></tr>
-          <tr><th scope="row">Fixed</th><td>7.366</td><td>24.59</td><td>43.25%</td><td>0.125%</td></tr>
-          <tr><th scope="row">Narrow</th><td>7.366</td><td>26.20</td><td>54.63%</td><td>0.466%</td></tr>
-          <tr><th scope="row">Page mean</th><td>7.366</td><td>22.80</td><td>37.07%</td><td>0.053%</td></tr>
-          <tr><th scope="row">Uniform</th><td>7.366</td><td>24.49</td><td>49.41%</td><td>0.070%</td></tr>
-          <tr class="chosen"><th scope="row">Ranked</th><td>7.366</td><td>24.70</td><td>53.29%</td><td>0.066%</td></tr>
-          <tr><th scope="row">All split</th><td>9.822</td><td>25.53</td><td>57.01%</td><td>0.067%</td></tr>
-        </tbody>
-      </table>
-      <p>Edge contrast uses the strongest tenth of adjacent pixel pairs in the reference. Leakage measures background transmittance through opaque interiors. The narrow footprint gives higher PSNR but transmits seven times as much background as the ranked decoder. These scores measure surface fidelity to a textured mesh. The reference photographs also inform the materials and camera choices.</p>
-    </div>
+    <details class="diagnostic">
+      <summary>Leaf tips and lawn repetition</summary>
     <figure class="diagram">
       <h3>What do the leaf tips contribute?</h3>
       <a class="zoom" href="v4/canopy.webp"><img src="v4/canopy.webp" loading="lazy"width="2520" height="823" alt="Maple crown and matched close views without and with 94,000 terminal leaf splats"></a>
@@ -155,19 +158,67 @@
       </div>
       <figcaption>Each strip covers 24 × 8 meters. We measure luminance correlation at a shift of three meters, horizontally and vertically, before adding blades or shadows. A lower value indicates less repetition at this distance.</figcaption>
     </figure>
+    </details>
+  </section>
+  <section id="compare" aria-labelledby="contrasts">
+    <h2 id="contrasts">Which scene looks closer to the photograph?</h2>
+    <p class="text">We built the same property in Blender and in SplatProgram. Select a photograph to inspect the two renderings side by side. The three panels share the same framing, including differences in object placement and occlusion.</p>
     <figure id="landscape">
-      <div class="row"><h3>Revising the grounds</h3><div role="group" class="tabs" aria-label="Matched landscape camera" data-set="revision"><button type="button" data-value="oblique" aria-pressed="true">Oblique</button><button type="button" data-value="back" aria-pressed="false">Back</button><button type="button" data-value="terrace" aria-pressed="false">Terrace</button><button type="button" data-value="front" aria-pressed="false">Front</button><button type="button" data-value="garage" aria-pressed="false">Garage</button><button type="button" data-value="entrance" aria-pressed="false">Entrance</button></div></div>
-      <div class="split">
-        <img class="after" loading="lazy" width="2560" height="1440" src="v4/oblique.webp" alt="Revised · V4 · the oblique view">
-        <img class="before" loading="lazy" width="2560" height="1440" src="v4/oblique-previous.webp" alt="Previous · V3 · the oblique view">
-        <span class="left">Previous · V3</span><span class="right">Revised · V4</span>
-        <div class="handle" aria-hidden="true"><b>↔</b></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the left image for the oblique view">
+      <div role="group" class="tabs" aria-label="Reference photo" data-set="photograph">
+        <button type="button" aria-pressed="true" data-value="front">06 Front</button>
+        <button type="button" aria-pressed="false" data-value="air">09 Oblique</button>
+        <button type="button" aria-pressed="false" data-value="entry">14 Entry</button>
+        <button type="button" aria-pressed="false" data-value="right">15 Right</button>
+        <button type="button" aria-pressed="false" data-value="west">03 West</button>
+        <button type="button" aria-pressed="false" data-value="yard">13 Yard</button>
+        <button type="button" aria-pressed="false" data-value="drive">01 Drive</button>
+        <button type="button" aria-pressed="false" data-value="patio">10 Patio</button>
       </div>
-      <div class="row tools"><a id="prior" href="v4/oblique-previous.webp">Previous view ↗</a><a id="latest" href="v4/oblique.webp">Revised view ↗</a></div>
-      <figcaption>Drag the divider to compare the same pose, field of view and resolution. We kept the geometry and instance records of seven layers unchanged and replaced six landscape layers. The foliage includes inferred back surfaces, and moving trees requires updating baked shadows. From high or reverse views the distant roads and buildings can lose definition.</figcaption>
+      <div class="triptych">
+        <div><span>Reference photograph</span><a class="zoom" href="photo/front-photo.webp"><img data-panel="photo" loading="lazy" width="1152" height="648" src="photo/front-photo.webp" alt="Reference photograph of the front facade"></a></div>
+        <div><span>Blender mesh</span><a class="zoom" href="photo/front-mesh.webp"><img data-panel="mesh" loading="lazy" width="1152" height="648" src="photo/front-mesh.webp" alt="Blender Cycles render of the front facade"></a></div>
+        <div><span>SplatProgram (V4)</span><a class="zoom" href="photo/front-gs.webp"><img data-panel="gs" loading="lazy" width="1152" height="648" src="photo/front-gs.webp" alt="V4 Gaussian render of the front facade"></a></div>
+      </div>
+      <figcaption aria-live="polite"><strong id="photo-name">06 · Front.</strong> <span id="photo-note">Two dark tiers of low branches sit below the upright shrubs in the photo. V4 separates those tiers, while the Blender plants join across the bed. Both renderings change the shadows on the lawn.</span></figcaption>
+      <div class="row tools">
+        <label>Compare <select id="other"><option value="gs">Photo with V4</option><option value="mesh">Photo with Blender</option><option value="both">Blender with V4</option></select></label>
+        <button type="button" id="enlarge" aria-pressed="false">Inspect topiary</button>
+      </div>
+      <div class="split">
+        <img class="after" loading="lazy" width="1152" height="648" src="photo/front-gs.webp" alt="SplatProgram V4 · Front">
+        <img class="before" loading="lazy" width="1152" height="648" src="photo/front-photo.webp" alt="Reference photograph · Front">
+        <span class="left">Photograph</span><span class="right">V4</span>
+        <div class="handle" aria-hidden="true"><b>↔</b></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal more of the photograph">
+      </div>
+      <figcaption>Drag the divider or use the arrow keys. Detail views use identical pixel coordinates across the photograph and both renderings. The measurements below always use the full frame.</figcaption>
     </figure>
-    <div class="actions downloads"><a href="v4/house-measurements.zip" download>Measurements and script ↓</a><a href="v4/house-scores.csv" download>Per-view scores ↓</a></div>
+    <h3>Resemblance to the reference</h3>
+    <p class="text">Blender has lower perceptual distance in all eight views and smaller color errors in six. V4 has higher luminance similarity in six views. At the rear of the house, for example, V4 reproduces the large patch of shade in the photo but loses much of the grass texture.</p>
+    <div class="metrics">
+      <table id="photoscores">
+        <caption>Eight input photographs · Full frames at native resolution</caption>
+        <thead>
+          <tr><th rowspan="2" scope="col">Photo</th><th colspan="2" scope="colgroup">LPIPS ↓</th><th colspan="2" scope="colgroup">SSIM ↑</th><th colspan="2" scope="colgroup">MAE ↓</th></tr>
+          <tr><th scope="col">Mesh</th><th scope="col">V4</th><th scope="col">Mesh</th><th scope="col">V4</th><th scope="col">Mesh</th><th scope="col">V4</th></tr>
+        </thead>
+        <tbody>
+          <tr data-row="front"><th scope="row">06<span> Front</span></th><td>0.491</td><td>0.587</td><td>0.143</td><td>0.153</td><td>47.21</td><td>49.68</td></tr>
+          <tr data-row="air"><th scope="row">09<span> Oblique</span></th><td>0.569</td><td>0.630</td><td>0.088</td><td>0.112</td><td>46.40</td><td>46.08</td></tr>
+          <tr data-row="entry"><th scope="row">14<span> Entry</span></th><td>0.533</td><td>0.623</td><td>0.219</td><td>0.214</td><td>45.16</td><td>53.35</td></tr>
+          <tr data-row="right"><th scope="row">15<span> Right</span></th><td>0.548</td><td>0.684</td><td>0.120</td><td>0.136</td><td>50.34</td><td>51.22</td></tr>
+          <tr data-row="west"><th scope="row">03<span> West</span></th><td>0.564</td><td>0.707</td><td>0.127</td><td>0.152</td><td>49.41</td><td>52.37</td></tr>
+          <tr data-row="yard"><th scope="row">13<span> Yard</span></th><td>0.563</td><td>0.824</td><td>0.209</td><td>0.282</td><td>48.21</td><td>46.78</td></tr>
+          <tr data-row="drive"><th scope="row">01<span> Drive</span></th><td>0.560</td><td>0.793</td><td>0.294</td><td>0.232</td><td>50.29</td><td>64.83</td></tr>
+          <tr data-row="patio"><th scope="row">10<span> Patio</span></th><td>0.534</td><td>0.634</td><td>0.232</td><td>0.280</td><td>50.58</td><td>52.98</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">Mean</th><td><b>0.545</b></td><td>0.685</td><td>0.179</td><td><b>0.195</b></td><td><b>48.45</b></td><td>52.16</td></tr></tfoot>
+      </table>
+      <p>Lower <a href="https://richzhang.github.io/PerceptualSimilarity/">LPIPS</a> (AlexNet) and lower mean absolute RGB error (MAE, 0–255) indicate a closer match. Higher <a href="https://ece.uwaterloo.ca/~z70wang/research/ssim/">SSIM</a> indicates greater structural similarity in luminance. Each view has the same weight.</p>
+      <p><strong>Camera alignment.</strong> The original cameras were fitted to the Blender house. We register V4 once using 208 landmark observations and keep the eight camera rotations and intrinsics fixed. Median projection errors are 5.70 pixels for Blender and 11.33 for V4. Refitting both sets of poses with the same constraints gives mean LPIPS of 0.544 and 0.679, respectively.</p>
+      <p><strong>Scope.</strong> The Blender scene uses 461 visible mesh objects, procedural materials and a single daylight setup in Cycles. V4 combines 13 Gaussian layers, including image-derived materials, generated plants and reconstructed scenery. The photos helped build and align the scenes. The scores compare these two complete workflows on one property and cannot establish a general preference for either representation.</p>
+    </div>
+    <div class="actions downloads"><a href="photo/study.zip" download>Measurements, cameras and scripts ↓</a><a href="photo/scores.csv" download>Per-view scores ↓</a><a href="SplatProgram.pdf?v=ae2efa17#page=13">Paper figures ↗</a></div>
   </section>
 </main>
 <footer class="wrap"><a href="/">Fuqiang Zhao</a><span>Technical report · December 2026</span><a href="#top">Back to top ↑</a></footer>

@@ -117,12 +117,81 @@
   choose('detail', key => { detail = key; surfaces(); });
   $('#scope').addEventListener('change', surfaces);
   $('#baseline').addEventListener('change', surfaces);
-  choose('revision', key => {
-    const before = key + '-previous.webp', after = key + '.webp';
-    comparison('landscape', before, after, title(key));
-    $('#prior').href = asset(before);
-    $('#latest').href = asset(after);
-  });
+  // Photographic comparison. The decoder ablation above uses a different reference.
+  const notes = {
+      "front": [
+          "Topiary",
+          "Two dark tiers of low branches sit below the upright shrubs in the photo. V4 separates those tiers, while the Blender plants join across the bed. Both renderings change the shadows on the lawn."
+      ],
+      "air": [
+          "Dormers",
+          "V4 reproduces the regular gray courses of shingles. The roof in Blender looks more mottled, but the dormer outlines sit closer to the photographed positions."
+      ],
+      "entry": [
+          "Doorway",
+          "Compare the light behind the lantern glass, the narrow panes beside the door and the cast shadow on the steps. Both renderings miss the diagonal shadow across the landing."
+      ],
+      "right": [
+          "",
+          "The photo shows hard sunlight on the brick facade and long shadows on the grass. Neither scene places the planted border as far to the right as the photograph."
+      ],
+      "west": [
+          "",
+          "Look at the foreground and the gap behind the right side of the house. The driveway occupies part of the grass in V4. The tree line in Blender closes the distant opening."
+      ],
+      "yard": [
+          "",
+          "V4 captures the contrast between the pale wall and the shaded lawn but loses foreground grass texture. Blender preserves finer grass detail in a much brighter yard."
+      ],
+      "drive": [
+          "Garage doors",
+          "A branch in V4 hides part of the upper wall. The garage stays visible in Blender, although the pattern of the panels and the shadow across the drive differ from the photo."
+      ],
+      "patio": [
+          "",
+          "The clay vessel sits in the right foreground in the photograph. Blender puts it near that edge. V4 moves it into the dining area in this view, where it overlaps the chairs."
+      ]
+  };
+  const labels = {photo:'Photograph', mesh:'Blender mesh', gs:'V4'};
+  const other = $('#other');
+  const inspect = $('#enlarge');
+  let camera = 'front';
+  let close = false;
+  function updatePhotos() {
+    const [region, note] = notes[camera];
+    const heading = $('[data-set="photograph"] button[aria-pressed="true"]').textContent;
+    const aspect = close ? '5 / 3' : ['front','air','right','west'].includes(camera) ? '16 / 9' : '3 / 2';
+    const fill = (img, method) => {
+      const file = 'photo/' + camera + (close ? '-detail' : '') + '-' + method + '.webp';
+      img.style.aspectRatio = aspect;
+      img.alt = heading + ' · ' + labels[method] + (close ? ' · ' + region : '');
+      if (img.getAttribute('src') !== file) img.src = file;
+      const link = img.closest('a');
+      if (link) link.href = file;
+    };
+    for (const panel of document.querySelectorAll('[data-panel]')) fill(panel, panel.dataset.panel);
+    const left = other.value === 'both' ? 'mesh' : 'photo';
+    const right = other.value === 'mesh' ? 'mesh' : 'gs';
+    const split = $('#landscape .split');
+    fill(split.querySelector('.before'),left);
+    fill(split.querySelector('.after'),right);
+    split.querySelector('.left').textContent = labels[left];
+    split.querySelector('.right').textContent = labels[right];
+    split.querySelector('input').setAttribute('aria-label','Reveal more of ' + labels[left] + ' in ' + heading);
+    split.classList.toggle('closeup',close);
+    inspect.hidden = !region;
+    inspect.textContent = close ? 'Show full frame' : 'Inspect ' + region.toLowerCase();
+    inspect.setAttribute('aria-pressed',String(close));
+    $('#photo-name').textContent = heading.replace(' ', ' · ') + '.';
+    $('#photo-note').textContent = note;
+    for (const row of document.querySelectorAll('[data-row]')) {
+      row.classList.toggle('selected',row.dataset.row === camera);
+    }
+  }
+  choose('photograph', key => {camera=key;close=false;updatePhotos();});
+  inspect.addEventListener('click', () => {close=!close;updatePhotos();});
+  other.addEventListener('change',updatePhotos);
   scene();
   surfaces();
+  updatePhotos();
 })();
