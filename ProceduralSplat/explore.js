@@ -25,7 +25,7 @@
   };
   choose('edit', key => {
     const [label, note] = door[key];
-    show($('#entrance'), 'entrance-' + key + '.webp', label + ' ' + note);
+    show($('#entrance'), key === 'architecture' ? 'refined.webp' : 'entrance-' + key + '.webp', label + ' ' + note);
     $('#edit-label').textContent = label;
     $('#edit-note').textContent = note;
   });
@@ -35,24 +35,26 @@
     street: 'Gaps in the topiary reveal patches of the brickwork.',
     entrance: 'The oblique view reveals the window recesses and the sides of the lamps.',
     oblique: 'The ridge and dormers separate the garden from the distant trees.',
-    front: 'Look across the lawn toward the front steps.',
+    front: 'The frontal close-up shows the radial brickwork and the glazing bars.',
+    aerial: 'The road follows the slope of the lawn past the curb and drain.',
+    patio: 'The clay fireplace stands between the camera and the dining set.',
     garage: 'The drive turns toward the two garage doors.',
     terrace: 'The low maple stands beside the dining set.',
     back: 'The chimney and patio furniture sit in front of the rear siding.'
   };
   const layers = {
-    studio: 'Studio export of all 13 layers.',
-    architecture: 'Offline rendering of the finished architecture with 7,406,110 Gaussians.',
-    site: 'Offline rendering with the terrace objects, plants and grounds, totaling 13,491,354 Gaussians.',
-    full: 'Offline rendering of all 16,116,437 Gaussians, including the distant environment.'
+    architecture: 'Four architectural layers with 7,403,328 Gaussians.',
+    objects: 'The house, terrace furniture, fireplace and flowers total 7,819,794 Gaussians.',
+    site: 'The planted grounds, curb and drain bring the count to 13,779,989 Gaussians.',
+    full: 'All 22 layers with 16,656,338 Gaussians.'
   };
   let view = 'garden';
   function scene() {
     const layer = $('#layer').value;
-    const file = view + (layer === 'studio' ? '' : '-' + layer) + '.webp';
+    const file = view + (layer === 'full' ? '' : '-' + layer) + '.webp';
     const img = $('#still');
-    img.width = view === 'entrance' ? 2400 : 2880;
-    img.height = view === 'entrance' ? 1600 : 1620;
+    img.width = view === 'entrance' ? 2400 : 2560;
+    img.height = view === 'entrance' ? 1600 : 1440;
     show(img, file, title(view) + '. ' + layers[layer]);
     $('#large').href = img.src;
     $('#camera-label').textContent = title(view) + '.';
@@ -133,11 +135,11 @@
       ],
       "right": [
           "",
-          "The photo shows hard sunlight on the brick facade and long shadows on the grass. Neither scene places the planted border as far to the right as the photograph."
+          "Notice the sunlit facade and long shadows in the photo. A curb and drain extend into the foreground of our rendering where the photograph shows grass."
       ],
       "west": [
           "",
-          "Look at the foreground and the gap behind the right side of the house. The driveway occupies part of the grass in our rendering. The tree line in Blender closes the distant opening."
+          "In our rendering, a nearby branch obscures the right side of the house and the road crosses the lawn. The tree line in Blender closes the distant opening."
       ],
       "yard": [
           "",
@@ -149,7 +151,7 @@
       ],
       "patio": [
           "",
-          "The clay fireplace sits in the right foreground in the photograph. Blender puts it near that edge. Our rendering places it into the dining area in this view, where it overlaps the chairs."
+          "The clay fireplace sits in the right foreground in the photograph. Blender puts it near that edge. In our rendering it appears smaller and overlaps the chairs."
       ]
   };
   const labels = {photo:'Photograph', mesh:'Blender mesh', gs:'Ours'};

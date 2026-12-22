@@ -16,22 +16,22 @@
   <meta property="og:url" content="https://zhaofuq.github.io/ProceduralSplat/">
   <link rel="canonical" href="https://zhaofuq.github.io/ProceduralSplat/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=ps-1">
-  <script src="explore.js?v=ps-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=house-22">
+  <script src="explore.js?v=house-22" defer></script>
 </head>
 <body id="top">
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">ProceduralSplat</a>
     <nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#harness">Harness</a><a href="#demo">Demo</a><a href="#compare">Comparisons</a></nav>
-    <a class="report" href="ProceduralSplat.pdf?v=6d71ceac">PDF ↗</a>
+    <a class="report" href="ProceduralSplat.pdf?v=cdfbb230">PDF ↗</a>
   </div>
 </header>
 <main class="wrap">
   <div class="mast">
     <h1>ProceduralSplat<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
     <p class="by"><a href="/">Fuqiang Zhao</a> <span>Crysta AI</span></p>
-    <div class="actions"><a class="primary" href="ProceduralSplat.pdf?v=6d71ceac">Technical report ↗</a><a href="#demo">View demo</a><a href="#compare">Comparisons</a></div>
+    <div class="actions"><a class="primary" href="ProceduralSplat.pdf?v=cdfbb230">Technical report ↗</a><a href="#demo">Explore in 3D</a><a href="#compare">Comparisons</a></div>
   </div>
   <figure class="opener">
     <div><a class="zoom" href="media/frontsplit.webp"><img src="media/frontsplit.webp" fetchpriority="high" width="1952" height="1020" alt="Across the lawn, a diagonal separates photograph 06 on the left and our rendering from the registered camera on the right"></a>
@@ -49,12 +49,12 @@
     <p class="text">How can an agent exercise the same control over 3D Gaussians? Placing their centers on a surface fixes only part of the problem. <strong>Scale and rotation</strong> determine how neighboring splats overlap. <strong>Opacity and color</strong> determine what they contribute to the image. Together, these properties decide whether a thin line stays sharp, blurs or breaks apart.</p>
     <p class="text">We introduce a <strong>surface decoder</strong> that predicts these properties in a local frame attached to each surface. The agent specifies the shape and material in code. The decoder turns them into Gaussians that carry the material’s fine detail.</p>
     <figure class="diagram">
-      <a class="zoom" href="method/pipeline.png"><img src="method/pipeline.png" alt="A radio program expands into named faces, local material charts and decoded Gaussian blocks. Face identities and transforms connect the parts to the assembled radio." width="2450" height="770" loading="lazy"></a>
-      <figcaption><strong>From program to Gaussian scene.</strong> The radio program expands into a set of named faces. We sample their materials with local cameras and decode the resulting images into Gaussian blocks. Face identifiers and transforms pass directly to assembly, so the agent can still move individual parts.</figcaption>
+      <a class="zoom" href="method/pipeline.png"><img src="method/pipeline.png" alt="The house program expands into named faces, local material charts and Gaussian blocks. The inset shows ellipses at a window bar." width="2450" height="770" loading="lazy"></a>
+      <figcaption><strong>From the house program to a Gaussian scene.</strong> The compiler expands the walls, windows and trim into named faces. We color the building by part and show the local charts for the facade. At the crossing of two window bars, the ellipses show how the decoder places Gaussians along the edges. Face identifiers and transforms pass directly to assembly.</figcaption>
     </figure>
     <figure class="diagram">
-      <a class="zoom" href="method/footprints.png"><img src="method/footprints.png" alt="Crops of the tuning scale compare the material and decoded rendering with wider, rotated, less opaque and color-averaged Gaussians." width="2450" height="367" loading="lazy"></a>
-      <figcaption><strong>Fixed centers, different textures.</strong> The first panel shows the material. The five renderings use the same 89,184 Gaussian centers and camera. Starting from the decoded result, we change one property at a time. Wider footprints blur the numbers. A 90° rotation breaks the tick marks into jagged strokes. Lower opacity reveals the white background. Averaging the two colors in each split cell softens fine edges.</figcaption>
+      <a class="zoom" href="method/footprints.png"><img src="method/footprints.png" alt="Crops of a recessed window compare the material and decoded rendering with wider, rotated, less opaque and color-averaged Gaussians." width="2450" height="367" loading="lazy"></a>
+      <figcaption><strong>Fixed centers, different textures.</strong> We isolate one window on the upper floor. All five renderings use the same 39,582 centers and camera. Widening the footprints blurs the bars. Rotating them by 90° makes the edges jagged. Lower opacity reveals the white background. Averaging the two colors in each split cell softens fine edges.</figcaption>
     </figure>
     <h3>How the surface decoder works</h3>
     <p class="text">A local camera samples color, depth and surface coverage. For each 2 × 2 cell, geometry gives us a center, tangent directions and sample spacing. The network learns how to stretch the Gaussian along a stroke while limiting how far it spreads across the stroke.</p>
@@ -64,8 +64,12 @@
     </figure>
     <h3>The procedural house</h3>
     <p class="text">Four programs turn 2,401 faces into 7,366,298 Gaussians. We give the front elevation the highest sampling density. At the entrance, a 48 mm window recess reveals the side of the opening as the camera approaches the door.</p>
+    <figure class="diagram grouping">
+      <a class="zoom" href="method/assembly.webp"><img src="method/assembly.webp" alt="An assembled Gaussian house and an exploded view with the front wall, roof and paving moved apart" loading="lazy" width="1584" height="643"></a>
+      <figcaption><strong>Editing by part.</strong> The agent can move the front wall, roof and paving by translating the Gaussian blocks that belong to each part. This view reuses their decoded appearance.</figcaption>
+    </figure>
     <figure class="models two">
-      <div><a class="zoom" href="media/garden-architecture.webp"><img src="media/garden-architecture.webp" loading="lazy" width="2880" height="1620" alt="Front elevation, dormers and curved paving"></a><span>From the lawn</span></div>
+      <div><a class="zoom" href="media/garden-architecture.webp"><img src="media/garden-architecture.webp" loading="lazy" width="2560" height="1440" alt="Front elevation, dormers and curved paving"></a><span>From the lawn</span></div>
       <div><a class="zoom" href="media/oblique-architecture.webp"><img src="media/oblique-architecture.webp" loading="lazy" width="2560" height="1440" alt="Dormers and roof planes seen from an angle"></a><span>Above the drive</span></div>
     </figure>
     <figure id="edit">
@@ -120,29 +124,35 @@
     <p class="text">A program can set the height of a shelf to the millimeter. The shape and glaze of a ceramic vase on it are easier to show in a photograph. Through a nearby window we may see hundreds of branches. How can an agent combine these sources and still move the vase or change the height of the shelf?</p>
     <p class="text">The <strong>3DGS Harness</strong> separates how a part is built from where it is used. The agent programs the dimensions that other parts depend on, generates individual objects from reference images and reconstructs the surroundings from scene views. Each path produces a Gaussian asset that can be placed more than once.</p>
     <figure class="diagram">
-      <a class="zoom" href="media/gardenflow.png"><img src="media/gardenflow.png" loading="lazy" width="2520" height="997" alt="Three construction paths lead to Gaussian assets, instance transforms and joint rendering. The agent can revise the placement or rebuild a source."></a>
+      <a class="zoom" href="media/gardenflow.png"><img src="media/gardenflow.png" loading="lazy" width="2520" height="997" alt="The house, chair and distant scenery illustrate how three construction paths lead to Gaussian assets, instance transforms and joint rendering. The agent can revise the placement or rebuild a source."></a>
       <figcaption><strong>Choosing a construction for each part.</strong> The surface decoder builds the house from code. An image-conditioned generator supplies individual objects. Feed-forward reconstruction recovers distant scenery. The agent places these assets in one coordinate frame and inspects their joint rendering.</figcaption>
     </figure>
-    <h3>From an object image to a scene asset</h3>
-    <p class="text">The terrace fireplace combines two ways of building an object. We generate the clay body from one image with <a href="https://github.com/speridlabs/idol-sdk">IDOL</a> in real mode with 36 steps. We scale the result to fit a programmed iron stand. The body contributes 65,536 Gaussians and the stand adds 2,782.</p>
+    <h3>From one chair to a furnished terrace</h3>
+    <p class="text">We use the patio photographs to prepare separate images of the chair, table and clay fireplace with an image generator. We run <a href="https://github.com/speridlabs/idol-sdk">IDOL</a> on each image in synthetic mode with 50 steps and seed 42. After filtering and local refinement, the chair contains 65,487 Gaussians. The agent places it four times around the table.</p>
     <figure class="diagram" id="objects">
-      <a class="zoom" href="media/specimens.webp"><img src="media/specimens.webp" loading="lazy" width="2520" height="604" alt="A clay fireplace from input to generated body to assembly on its stand. A table and four chairs from input to an elevated view. A lawn maple after foliage refinement."></a>
-      <figcaption><strong>Generating a group.</strong> In a separate trial, we give the same furniture cutout to IDOL and <a href="https://arxiv.org/abs/2605.16355">TripoSplat</a> with 32 steps each. The center pair shows the input and the IDOL result seen from above. The table and chairs move together as one asset. The complete scene below uses programmed furniture.</figcaption>
+      <a class="zoom" href="media/specimens.webp"><img src="media/specimens.webp" loading="lazy" width="2520" height="604" alt="Input chair, generated rear view, four chairs around the table, clay fireplace on its iron stand and joint rendering on the terrace"></a>
+      <figcaption><strong>One source, four poses.</strong> Each chair can turn independently. The fireplace combines a generated clay body with a programmed iron stand. The right panel shows these objects in the same scene used for the photographic comparison.</figcaption>
     </figure>
-    <p class="text">For the garden we run IDOL with 50 steps and guidance scale 3. We select three tree forms and four shrub forms, place 11 trees and 24 shrubs, adjust their color for sun and shade, and add finer leaves at branch tips.</p>
+    <p class="text">For the garden we run IDOL with 50 steps and guidance scale 3. We select three tree forms and four shrub forms, place them around the house, adjust their color for sun and shade, and add finer leaves at branch tips.</p>
     <figure id="demo">
-      <div class="row"><h3>The assembled scene</h3><div role="group" class="tabs" aria-label="Scene camera" data-set="view"><button type="button" data-value="garden" aria-pressed="true">Garden</button><button type="button" data-value="street" aria-pressed="false">Street</button><button type="button" data-value="entrance" aria-pressed="false">Entrance</button><button type="button" data-value="oblique" aria-pressed="false">Oblique</button><button type="button" data-value="front" aria-pressed="false">Front</button><button type="button" data-value="garage" aria-pressed="false">Garage</button><button type="button" data-value="terrace" aria-pressed="false">Terrace</button><button type="button" data-value="back" aria-pressed="false">Back</button></div></div>
+      <h3>Explore the house in 3D</h3>
+      <iframe src="viewer/" title="Interactive 3D Gaussian rendering of the house and grounds" loading="lazy" allow="fullscreen"></iframe>
+      <figcaption>Choose a camera, then drag to orbit and scroll or pinch to zoom. The viewer loads a 34.9 MB preview on demand. Nearby Gaussians are merged for faster loading, so thin details may look softer than in the full-resolution renders below.</figcaption>
+      <div class="actions downloads"><a href="https://huggingface.co/zhaofq/ProceduralSplat">Hugging Face ↗</a><a href="https://huggingface.co/zhaofq/ProceduralSplat/resolve/main/house-preview.spz?download=true">Preview SPZ · 34.9 MB ↓</a><a href="https://huggingface.co/zhaofq/ProceduralSplat/resolve/main/house.spz?download=true">Full SPZ · 162.2 MB ↓</a></div>
+    </figure>
+    <figure id="renders">
+      <div class="row"><h3>Full-resolution views</h3><div role="group" class="tabs" aria-label="Scene camera" data-set="view"><button type="button" data-value="garden" aria-pressed="true">Garden</button><button type="button" data-value="oblique" aria-pressed="false">Oblique</button><button type="button" data-value="terrace" aria-pressed="false">Terrace</button><button type="button" data-value="entrance" aria-pressed="false">Entrance</button><button type="button" data-value="front" aria-pressed="false">Front</button><button type="button" data-value="street" aria-pressed="false">Street</button><button type="button" data-value="aerial" aria-pressed="false">Aerial</button><button type="button" data-value="garage" aria-pressed="false">Garage</button><button type="button" data-value="patio" aria-pressed="false">Patio</button><button type="button" data-value="back" aria-pressed="false">Back</button></div></div>
       <div class="stage">
-        <a href="media/garden.webp" class="zoom"><img id="still" alt="Garden view of the complete scene" loading="lazy" width="2880" height="1620" src="media/garden.webp"></a>
+        <a href="media/garden.webp" class="zoom"><img id="still" alt="Garden view of the complete scene" loading="lazy" width="2560" height="1440" src="media/garden.webp"></a>
       </div>
-      <div class="row tools"><label>Show <select id="layer"><option value="studio">Studio view</option><option value="architecture">Architecture</option><option value="site">House and grounds</option><option value="full">All layers</option></select></label><a id="large" href="media/garden.webp">Open full size ↗</a></div>
-      <figcaption aria-live="polite"><strong id="camera-label">Garden.</strong> <span id="camera-note">We frame the house from across the lawn using photograph 06 as a guide.</span> <span id="render-note">Studio export of all 13 layers.</span></figcaption>
+      <div class="row tools"><label>Show <select id="layer"><option value="full">Complete scene</option><option value="architecture">Architecture</option><option value="objects">House and objects</option><option value="site">House and grounds</option></select></label><a id="large" href="media/garden.webp">Open full size ↗</a></div>
+      <figcaption aria-live="polite"><strong id="camera-label">Garden.</strong> <span id="camera-note">We frame the house from across the lawn using photograph 06 as a guide.</span> <span id="render-note">All 22 layers with 16,656,338 Gaussians.</span></figcaption>
     </figure>
     <p class="text">The layer views hold the camera fixed in an offline renderer. Start with the four architectural layers, add the terrace objects and gardens, then reveal the distant environment. We run the single-view <a href="https://arxiv.org/abs/2512.10685">SHARP</a> model in <a href="/Sharp3D/">Sharp3D</a> on five photographs separately. We align distant regions by depth and visible boundaries, extend the sky and fill gaps with generated trees and procedural scenery.</p>
     <figure id="motion">
       <div class="row"><h3>Moving through the scene</h3><div role="group" class="tabs" aria-label="Camera path" data-set="motion"><button type="button" data-value="garden" aria-pressed="true">Garden</button><button type="button" data-value="oblique" aria-pressed="false">Oblique</button></div></div>
       <video id="film" aria-label="Camera motion across the garden" controls loop muted playsinline preload="none" poster="media/garden-poster.webp" width="1920" height="1080" src="media/garden.mp4"></video>
-      <figcaption>Each six-second path renders the same scene at 30 frames per second. Watch the branches move against the facade. The offline renderer can differ slightly from Studio in sampling and compositing. <a id="film-link" href="media/garden.mp4">Open video ↗</a></figcaption>
+      <figcaption>Each six-second path renders the same scene at 30 frames per second. Watch the branches move against the facade. <a id="film-link" href="media/garden.mp4">Open video ↗</a></figcaption>
     </figure>
     <details class="diagnostic">
       <summary>Leaf tips and lawn repetition</summary>
@@ -195,7 +205,7 @@
       <figcaption>Drag the divider or use the arrow keys. Detail views use identical pixel coordinates across the photograph and both renderings. The measurements below always use the full frame.</figcaption>
     </figure>
     <h3>Resemblance to the reference</h3>
-    <p class="text">Blender has lower perceptual distance in all eight views and smaller color errors in six. Our rendering has higher luminance similarity in six views. At the rear of the house, for example, our rendering reproduces the large patch of shade in the photo but loses much of the grass texture.</p>
+    <p class="text">Blender has lower perceptual distance in all eight views and smaller color errors in seven. Our rendering has higher luminance similarity in six views. At the rear of the house, for example, our rendering reproduces the large patch of shade in the photo but loses much of the grass texture.</p>
     <div class="metrics">
       <table id="photoscores">
         <caption>Eight input photographs · Full frames at native resolution</caption>
@@ -204,22 +214,22 @@
           <tr><th scope="col">Mesh</th><th scope="col">Ours</th><th scope="col">Mesh</th><th scope="col">Ours</th><th scope="col">Mesh</th><th scope="col">Ours</th></tr>
         </thead>
         <tbody>
-          <tr data-row="front"><th scope="row">06<span> Front</span></th><td>0.491</td><td>0.587</td><td>0.143</td><td>0.153</td><td>47.21</td><td>49.68</td></tr>
-          <tr data-row="air"><th scope="row">09<span> Oblique</span></th><td>0.569</td><td>0.630</td><td>0.088</td><td>0.112</td><td>46.40</td><td>46.08</td></tr>
-          <tr data-row="entry"><th scope="row">14<span> Entry</span></th><td>0.533</td><td>0.623</td><td>0.219</td><td>0.214</td><td>45.16</td><td>53.35</td></tr>
-          <tr data-row="right"><th scope="row">15<span> Right</span></th><td>0.548</td><td>0.684</td><td>0.120</td><td>0.136</td><td>50.34</td><td>51.22</td></tr>
-          <tr data-row="west"><th scope="row">03<span> West</span></th><td>0.564</td><td>0.707</td><td>0.127</td><td>0.152</td><td>49.41</td><td>52.37</td></tr>
-          <tr data-row="yard"><th scope="row">13<span> Yard</span></th><td>0.563</td><td>0.824</td><td>0.209</td><td>0.282</td><td>48.21</td><td>46.78</td></tr>
-          <tr data-row="drive"><th scope="row">01<span> Drive</span></th><td>0.560</td><td>0.793</td><td>0.294</td><td>0.232</td><td>50.29</td><td>64.83</td></tr>
-          <tr data-row="patio"><th scope="row">10<span> Patio</span></th><td>0.534</td><td>0.634</td><td>0.232</td><td>0.280</td><td>50.58</td><td>52.98</td></tr>
+          <tr data-row="front"><th scope="row">06<span> Front</span></th><td>0.491</td><td>0.590</td><td>0.143</td><td>0.149</td><td>47.21</td><td>50.51</td></tr>
+          <tr data-row="air"><th scope="row">09<span> Oblique</span></th><td>0.569</td><td>0.639</td><td>0.088</td><td>0.111</td><td>46.40</td><td>46.88</td></tr>
+          <tr data-row="entry"><th scope="row">14<span> Entry</span></th><td>0.533</td><td>0.625</td><td>0.219</td><td>0.214</td><td>45.16</td><td>53.83</td></tr>
+          <tr data-row="right"><th scope="row">15<span> Right</span></th><td>0.548</td><td>0.697</td><td>0.120</td><td>0.137</td><td>50.34</td><td>52.26</td></tr>
+          <tr data-row="west"><th scope="row">03<span> West</span></th><td>0.564</td><td>0.768</td><td>0.127</td><td>0.143</td><td>49.41</td><td>57.27</td></tr>
+          <tr data-row="yard"><th scope="row">13<span> Yard</span></th><td>0.563</td><td>0.827</td><td>0.209</td><td>0.284</td><td>48.21</td><td>47.06</td></tr>
+          <tr data-row="drive"><th scope="row">01<span> Drive</span></th><td>0.560</td><td>0.781</td><td>0.294</td><td>0.233</td><td>50.29</td><td>64.50</td></tr>
+          <tr data-row="patio"><th scope="row">10<span> Patio</span></th><td>0.534</td><td>0.635</td><td>0.232</td><td>0.278</td><td>50.58</td><td>52.14</td></tr>
         </tbody>
-        <tfoot><tr><th scope="row">Mean</th><td><b>0.545</b></td><td>0.685</td><td>0.179</td><td><b>0.195</b></td><td><b>48.45</b></td><td>52.16</td></tr></tfoot>
+        <tfoot><tr><th scope="row">Mean</th><td><b>0.545</b></td><td>0.695</td><td>0.179</td><td><b>0.194</b></td><td><b>48.45</b></td><td>53.06</td></tr></tfoot>
       </table>
       <p>Lower <a href="https://richzhang.github.io/PerceptualSimilarity/">LPIPS</a> (AlexNet) and lower mean absolute RGB error (MAE, 0–255) indicate a closer match. Higher <a href="https://ece.uwaterloo.ca/~z70wang/research/ssim/">SSIM</a> indicates greater structural similarity in luminance. Each view has the same weight.</p>
-      <p><strong>Camera alignment.</strong> The original cameras were fitted to the Blender house. We register our scene once using 208 landmark observations and keep the eight camera rotations and intrinsics fixed. Median projection errors are 5.70 pixels for Blender and 11.33 for our scene. Refitting both sets of poses with the same constraints gives mean LPIPS of 0.544 and 0.679, respectively.</p>
-      <p><strong>Scope.</strong> The Blender scene uses 461 visible mesh objects, procedural materials and a single daylight setup in Cycles. ProceduralSplat combines 13 Gaussian layers, including image-derived materials, generated objects and reconstructed scenery. The photos helped build and align the scenes. The scores compare these two complete workflows on one property and cannot establish a general preference for either representation.</p>
+      <p><strong>Camera alignment.</strong> The original cameras were fitted to the Blender house. We register our scene once using 208 landmark observations and keep the eight camera rotations and intrinsics fixed. Median projection errors are 5.70 pixels for Blender and 11.33 for our scene. Refitting both sets of poses with the same constraints gives mean LPIPS of 0.544 and 0.689, respectively.</p>
+      <p><strong>Scope.</strong> The Blender scene uses 461 visible mesh objects, procedural materials and a single daylight setup in Cycles. ProceduralSplat combines 22 Gaussian layers, including image-derived materials, generated objects and reconstructed scenery. The photos helped build and align the scenes. The scores compare these two complete workflows on one property and cannot establish a general preference for either representation.</p>
     </div>
-    <div class="actions downloads"><a href="photo/study.zip" download>Measurements, cameras and scripts ↓</a><a href="photo/scores.csv" download>Per-view scores ↓</a><a href="ProceduralSplat.pdf?v=6d71ceac#page=13">Paper figures ↗</a></div>
+    <div class="actions downloads"><a href="photo/study.zip" download>Measurements, cameras and scripts ↓</a><a href="photo/scores.csv" download>Per-view scores ↓</a><a href="ProceduralSplat.pdf?v=cdfbb230#page=13">Paper figures ↗</a></div>
   </section>
 </main>
 <footer class="wrap"><a href="/">Fuqiang Zhao</a><span>Technical report · December 2026</span><a href="#top">Back to top ↑</a></footer>
