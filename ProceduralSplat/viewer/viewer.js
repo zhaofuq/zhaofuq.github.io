@@ -1,4 +1,7 @@
-import { preview, full, views } from './model.js';
+import { house, livingRoom } from './model.js?v=room-1';
+
+const indoors = new URLSearchParams(location.search).get('scene') === 'living-room';
+const { label, preview, full, views, start, poster, alt } = indoors ? livingRoom : house;
 
 const $ = id => document.getElementById(id);
 const megabytes = n => (n / 1e6).toFixed(1) + ' MB';
@@ -8,6 +11,9 @@ const show = (id, visible) => { $(id).hidden = !visible; };
 const say = text => { $('status').textContent = text; };
 const wake = () => $('surface').firstChild?.focus({ preventScroll: true });
 
+document.title = label + ' in 3D · ProceduralSplat';
+$('poster').src = poster;
+$('poster').alt = alt;
 $('full').href = full.url + '?download=true';
 $('backup').href = preview.url + '?download=true';
 $('load').disabled = false;
@@ -59,7 +65,7 @@ function showError(message) {
 $('load').onclick = async () => {
   const canvas = document.createElement('canvas');
   canvas.tabIndex = 0;
-  canvas.setAttribute('aria-label', 'House scene. Drag to orbit, scroll to zoom, right-drag to pan.');
+  canvas.setAttribute('aria-label', label + ' scene. Drag to orbit, scroll to zoom, right-drag to pan.');
   const context = canvas.getContext('webgl2', { antialias: false, alpha: false });
   if (!context || !context.getExtension('EXT_color_buffer_float')) {
     showError('This browser needs WebGL 2 with floating-point textures.');
@@ -72,7 +78,7 @@ $('load').onclick = async () => {
   show('load', false);
   show('backup', false);
   show('loading', true);
-  say('Loading the house…');
+  say('Loading the ' + label.toLowerCase() + '…');
   const failed = 'Unable to open the 3D preview.';
   let dispose;
   let stage = 'loading';
@@ -146,27 +152,37 @@ $('load').onclick = async () => {
 function createViewer(lib, canvas, context, model) {
   const { WebGLRenderer, Scene, PerspectiveCamera, Vector3, Spherical, MathUtils, OrbitControls, SparkRenderer } = lib;
   const renderer = new WebGLRenderer({ canvas, context, antialias: false });
-  renderer.setClearColor(0x98c7e4);
+  renderer.setClearColor(indoors ? 0xe6ded2 : 0x98c7e4);
   const scene = new Scene();
   const camera = new PerspectiveCamera(45, 16 / 9, 0.04, 400);
   const controls = new OrbitControls(camera, canvas);
-  controls.rotateSpeed = 0.48;
-  controls.minDistance = 0.55;
-  controls.maxDistance = 62;
-  controls.maxPolarAngle = Math.PI * 0.55;
-  controls.minPolarAngle = 0.035;
+  controls.rotateSpeed = indoors ? 0.31 : 0.48;
+  controls.minDistance = indoors ? 0.18 : 0.55;
+  controls.maxDistance = indoors ? 7 : 62;
+  controls.maxPolarAngle = Math.PI * (indoors ? 0.78 : 0.55);
+  controls.minPolarAngle = indoors ? Math.PI * 0.21 : 0.035;
+  // Interior bounds in Studio world space, inset from the plaster and window.
+  const roomMin = new Vector3(-4.55, .12, -1.36);
+  const roomMax = new Vector3(-.10, 2.84, 6.42);
+  function constrainRoom() {
+    if (!indoors) return;
+    camera.position.clamp(roomMin, roomMax);
+    controls.target.clamp(roomMin, roomMax);
+    camera.lookAt(controls.target);
+  }
   const spark = new SparkRenderer({ renderer, onDirty: schedule, preBlurAmount: 0.22, blurAmount: 0.08 });
   scene.add(model, spark);
   let frame = 0;
   let active = false;
-  let hfov;
+  let hfov, vertical = false;
   let transition;
   const spherical = () => new Spherical().setFromVector3(camera.position.clone().sub(controls.target));
 
-  // Preserve framing on wide displays. On portrait screens show more sky and lawn.
+  // The narrow reference camera keeps the entire vertical composition.
   function project() {
     const aspect = MathUtils.clamp(camera.aspect, MathUtils.clamp(camera.aspect * 1.22, 0.56, 1.12), 16 / 9);
-    camera.fov = MathUtils.radToDeg(2 * Math.atan(Math.tan(MathUtils.degToRad(hfov) / 2) / aspect));
+    const fov = MathUtils.radToDeg(2 * Math.atan(Math.tan(MathUtils.degToRad(hfov) / 2) / aspect));
+    camera.fov = indoors ? (vertical ? hfov : Math.min(90, fov)) : fov;
     camera.updateProjectionMatrix();
   }
   function resize() {
@@ -186,7 +202,7 @@ function createViewer(lib, canvas, context, model) {
     renderer.render(scene, camera);
   }
   function choose(name, animate = true) {
-    const [eye, aim, lens] = views[name];
+    const [eye, aim, lens, axis] = views[name];
     const target = new Vector3(...aim);
     const dst = new Spherical().setFromVector3(new Vector3(...eye).sub(target));
     const src = spherical();
@@ -194,7 +210,9 @@ function createViewer(lib, canvas, context, model) {
     const lens0 = hfov ?? lens;
     const turn = MathUtils.euclideanModulo(dst.theta - src.theta + Math.PI, 2 * Math.PI) - Math.PI;
     const begin = performance.now();
-    const duration = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 450 + Math.abs(turn)*185 : 0;
+    // Cut between interior cameras. An orbit from the balcony would pass through walls.
+    const duration = !indoors && animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 450 + Math.abs(turn)*185 : 0;
+    vertical = axis === 'vertical';
     $('compact').value = name;
     for (const b of $('presets').children) b.setAttribute('aria-pressed', String(b.textContent === name));
     transition = now => {
@@ -211,6 +229,7 @@ function createViewer(lib, canvas, context, model) {
       hfov = MathUtils.lerp(lens0, lens, k);
       project();
       controls.update();
+      constrainRoom();
       if (t === 1) transition = null;
       schedule();
     };
@@ -245,27 +264,28 @@ function createViewer(lib, canvas, context, model) {
       controls.update();
     } else if (key === '+' || key === '=') zoom(0.87);
     else if (key === '-') zoom(1 / 0.87);
-    else if (key === 'Home') choose('Front');
+    else if (key === 'Home') choose(start);
     else if (key === 'Escape') help(false);
     else return;
     event.preventDefault();
   }
   return {
     async start() {
-      choose('Front', false);
+      choose(start, false);
       resize();
       scene.updateMatrixWorld(true);
       camera.updateMatrixWorld(true);
       await spark.update({ scene, camera });
       renderer.render(scene, camera);
       if (context.isContextLost()) throw new Error('WebGL context lost');
+      if (indoors) controls.addEventListener('change', constrainRoom);
       controls.addEventListener('change', schedule);
       controls.addEventListener('start', interrupt);
       canvas.addEventListener('keydown', keyboard);
       window.addEventListener('resize', resize);
       for (const b of $('presets').children) b.onclick = () => choose(b.textContent);
       $('compact').onchange = event => choose(event.target.value);
-      $('reset').onclick = () => choose('Front');
+      $('reset').onclick = () => choose(start);
       $('in').onclick = () => zoom(0.82);
       $('out').onclick = () => zoom(1 / 0.82);
       active = true;
@@ -277,6 +297,7 @@ function createViewer(lib, canvas, context, model) {
       window.removeEventListener('resize', resize);
       for (const b of $('presets').children) b.onclick = null;
       $('compact').onchange = $('reset').onclick = $('in').onclick = $('out').onclick = null;
+      controls.removeEventListener('change', constrainRoom);
       controls.dispose();
       spark.dispose();
       model.dispose();

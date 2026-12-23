@@ -135,10 +135,16 @@
     </figure>
     <p class="text">For the garden we run IDOL with 50 steps and guidance scale 3. We select three tree forms and four shrub forms, place them around the house, adjust their color for sun and shade, and add finer leaves at branch tips.</p>
     <figure id="demo">
-      <h3>Explore the house in 3D</h3>
+      <link rel="stylesheet" href="viewer/gallery.css">
+      <h3 id="living-room">Explore the house in 3D</h3>
+      <div class="scene-switch" role="group" aria-label="3D scene" hidden>
+        <button type="button" data-scene="demo" aria-pressed="true"><img alt="" src="media/cover.webp" loading="lazy">House</button>
+        <button type="button" data-scene="living-room" aria-pressed="false"><img alt="" src="viewer/living-room.webp" loading="lazy">Living room</button>
+      </div>
+      <script type="module" src="viewer/gallery.js"></script>
       <iframe src="viewer/" title="Interactive 3D Gaussian rendering of the house and grounds" loading="lazy" allow="fullscreen"></iframe>
       <figcaption>Choose a camera, then drag to orbit and scroll or pinch to zoom. The viewer loads a 34.9 MB preview on demand. Nearby Gaussians are merged for faster loading, so thin details may look softer than in the full-resolution renders below.</figcaption>
-      <div class="actions downloads"><a href="https://huggingface.co/zhaofq/ProceduralSplat">Hugging Face ↗</a><a href="https://huggingface.co/zhaofq/ProceduralSplat/resolve/main/house-preview.spz?download=true">Preview SPZ · 34.9 MB ↓</a><a href="https://huggingface.co/zhaofq/ProceduralSplat/resolve/main/house.spz?download=true">Full SPZ · 162.2 MB ↓</a></div>
+      <div class="actions downloads"><a href="https://huggingface.co/zhaofq/ProceduralSplat">Hugging Face ↗</a><a download href="https://huggingface.co/zhaofq/ProceduralSplat/resolve/main/house-preview.spz?download=true">Preview SPZ · 34.9 MB ↓</a><a download href="https://huggingface.co/zhaofq/ProceduralSplat/resolve/main/house.spz?download=true">Full SPZ · 162.2 MB ↓</a></div>
     </figure>
     <figure id="renders">
       <div class="row"><h3>Full-resolution views</h3><div role="group" class="tabs" aria-label="Scene camera" data-set="view"><button type="button" data-value="garden" aria-pressed="true">Garden</button><button type="button" data-value="oblique" aria-pressed="false">Oblique</button><button type="button" data-value="terrace" aria-pressed="false">Terrace</button><button type="button" data-value="entrance" aria-pressed="false">Entrance</button><button type="button" data-value="front" aria-pressed="false">Front</button><button type="button" data-value="street" aria-pressed="false">Street</button><button type="button" data-value="aerial" aria-pressed="false">Aerial</button><button type="button" data-value="garage" aria-pressed="false">Garage</button><button type="button" data-value="patio" aria-pressed="false">Patio</button><button type="button" data-value="back" aria-pressed="false">Back</button></div></div>

@@ -7,20 +7,20 @@
   <title>House in 3D · ProceduralSplat</title>
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="viewer.css">
-  <script type="module" src="viewer.js"></script>
+  <script type="module" src="viewer.js?v=room-1"></script>
 </head>
 <body>
   <main>
     <div id="surface"></div>
     <section id="cover" aria-label="Interactive 3D preview">
-      <img src="../media/garden.webp" alt="The house from the front lawn">
+      <img id="poster" alt="">
       <div class="launch">
         <button id="load" type="button" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
           <span>Explore in 3D</span>
         </button>
         <div id="loading" hidden>
-          <progress aria-label="Loading the house"></progress>
+          <progress aria-label="Loading the scene"></progress>
           <button id="cancel" type="button">Cancel</button>
         </div>
         <div id="status" role="status">SPZ preview</div>
@@ -35,7 +35,7 @@
           Full SPZ
         </a>
         <div class="actions">
-          <button type="button" id="reset" aria-label="Reset to front view" title="Reset to front view">
+          <button type="button" id="reset" aria-label="Reset view" title="Reset view">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4.5v6h6M4 10a8.5 8.5 0 1 1 1.5 7.2"/></svg>
           </button>
           <button type="button" id="help" aria-label="Show controls" aria-expanded="false" aria-controls="guide" title="Show controls">

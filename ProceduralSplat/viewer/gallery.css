@@ -1,0 +1,35 @@
+#demo .scene-switch:not([hidden]){
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:18px auto 0;
+}
+#demo .scene-switch button{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:5px 16px 5px 5px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15px;
+  font-weight:600;
+}
+#demo .scene-switch button:hover{background:var(--fade)}
+#demo .scene-switch button[aria-pressed="true"]{
+  color:var(--accent);
+  background:var(--fade);
+  border-color:var(--accent);
+  box-shadow:inset 0 0 0 1px var(--accent);
+}
+#demo .scene-switch img{
+  width:70px;
+  height:41px;
+  object-fit:cover;
+  border-radius:5px;
+}
+@media(max-width:460px){
+  #demo .scene-switch button{padding:4px 9px 4px 4px;font-size:13px;gap:6px}
+  #demo .scene-switch img{width:52px;height:36px}
+}
