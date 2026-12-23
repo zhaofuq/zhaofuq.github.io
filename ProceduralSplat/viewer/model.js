@@ -21,6 +21,8 @@ export const house = {
 
 export const livingRoom = {
   label: 'Living room', start: 'Overview',
+  bounds: [[-4.55, .12, -1.36], [-.10, 2.84, 6.42]],
+  guide: 'opens on the whole room. Choose Reference to see the original camera angle or Balcony to look back toward the sofa.',
   poster: 'living-room.webp', alt: 'Sunlit living room facing the arched balcony and skyline',
   preview: { url: files + 'living-room-preview.spz', bytes: 21513885 },
   full: { url: files + 'living-room.spz', bytes: 38112478 },
@@ -33,3 +35,28 @@ export const livingRoom = {
     Balcony:   [[-3.39, 1.58, 6.37], [-1.41, .987, 2.56], 98.9],
   },
 };
+
+export const apartment = {
+  label: 'Apartment', start: 'Reference',
+  poster: 'apartment.webp', alt: 'View from the entry past the dining table toward the sunlit balcony',
+  preview: { url: files + 'apartment-preview.spz', bytes: 26894537 },
+  full: { url: files + 'apartment.spz', bytes: 57346960 },
+  guide: 'opens at the entrance. Choose Bedroom to step into the adjoining room or Balcony to look back along the hall.',
+  bounds: [[-3.83, .15, -1.65], [-.06, 2.23, 10.44]],
+  // The bedroom is separated from the main hall by a partition.
+  viewBounds: { Bedroom: [[.38, .15, 4.16], [3.42, 2.38, 6.88]] },
+  views: {
+    Reference: [[-.406, 1.42, 0], [-1.447152, 1.084365, 4.137844], 95.5],
+    Lounge:    [[-.57, 1.43, 4.49], [-2.637, 1.124, 7.27], 96.5],
+    Dining:    [[-.355, 1.44, 5.24], [-2.9, 1.279, 3.28], 88.5],
+    Bedroom:   [[2.817, 1.414, 4.398], [1.162, .965, 5.664], 101.5],
+    Balcony:   [[-1.336, 1.474, 9.087], [-2.006, 1.313, 4.15], 96],
+    Sideboard: [[-1.771, 1.354, 4.317], [-3.82, 1.244, 3.364], 77],
+  },
+};
+
+export const scenes = new Map([
+  ['demo', house],
+  ['living-room', livingRoom],
+  ['apartment', apartment],
+]);

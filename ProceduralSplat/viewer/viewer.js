@@ -1,7 +1,8 @@
-import { house, livingRoom } from './model.js?v=room-1';
+import { house, scenes } from './model.js?v=apartment-1';
 
-const indoors = new URLSearchParams(location.search).get('scene') === 'living-room';
-const { label, preview, full, views, start, poster, alt } = indoors ? livingRoom : house;
+const key = new URLSearchParams(location.search).get('scene');
+const { label, preview, full, views, start, poster, alt, bounds, viewBounds } = scenes.get(key) ?? house;
+const indoors = Boolean(bounds);
 
 const $ = id => document.getElementById(id);
 const megabytes = n => (n / 1e6).toFixed(1) + ' MB';
@@ -162,8 +163,7 @@ function createViewer(lib, canvas, context, model) {
   controls.maxPolarAngle = Math.PI * (indoors ? 0.78 : 0.55);
   controls.minPolarAngle = indoors ? Math.PI * 0.21 : 0.035;
   // Interior bounds in Studio world space, inset from the plaster and window.
-  const roomMin = new Vector3(-4.55, .12, -1.36);
-  const roomMax = new Vector3(-.10, 2.84, 6.42);
+  const roomMin = new Vector3(), roomMax = new Vector3();
   function constrainRoom() {
     if (!indoors) return;
     camera.position.clamp(roomMin, roomMax);
@@ -203,6 +203,11 @@ function createViewer(lib, canvas, context, model) {
   }
   function choose(name, animate = true) {
     const [eye, aim, lens, axis] = views[name];
+    if (indoors) {
+      const [min, max] = viewBounds?.[name] ?? bounds;
+      roomMin.fromArray(min);
+      roomMax.fromArray(max);
+    }
     const target = new Vector3(...aim);
     const dst = new Spherical().setFromVector3(new Vector3(...eye).sub(target));
     const src = spherical();

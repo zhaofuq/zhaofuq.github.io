@@ -29,7 +29,19 @@
   object-fit:cover;
   border-radius:5px;
 }
-@media(max-width:460px){
+@media(max-width:620px){
   #demo .scene-switch button{padding:4px 9px 4px 4px;font-size:13px;gap:6px}
   #demo .scene-switch img{width:52px;height:36px}
+}
+@media(max-width:490px){
+  #demo .scene-switch:not([hidden]){gap:6px}
+  #demo .scene-switch button{
+    flex:1 1 0;
+    min-width:0;
+    max-width:116px;
+    flex-direction:column;
+    gap:4px;
+    padding:4px 4px 6px;
+  }
+  #demo .scene-switch img{width:100%;height:auto;aspect-ratio:2}
 }
