@@ -19,20 +19,28 @@ export const house = {
   poster: '../media/garden.webp', alt: 'The house from the front lawn',
 };
 
-export const livingRoom = {
-  label: 'Living room', start: 'Overview',
-  bounds: [[-4.55, .12, -1.36], [-.10, 2.84, 6.42]],
-  guide: 'opens on the whole room. Choose Reference to see the original camera angle or Balcony to look back toward the sofa.',
-  poster: 'living-room.webp', alt: 'Sunlit living room facing the arched balcony and skyline',
-  preview: { url: files + 'living-room-preview.spz', bytes: 21513885 },
-  full: { url: files + 'living-room.spz', bytes: 38112478 },
-  // Studio's portrait reference uses vertical FoV. The other cameras use horizontal FoV.
+export const goldenHour = {
+  label: 'Golden Hour', start: 'Lounge',
+  poster: 'golden-hour.webp', alt: 'Sunset over the city beyond a black leather sofa and a striped rug',
+  preview: { url: files + 'golden-hour-preview.spz', bytes: 32741970 },
+  full: { url: files + 'golden-hour.spz', bytes: 69900287 },
+  guide: 'opens in the lounge. Choose Terrace to see the skyline or Reverse to look back toward the dining table.',
+  bounds: [[.12, .16, -4.84], [3.80, 2.38, 3.14]],
+  viewBounds: {
+    Terrace: [[1.02, .24, -5.93], [3.48, 2.26, 3.12]],
+    Reverse: [[1.02, .24, -5.93], [3.48, 2.26, 3.12]],
+    Study: [[4.22, .16, -4.47], [6.48, 2.40, .52]],
+    Kitchen: [[1, .15, -.54], [3.29, 2.26, 6.19]],
+  },
   views: {
-    Overview:  [[-3.65, 1.47, .019], [-2.157, 1.226, 2.71], 96.2],
-    Reference: [[-3.45, 1.5, 0], [-2.043, 1.1724, 2.649], 57.9, 'vertical'],
-    Sofa:      [[-4.53, 1.446, 2.69], [-.5, 1.16, 3.51], 90],
-    Window:    [[-1.43, 1.45, .5], [-2.39, 1.16, 4.64], 86.5],
-    Balcony:   [[-3.39, 1.58, 6.37], [-1.41, .987, 2.56], 98.9],
+    Lounge:  [[2.097533, 1.482129, .48759], [2.220445, 1.177525, -1.674239], 109],
+    Sofa:    [[1.17, 1.105, -.788], [3.411, .856, -2.774], 77],
+    Terrace: [[1.26, 1.139, -3.225], [2.526, .824, -5.436], 79],
+    Reverse: [[2.167, 1.511, -5.414], [2.17, .995, -.206], 86],
+    Study:   [[5.681, 1.49, -4.2], [4.27, 1.169, -3], 78],
+    Dining:  [[1.565, 1.469, -.516], [1.85, 1.247, 2.02], 85, 'vertical'],
+    // Narrow the portrait kitchen view on wide screens to keep the doorway out of frame.
+    Kitchen: [[2.016, 1.383, 2.71], [1.813, 1.151, 5.703], 88],
   },
 };
 
@@ -57,6 +65,10 @@ export const apartment = {
 
 export const scenes = new Map([
   ['demo', house],
-  ['living-room', livingRoom],
+  ['golden-hour', goldenHour],
   ['apartment', apartment],
 ]);
+
+export function sceneName(scene) {
+  return scene === goldenHour ? scene.label : 'the ' + scene.label.toLowerCase();
+}

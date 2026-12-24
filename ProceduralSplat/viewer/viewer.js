@@ -1,7 +1,8 @@
-import { house, scenes } from './model.js?v=apartment-1';
+import { house, scenes, sceneName } from './model.js?v=golden-1';
 
 const key = new URLSearchParams(location.search).get('scene');
-const { label, preview, full, views, start, poster, alt, bounds, viewBounds } = scenes.get(key) ?? house;
+const sceneInfo = scenes.get(key === 'living-room' ? 'golden-hour' : key) ?? house;
+const { label, preview, full, views, start, poster, alt, bounds, viewBounds } = sceneInfo;
 const indoors = Boolean(bounds);
 
 const $ = id => document.getElementById(id);
@@ -79,7 +80,7 @@ $('load').onclick = async () => {
   show('load', false);
   show('backup', false);
   show('loading', true);
-  say('Loading the ' + label.toLowerCase() + '…');
+  say('Loading ' + sceneName(sceneInfo) + '…');
   const failed = 'Unable to open the 3D preview.';
   let dispose;
   let stage = 'loading';
@@ -178,7 +179,7 @@ function createViewer(lib, canvas, context, model) {
   let transition;
   const spherical = () => new Spherical().setFromVector3(camera.position.clone().sub(controls.target));
 
-  // The narrow reference camera keeps the entire vertical composition.
+  // Honor the vertical field of view of portrait cameras.
   function project() {
     const aspect = MathUtils.clamp(camera.aspect, MathUtils.clamp(camera.aspect * 1.22, 0.56, 1.12), 16 / 9);
     const fov = MathUtils.radToDeg(2 * Math.atan(Math.tan(MathUtils.degToRad(hfov) / 2) / aspect));

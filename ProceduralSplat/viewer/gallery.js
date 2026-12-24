@@ -1,4 +1,4 @@
-import { house, scenes } from './model.js?v=apartment-1';
+import { house, scenes, sceneName } from './model.js?v=golden-1';
 
 const demo = document.getElementById('demo');
 const switcher = demo.querySelector('.scene-switch');
@@ -19,8 +19,8 @@ function select(key) {
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.scene === key));
   }
-  const name = next.label.toLowerCase();
-  heading.textContent = next === house ? houseHeading : 'Explore the ' + name + ' in 3D';
+  const name = sceneName(next);
+  heading.textContent = next === house ? houseHeading : 'Explore ' + name + ' in 3D';
   caption.textContent = next === house ? houseCaption :
     'Choose a camera, then drag to orbit and scroll or pinch to zoom. The ' + size(next.preview) + ' preview ' + next.guide;
   previewLink.href = next.preview.url + '?download=true';
@@ -31,12 +31,16 @@ function select(key) {
   // Replace the browsing context so only one scene can hold a WebGL context or download.
   const previous = demo.querySelector('iframe');
   const replacement = previous.cloneNode(false);
-  replacement.title = next === house ? houseTitle : 'Interactive 3D Gaussian rendering of the ' + name;
+  replacement.title = next === house ? houseTitle : 'Interactive 3D Gaussian rendering of ' + name;
   replacement.src = next === house ? 'viewer/' : 'viewer/?scene=' + key;
   previous.replaceWith(replacement);
 }
 
 function syncScene() {
+  if (location.hash === '#living-room') {
+    history.replaceState(history.state, '', '#golden-hour');
+    demo.scrollIntoView();
+  }
   select(location.hash.slice(1));
 }
 for (const button of buttons) {
