@@ -118,7 +118,7 @@
       </table>
       <p>Edge contrast uses the strongest tenth of adjacent pixel pairs in the reference. Leakage measures background transmittance through opaque interiors. The narrow footprint gives higher PSNR but transmits seven times as much background as the ranked decoder. These scores measure surface fidelity to a textured mesh. The reference photographs also inform the materials and camera choices.</p>
     </div>
-    <div class="actions downloads"><a href="media/house-measurements.zip" download>Decoder measurements and script ↓</a><a href="media/house-scores.csv" download>Per-view scores ↓</a></div>
+    <div class="actions downloads"><a href="#coming-soon">Decoder measurements and script ↓</a><a href="#coming-soon">Per-view scores ↓</a></div>
     </details>
   </section>
   <section id="harness" aria-labelledby="framework">
@@ -144,7 +144,7 @@
         <button type="button" data-scene="golden-hour" aria-pressed="false"><img alt="" src="viewer/golden-hour.webp" loading="lazy">Golden Hour</button>
         <button type="button" data-scene="apartment" aria-pressed="false"><img alt="" src="viewer/apartment.webp" loading="lazy">Apartment</button>
       </div>
-      <script type="module" src="viewer/gallery.js?v=preview-1"></script>
+      <script type="module" src="viewer/gallery.js?v=interactive-1"></script>
       <iframe src="viewer/" title="Interactive 3D Gaussian rendering of the house and grounds" loading="lazy" allow="fullscreen"></iframe>
       <figcaption>Choose a camera, then drag to orbit and scroll or pinch to zoom. The viewer loads a 34.9 MB preview on demand. Nearby Gaussians are merged for faster loading, so thin details may look softer than in the full-resolution renders below.</figcaption>
       <div class="actions downloads"><a href="#coming-soon">Hugging Face ↗</a><a data-spz href="#coming-soon">Preview SPZ · 34.9 MB ↓</a><a data-spz href="#coming-soon">Full SPZ · 162.2 MB ↓</a></div>
@@ -238,7 +238,7 @@
       <p><strong>Camera alignment.</strong> The original cameras were fitted to the Blender house. We register our scene once using 208 landmark observations and keep the eight camera rotations and intrinsics fixed. Median projection errors are 5.70 pixels for Blender and 11.33 for our scene. Refitting both sets of poses with the same constraints gives mean LPIPS of 0.544 and 0.689, respectively.</p>
       <p><strong>Scope.</strong> The Blender scene uses 461 visible mesh objects, procedural materials and a single daylight setup in Cycles. ProceduralSplat combines 22 Gaussian layers, including image-derived materials, generated objects and reconstructed scenery. The photos helped build and align the scenes. The scores compare these two complete workflows on one property and cannot establish a general preference for either representation.</p>
     </div>
-    <div class="actions downloads"><a href="photo/study.zip" download>Measurements, cameras and scripts ↓</a><a href="photo/scores.csv" download>Per-view scores ↓</a><a href="ProceduralSplat.pdf?v=cdfbb230#page=13">Paper figures ↗</a></div>
+    <div class="actions downloads"><a href="#coming-soon">Measurements, cameras and scripts ↓</a><a href="#coming-soon">Per-view scores ↓</a><a href="ProceduralSplat.pdf?v=cdfbb230#page=13">Paper figures ↗</a></div>
   </section>
 </main>
 <footer class="wrap"><a href="/">Fuqiang Zhao</a><span>Technical report · December 2026</span><a href="#top">Back to top ↑</a></footer>

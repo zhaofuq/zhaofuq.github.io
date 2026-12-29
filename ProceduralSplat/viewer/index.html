@@ -7,7 +7,8 @@
   <title>House in 3D · ProceduralSplat</title>
   <link rel="icon" href="../mark.svg">
   <link rel="stylesheet" href="viewer.css">
-  <script type="module" src="viewer.js?v=preview-1"></script>
+  <script defer src="../../coming-soon.js"></script>
+  <script type="module" src="viewer.js?v=interactive-1"></script>
 </head>
 <body>
   <main>
@@ -15,7 +16,7 @@
     <section id="cover" aria-label="Interactive 3D preview">
       <img id="poster" alt="">
       <div class="launch">
-        <button id="load" type="button" title="Coming soon" data-coming-soon disabled>
+        <button id="load" type="button" disabled>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
           <span>Explore in 3D</span>
         </button>
@@ -24,13 +25,13 @@
           <button id="cancel" type="button">Cancel</button>
         </div>
         <div id="status" role="status">SPZ preview</div>
-        <a id="backup" hidden>Download the preview</a>
+        <a id="backup" href="#coming-soon" hidden>Download the preview</a>
         <noscript>Enable JavaScript to view the scene in 3D.</noscript>
       </div>
     </section>
     <section id="panel" hidden aria-label="Viewer controls">
       <div class="top">
-        <a id="full" target="_blank" rel="noopener" aria-label="Download the full scene in SPZ format">
+        <a id="full" href="#coming-soon" aria-label="Download the full scene in SPZ format">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
           Full SPZ
         </a>

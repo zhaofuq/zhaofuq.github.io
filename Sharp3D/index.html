@@ -320,7 +320,7 @@
                       </div>
                       <div
                         class="results-viewer-frame"
-                        data-ply="bird.spz"
+                        data-ply="previews/bird-preview.spz"
                         data-scene="bird"
                         tabindex="0"
                         aria-label="Interactive 3D Gaussian viewer"
@@ -332,7 +332,7 @@
                           <p class="results-viewer-progress-label">Loading…</p>
                         </div>
                         <div class="results-viewer-idle">
-                          <button type="button" class="results-load-btn" data-coming-soon>
+                          <button type="button" class="results-load-btn">
                             <svg class="results-load-btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                               <path d="M8 2.5v7.2M5.2 6.9 8 4.1l2.8 2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                               <path d="M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -394,7 +394,7 @@
                       </div>
                       <div
                         class="results-viewer-frame"
-                        data-ply="cat.spz"
+                        data-ply="previews/cat-preview.spz"
                         data-scene="cat"
                         tabindex="0"
                         aria-label="Interactive 3D Gaussian viewer"
@@ -406,7 +406,7 @@
                           <p class="results-viewer-progress-label">Loading…</p>
                         </div>
                         <div class="results-viewer-idle">
-                          <button type="button" class="results-load-btn" data-coming-soon>
+                          <button type="button" class="results-load-btn">
                             <svg class="results-load-btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                               <path d="M8 2.5v7.2M5.2 6.9 8 4.1l2.8 2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                               <path d="M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -460,7 +460,7 @@
                       </div>
                       <div
                         class="results-viewer-frame"
-                        data-ply="street.spz"
+                        data-ply="previews/street-preview.spz"
                         data-scene="street"
                         tabindex="0"
                         aria-label="Interactive 3D Gaussian viewer"
@@ -472,7 +472,7 @@
                           <p class="results-viewer-progress-label">Loading…</p>
                         </div>
                         <div class="results-viewer-idle">
-                          <button type="button" class="results-load-btn" data-coming-soon>
+                          <button type="button" class="results-load-btn">
                             <svg class="results-load-btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                               <path d="M8 2.5v7.2M5.2 6.9 8 4.1l2.8 2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                               <path d="M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -552,7 +552,7 @@
                       </div>
                       <div
                         class="results-viewer-frame"
-                        data-ply="flowerstreet.spz"
+                        data-ply="previews/flowerstreet-preview.spz"
                         data-scene="flowerstreet"
                         tabindex="0"
                         aria-label="Interactive 3D Gaussian viewer"
@@ -564,7 +564,7 @@
                           <p class="results-viewer-progress-label">Loading...</p>
                         </div>
                         <div class="results-viewer-idle">
-                          <button type="button" class="results-load-btn" data-coming-soon>
+                          <button type="button" class="results-load-btn">
                             <svg class="results-load-btn-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                               <path d="M8 2.5v7.2M5.2 6.9 8 4.1l2.8 2.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
                               <path d="M3 12.5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -641,35 +641,17 @@
       </div>
     </footer>
 
-    <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.180.0/three.module.js",
-        "@sparkjsdev/spark": "https://sparkjs.dev/releases/spark/2.0.0/spark.module.js"
-      }
-    }
-    </script>
-    <!-- Keep the viewer inactive while the scene files are private. -->
-    <script type="text/plain" data-viewer-module>
-import * as THREE from "three";
-import { SparkRenderer, SplatMesh, SparkControls } from "@sparkjsdev/spark";
+    <script type="module">
+import * as THREE from "./viewer/engine.js";
+import { SparkRenderer, SplatMesh, SparkControls } from "./viewer/engine.js";
 
 const viewers = new WeakMap();
-const loading = new WeakSet();
-const aborted = new WeakMap();
-/** Hugging Face Dataset: https://huggingface.co/datasets/zhaofq/Sharp3D */
-const SPLAT_ASSET_BASE = "https://huggingface.co/datasets/zhaofq/Sharp3D/resolve/main";
 
-function resolveSplatUrl(pathOrUrl) {
-  if (!pathOrUrl) return "";
-  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
-  if (pathOrUrl.includes("/")) return pathOrUrl;
-  return `${SPLAT_ASSET_BASE}/${pathOrUrl}`;
-}
-
-/** Per-scene default camera (splat centered at origin). Alt+C logs pose → paste into SCENE_CAMERAS. */
+// Keep the original framing. Merging splats for previews changes the outermost points.
 const SCENE_CAMERAS = {
   bird: {
+    center: [-1.2695312, -2.6621094, 9.5439453],
+    radius: 16.6332031,
     fov: 75,
     nearScale: 0.02,
     farScale: 20,
@@ -679,6 +661,8 @@ const SCENE_CAMERAS = {
     lockQuaternion: true,
   },
   cat: {
+    center: [3.9453125, -14.4921875, 35.6425781],
+    radius: 37.6556641,
     fov: 75,
     nearScale: 0.02,
     farScale: 20,
@@ -688,6 +672,8 @@ const SCENE_CAMERAS = {
     lockQuaternion: true,
   },
   street: {
+    center: [0.2773438, -16.3085938, 46.9570312],
+    radius: 52.9847656,
     fov: 45,
     nearScale: 0.02,
     farScale: 20,
@@ -697,6 +683,8 @@ const SCENE_CAMERAS = {
     lockQuaternion: true,
   },
   flowerstreet: {
+    center: [-39.859375, -18.9140625, 58.7265625],
+    radius: 89.1171875,
     fov: 45,
     nearScale: 0.02,
     farScale: 20,
@@ -850,157 +838,97 @@ function hideProgress(frame) {
 }
 
 function centerAndFrameCamera(camera, splat, frame) {
-  const box = splat.getBoundingBox(true);
-  const center = new THREE.Vector3();
-  const size = new THREE.Vector3();
-  box.getCenter(center);
-  box.getSize(size);
-  const radius = Math.max(size.x, size.y, size.z) * 0.55 || 1;
-
-  splat.position.sub(center);
+  const { center, radius } = getCameraConfig(frame);
+  splat.position.fromArray(center).negate();
   splat.updateMatrixWorld(true);
-
   applyDefaultCamera(camera, radius, frame);
-  return { radius };
-}
-
-function cleanupPartial(frame, ctx) {
-  if (!ctx) return;
-  ctx.resizeObserver?.disconnect();
-  if (ctx.splat) {
-    ctx.scene?.remove(ctx.splat);
-    try {
-      ctx.splat.dispose();
-    } catch (_) {
-      /* ignore */
-    }
-  }
-  if (ctx.spark) ctx.scene?.remove(ctx.spark);
-  ctx.renderer?.setAnimationLoop(null);
-  ctx.renderer?.dispose();
-  ctx.canvas?.remove();
 }
 
 function disposeViewer(frame) {
   const ctx = viewers.get(frame);
   if (!ctx) return;
-
-  ctx.renderer.setAnimationLoop(null);
-  ctx.resizeObserver.disconnect();
-
-  if (ctx.splat) {
-    ctx.scene.remove(ctx.splat);
-    try {
-      ctx.splat.dispose();
-    } catch (_) {
-      /* ignore */
-    }
-  }
-
-  ctx.scene.remove(ctx.spark);
-  ctx.renderer.dispose();
-  ctx.canvas.remove();
-
   viewers.delete(frame);
-  loading.delete(frame);
-  aborted.delete(frame);
+  ctx.renderer?.setAnimationLoop(null);
+  ctx.resizeObserver?.disconnect();
+  if (frame.classList.contains("is-loaded")) ctx.splat?.dispose();
+  ctx.spark?.dispose();
+  ctx.renderer?.dispose();
+  ctx.canvas.remove();
   frame.querySelector(".results-viewer-camera-hud")?.remove();
   lastHudTextByFrame.delete(frame);
-  frame.classList.remove("is-loaded", "is-loading");
-  hideProgress(frame);
   showIdle(frame);
-}
-
-function cancelLoad(frame) {
-  aborted.set(frame, true);
-  loading.delete(frame);
-  if (viewers.has(frame)) {
-    disposeViewer(frame);
-    return;
-  }
-  frame.querySelector(".results-spark-canvas")?.remove();
-  frame.classList.remove("is-loading");
   hideProgress(frame);
-  showIdle(frame);
 }
 
 async function loadViewer(frame) {
-  const ply = resolveSplatUrl(frame.dataset.ply);
-  if (!ply || viewers.has(frame) || loading.has(frame)) return;
-
-  loading.add(frame);
-  aborted.delete(frame);
-  frame.classList.remove("is-loaded");
+  if (!frame.dataset.ply || viewers.has(frame)) return;
+  const ply = new URL(frame.dataset.ply, document.baseURI).href;
+  const canvas = document.createElement("canvas");
+  const ctx = { canvas };
+  viewers.set(frame, ctx);
   frame.classList.add("is-loading");
   setProgress(frame, 0, "Preparing download…");
-
-  const canvas = document.createElement("canvas");
-  canvas.className = "results-spark-canvas";
-  frame.appendChild(canvas);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, 1, 0.01, 1000);
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: false,
-    powerPreference: "high-performance",
-  });
-  renderer.setClearColor(0x1e1e1e, 1);
-
-  const spark = new SparkRenderer({ renderer });
-  scene.add(spark);
-  const controls = new SparkControls({ canvas });
-
-  const maxPixelRatio = 2;
-  function resize() {
-    const width = frame.clientWidth;
-    const height = frame.clientHeight;
-    if (width < 1 || height < 1) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-  }
-
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(frame);
-  resize();
-
-  const ctx = { frame, canvas, scene, camera, renderer, spark, controls, splat: null, resizeObserver };
-
-  const splat = new SplatMesh({
-    url: ply,
-    onProgress: (event) => {
-      if (aborted.get(frame)) return;
-      if (event.lengthComputable && event.total > 0) {
-        const overall = Math.min(88, (event.loaded / event.total) * 88);
-        const filePct = Math.round((event.loaded / event.total) * 100);
-        setProgress(
-          frame,
-          overall,
-          `Downloading… ${filePct}% (${formatBytes(event.loaded)} / ${formatBytes(event.total)})`
-        );
-      } else if (event.loaded) {
-        setProgress(frame, 12, `Downloading… ${formatBytes(event.loaded)}`);
-      }
-    },
-  });
-  splat.quaternion.set(1, 0, 0, 0);
-  scene.add(splat);
-  ctx.splat = splat;
-
   try {
-    setProgress(frame, 90, "Parsing Gaussian scene…");
-    await splat.initialized;
+    canvas.className = "results-spark-canvas";
+    frame.appendChild(canvas);
 
-    if (aborted.get(frame)) {
-      cleanupPartial(frame, ctx);
-      frame.classList.remove("is-loading");
-      showIdle(frame);
+    const scene = new THREE.Scene();
+    const camera = ctx.camera = new THREE.PerspectiveCamera(60, 1, 0.01, 1000);
+    const renderer = ctx.renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      powerPreference: "high-performance",
+    });
+    renderer.setClearColor(0x1e1e1e, 1);
+
+    const spark = ctx.spark = new SparkRenderer({ renderer });
+    scene.add(spark);
+    const controls = new SparkControls({ canvas });
+
+    const maxPixelRatio = 2;
+    function resize() {
+      const width = frame.clientWidth;
+      const height = frame.clientHeight;
+      if (width < 1 || height < 1) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxPixelRatio);
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    }
+
+    const resizeObserver = ctx.resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(frame);
+    resize();
+
+    const splat = new SplatMesh({
+      url: ply,
+      onProgress: (event) => {
+        if (viewers.get(frame) !== ctx) return;
+        if (event.lengthComputable && event.total > 0) {
+          const overall = Math.min(88, (event.loaded / event.total) * 88);
+          const filePct = Math.round((event.loaded / event.total) * 100);
+          setProgress(
+            frame,
+            overall,
+            `Downloading… ${filePct}% (${formatBytes(event.loaded)} / ${formatBytes(event.total)})`
+          );
+        } else if (event.loaded) {
+          setProgress(frame, 12, `Downloading… ${formatBytes(event.loaded)}`);
+        }
+      },
+    });
+    splat.quaternion.set(1, 0, 0, 0);
+    scene.add(splat);
+    ctx.splat = splat;
+
+    await splat.initialized;
+    if (viewers.get(frame) !== ctx) {
+      splat.dispose();
       return;
     }
+    if (!splat.numSplats) throw new Error("Empty scene");
 
     setProgress(frame, 98, "Setting up viewer…");
     centerAndFrameCamera(camera, splat, frame);
@@ -1014,26 +942,25 @@ async function loadViewer(frame) {
       renderer.render(scene, camera);
     });
 
-    viewers.set(frame, ctx);
     frame.classList.add("is-loaded");
     frame.classList.remove("is-loading");
     hideProgress(frame);
   } catch (err) {
-    console.error("Spark viewer failed:", err);
-    cleanupPartial(frame, ctx);
-    viewers.delete(frame);
-    frame.classList.remove("is-loading");
-    hideProgress(frame);
-    if (!aborted.get(frame)) {
-      showIdle(frame);
+    if (viewers.get(frame) === ctx) {
+      ctx.splat?.dispose();
+      console.error("Spark viewer failed:", err);
+      disposeViewer(frame);
     }
-  } finally {
-    loading.delete(frame);
-    aborted.delete(frame);
   }
 }
 
 function bindFrame(frame) {
+  // A drag inside a 3D view should never advance the results carousel.
+  for (const type of ["touchstart", "touchend"]) {
+    frame.addEventListener(type, (event) => {
+      if (frame.classList.contains("is-loaded")) event.stopPropagation();
+    }, { passive: true });
+  }
   const start = () => loadViewer(frame);
   const btn = frame.querySelector(".results-load-btn");
   btn?.addEventListener("click", (e) => {
@@ -1042,12 +969,8 @@ function bindFrame(frame) {
   });
   frame.addEventListener("dblclick", () => {
     const ctx = viewers.get(frame);
-    if (!ctx?.splat) return;
-    const box = ctx.splat.getBoundingBox(true);
-    const size = new THREE.Vector3();
-    box.getSize(size);
-    const radius = Math.max(size.x, size.y, size.z) * 0.55 || 1;
-    applyDefaultCamera(ctx.camera, radius, frame);
+    if (!ctx?.splat || !frame.classList.contains("is-loaded")) return;
+    applyDefaultCamera(ctx.camera, getCameraConfig(frame).radius, frame);
     updateCameraHud(ctx.camera, frame);
   });
 }
@@ -1056,10 +979,7 @@ function syncResultsCarousel(carousel, detail) {
   const activeSlide = detail?.slide;
   carousel.querySelectorAll(".results-viewer-frame[data-ply]").forEach((frame) => {
     const inActive = activeSlide?.contains(frame);
-    if (!inActive && (viewers.has(frame) || loading.has(frame))) {
-      if (loading.has(frame)) cancelLoad(frame);
-      else disposeViewer(frame);
-    }
+    if (!inActive) disposeViewer(frame);
   });
 }
 

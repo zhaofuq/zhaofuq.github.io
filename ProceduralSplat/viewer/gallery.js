@@ -1,4 +1,4 @@
-import { house, scenes, sceneName } from './model.js?v=golden-1';
+import { house, scenes, sceneName } from './model.js?v=interactive-1';
 
 const demo = document.getElementById('demo');
 const switcher = demo.querySelector('.scene-switch');

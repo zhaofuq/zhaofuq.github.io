@@ -1,7 +1,7 @@
-const files = 'https://huggingface.co/zhaofq/ProceduralSplat/resolve/main/';
+const files = new URL('../previews/', import.meta.url).href;
 
 export const preview = { url: files + 'house-preview.spz', bytes: 34880189 };
-export const full = { url: files + 'house.spz', bytes: 162166361 };
+export const full = { bytes: 162166361 };
 
 // Original Studio cameras in world space: eye, target and horizontal FoV.
 export const views = {
@@ -23,7 +23,7 @@ export const goldenHour = {
   label: 'Golden Hour', start: 'Lounge',
   poster: 'golden-hour.webp', alt: 'Sunset over the city beyond a black leather sofa and a striped rug',
   preview: { url: files + 'golden-hour-preview.spz', bytes: 32741970 },
-  full: { url: files + 'golden-hour.spz', bytes: 69900287 },
+  full: { bytes: 69900287 },
   guide: 'opens in the lounge. Choose Terrace to see the skyline or Reverse to look back toward the dining table.',
   bounds: [[.12, .16, -4.84], [3.80, 2.38, 3.14]],
   viewBounds: {
@@ -48,7 +48,7 @@ export const apartment = {
   label: 'Apartment', start: 'Reference',
   poster: 'apartment.webp', alt: 'View from the entry past the dining table toward the sunlit balcony',
   preview: { url: files + 'apartment-preview.spz', bytes: 26894537 },
-  full: { url: files + 'apartment.spz', bytes: 57346960 },
+  full: { bytes: 57346960 },
   guide: 'opens at the entrance. Choose Bedroom to step into the adjoining room or Balcony to look back along the hall.',
   bounds: [[-3.83, .15, -1.65], [-.06, 2.23, 10.44]],
   // The bedroom is separated from the main hall by a partition.

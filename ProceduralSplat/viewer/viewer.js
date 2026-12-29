@@ -1,8 +1,8 @@
-import { house, scenes, sceneName } from './model.js?v=golden-1';
+import { house, scenes, sceneName } from './model.js?v=interactive-1';
 
 const key = new URLSearchParams(location.search).get('scene');
 const sceneInfo = scenes.get(key === 'living-room' ? 'golden-hour' : key) ?? house;
-const { label, preview, full, views, start, poster, alt, bounds, viewBounds } = sceneInfo;
+const { label, preview, views, start, poster, alt, bounds, viewBounds } = sceneInfo;
 const indoors = Boolean(bounds);
 
 const $ = id => document.getElementById(id);
@@ -16,10 +16,6 @@ const wake = () => $('surface').firstChild?.focus({ preventScroll: true });
 document.title = label + ' in 3D · ProceduralSplat';
 $('poster').src = poster;
 $('poster').alt = alt;
-if (!$('load').hasAttribute('data-coming-soon')) {
-  $('full').href = full.url + '?download=true';
-  $('backup').href = preview.url + '?download=true';
-}
 $('load').disabled = false;
 say(prompt);
 
@@ -67,10 +63,6 @@ function showError(message) {
 }
 
 $('load').onclick = async () => {
-  if ($('load').hasAttribute('data-coming-soon')) {
-    say('Coming soon');
-    return;
-  }
   const canvas = document.createElement('canvas');
   canvas.tabIndex = 0;
   canvas.setAttribute('aria-label', label + ' scene. Drag to orbit, scroll to zoom, right-drag to pan.');
