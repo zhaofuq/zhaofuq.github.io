@@ -45,12 +45,3 @@
   }
   #demo .scene-switch img{width:100%;height:auto;aspect-ratio:2}
 }
-
-#demo .zoom{
-  margin-top:20px;
-  background:var(--fade);
-}
-#demo .zoom img{
-  aspect-ratio:16/9;
-  object-fit:contain;
-}

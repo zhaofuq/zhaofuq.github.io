@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+  <script src="../coming-soon.js" defer></script>
+  <meta name="viewport" content=" width=device-width,initial-scale=1">
   <title>ProceduralSplat: Decoder-Based Procedural Gaussian Modeling for Agentic 3D Scene Creation</title>
   <meta name="description" content="ProceduralSplat lets agents build editable 3D Gaussian scenes with a learned surface decoder, object generation and feed-forward reconstruction.">
   <meta name="author" content="Fuqiang Zhao">
@@ -18,14 +19,13 @@
   <link rel="canonical" href="https://zhaofuq.github.io/ProceduralSplat/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=house-22">
-  <link rel="stylesheet" href="viewer/gallery.css?v=stills-1">
   <script src="explore.js?v=house-22" defer></script>
 </head>
 <body id="top">
 <header>
   <div class="wrap">
     <a class="brand" href="#top"><img src="mark.svg" width="30" height="30" alt="">ProceduralSplat</a>
-    <nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#harness">Harness</a><a href="#demo">Scenes</a><a href="#compare">Comparisons</a></nav>
+    <nav aria-label="On this page"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#harness">Harness</a><a href="#demo">Demo</a><a href="#compare">Comparisons</a></nav>
     <a class="report" href="ProceduralSplat.pdf?v=cdfbb230">PDF ↗</a>
   </div>
 </header>
@@ -33,7 +33,7 @@
   <div class="mast">
     <h1>ProceduralSplat<span>Decoder-Based Procedural Gaussian Modeling<br> for Agentic 3D Scene Creation</span></h1>
     <p class="by"><a href="/">Fuqiang Zhao</a> <span>Crysta AI</span></p>
-    <div class="actions"><a class="primary" href="ProceduralSplat.pdf?v=cdfbb230">Technical report ↗</a><a href="#demo">Scene previews</a><a href="#compare">Comparisons</a></div>
+    <div class="actions"><a class="primary" href="ProceduralSplat.pdf?v=cdfbb230">Technical report ↗</a><a href="#demo">Explore in 3D</a><a href="#compare">Comparisons</a></div>
   </div>
   <figure class="opener">
     <div><a class="zoom" href="media/frontsplit.webp"><img src="media/frontsplit.webp" fetchpriority="high" width="1952" height="1020" alt="Across the lawn, a diagonal separates photograph 06 on the left and our rendering from the registered camera on the right"></a>
@@ -118,7 +118,7 @@
       </table>
       <p>Edge contrast uses the strongest tenth of adjacent pixel pairs in the reference. Leakage measures background transmittance through opaque interiors. The narrow footprint gives higher PSNR but transmits seven times as much background as the ranked decoder. These scores measure surface fidelity to a textured mesh. The reference photographs also inform the materials and camera choices.</p>
     </div>
-    <div class="actions downloads"><a href="media/house-scores.csv" download>Per-view scores ↓</a></div>
+    <div class="actions downloads"><a href="media/house-measurements.zip" download>Decoder measurements and script ↓</a><a href="media/house-scores.csv" download>Per-view scores ↓</a></div>
     </details>
   </section>
   <section id="harness" aria-labelledby="framework">
@@ -137,15 +137,17 @@
     </figure>
     <p class="text">For the garden we run IDOL with 50 steps and guidance scale 3. We select three tree forms and four shrub forms, place them around the house, adjust their color for sun and shade, and add finer leaves at branch tips.</p>
     <figure id="demo">
-      <h3 id="golden-hour"><span id="apartment">Scene previews</span></h3>
-      <div class="scene-switch" role="group" aria-label="Scene to preview" hidden>
-        <button type="button" data-scene="demo" aria-pressed="true"><img alt="" src="media/oblique.webp" loading="lazy">House</button>
+      <link rel="stylesheet" href="viewer/gallery.css?v=apartment-1">
+      <h3 id="golden-hour"><span id="apartment">Explore the house in 3D</span></h3>
+      <div class="scene-switch" role="group" aria-label="3D scene" hidden>
+        <button type="button" data-scene="demo" aria-pressed="true"><img alt="" src="media/cover.webp" loading="lazy">House</button>
         <button type="button" data-scene="golden-hour" aria-pressed="false"><img alt="" src="viewer/golden-hour.webp" loading="lazy">Golden Hour</button>
         <button type="button" data-scene="apartment" aria-pressed="false"><img alt="" src="viewer/apartment.webp" loading="lazy">Apartment</button>
       </div>
-      <a class="zoom" href="media/oblique.webp"><img src="media/oblique.webp" alt="House" loading="lazy"></a>
-      <figcaption>Select a scene to see its rendering. Open the image for the full-resolution view.</figcaption>
-      <script type="module" src="viewer/gallery.js?v=stills-1"></script>
+      <script type="module" src="viewer/gallery.js?v=preview-1"></script>
+      <iframe src="viewer/" title="Interactive 3D Gaussian rendering of the house and grounds" loading="lazy" allow="fullscreen"></iframe>
+      <figcaption>Choose a camera, then drag to orbit and scroll or pinch to zoom. The viewer loads a 34.9 MB preview on demand. Nearby Gaussians are merged for faster loading, so thin details may look softer than in the full-resolution renders below.</figcaption>
+      <div class="actions downloads"><a href="#coming-soon">Hugging Face ↗</a><a data-spz href="#coming-soon">Preview SPZ · 34.9 MB ↓</a><a data-spz href="#coming-soon">Full SPZ · 162.2 MB ↓</a></div>
     </figure>
     <figure id="renders">
       <div class="row"><h3>Full-resolution views</h3><div role="group" class="tabs" aria-label="Scene camera" data-set="view"><button type="button" data-value="garden" aria-pressed="true">Garden</button><button type="button" data-value="oblique" aria-pressed="false">Oblique</button><button type="button" data-value="terrace" aria-pressed="false">Terrace</button><button type="button" data-value="entrance" aria-pressed="false">Entrance</button><button type="button" data-value="front" aria-pressed="false">Front</button><button type="button" data-value="street" aria-pressed="false">Street</button><button type="button" data-value="aerial" aria-pressed="false">Aerial</button><button type="button" data-value="garage" aria-pressed="false">Garage</button><button type="button" data-value="patio" aria-pressed="false">Patio</button><button type="button" data-value="back" aria-pressed="false">Back</button></div></div>
@@ -236,7 +238,7 @@
       <p><strong>Camera alignment.</strong> The original cameras were fitted to the Blender house. We register our scene once using 208 landmark observations and keep the eight camera rotations and intrinsics fixed. Median projection errors are 5.70 pixels for Blender and 11.33 for our scene. Refitting both sets of poses with the same constraints gives mean LPIPS of 0.544 and 0.689, respectively.</p>
       <p><strong>Scope.</strong> The Blender scene uses 461 visible mesh objects, procedural materials and a single daylight setup in Cycles. ProceduralSplat combines 22 Gaussian layers, including image-derived materials, generated objects and reconstructed scenery. The photos helped build and align the scenes. The scores compare these two complete workflows on one property and cannot establish a general preference for either representation.</p>
     </div>
-    <div class="actions downloads"><a href="photo/scores.csv" download>Per-view scores ↓</a><a href="ProceduralSplat.pdf?v=cdfbb230#page=13">Paper figures ↗</a></div>
+    <div class="actions downloads"><a href="photo/study.zip" download>Measurements, cameras and scripts ↓</a><a href="photo/scores.csv" download>Per-view scores ↓</a><a href="ProceduralSplat.pdf?v=cdfbb230#page=13">Paper figures ↗</a></div>
   </section>
 </main>
 <footer class="wrap"><a href="/">Fuqiang Zhao</a><span>Technical report · December 2026</span><a href="#top">Back to top ↑</a></footer>
